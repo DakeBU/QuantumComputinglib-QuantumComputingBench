@@ -61,7 +61,8 @@ def reader_sources():
 def presentation_contract():
     paths = ("website/scripts/qcb_math.py", "website/static/qcb-math.css",
              "website/scripts/qcb_expert.py", "website/static/qcb-expert.css", "website/static/qcb-expert.js",
-             "website/scripts/qcb_benchmark_center.py", "benchmarks/quantumcomputingbench/src/qcb_bench_runtime.py",
+             "website/scripts/qcb_benchmark_center.py", "website/scripts/qcb_api_results.py",
+             "benchmarks/quantumcomputingbench/src/qcb_api_eval.py", "benchmarks/quantumcomputingbench/src/qcb_bench_runtime.py",
              "website/scripts/qcb_navigation.py", "website/static/quantumcomputingbench.css", "website/static/quantumcomputingbench.js",
              "website/scripts/qcb_lean_reader.py", "website/scripts/qcb_lean_qa_reader.py",
              "website/scripts/qcb_linear_circuit_reader.py", "website/scripts/qcb_circuit_basics_reader.py",
@@ -699,7 +700,10 @@ def publish(root):
     publish_course(write, intro, course_plan, course_views, course_report)
     diagnostic_report = publish_diagnostics(write, intro, diagnostic_packet, diagnostic_qualification, context["commit"], expert_index)
     expert_report = publish_expert(write, intro, expert_index)
-    benchmark_center = publish_center(write, intro, catalog, registry, context["commit"], runtime_environment)
+    from website.scripts.qcb_api_results import approved_runs
+    api_runs = approved_runs(registry)
+    write_json(data_dir / "api-results.json", {"schema_version": "qcb.api_results.v1", "runs": api_runs})
+    benchmark_center = publish_center(write, intro, catalog, registry, context["commit"], runtime_environment, api_runs)
     from qcb_assessment_bank import public_status as assessment_public_status
     from qcb_assessment_v3 import public_status as assessment_v3_status
     from website.scripts.qcb_assessment_reader import publish_assessment, training_package as assessment_training_package
@@ -914,6 +918,12 @@ def check_site(root):
     registry = build_registry()
     if manifest.get("runtime_registry_hash") != registry["registry_hash"]:
         raise ValueError("runtime registry is stale")
+    from website.scripts.qcb_api_results import approved_runs, render_results
+    runs = approved_runs(registry)
+    results_page = (root / HUB / "run/results/index.html").read_text(encoding="utf-8")
+    if (read_json(root / "data/quantumcomputingbench/api-results.json") != {"schema_version": "qcb.api_results.v1", "runs": runs}
+            or manifest["benchmark_center"]["published_api_runs"] != len(runs) or render_results(runs) not in results_page):
+        raise ValueError("API results page differs from inspected public records")
     verify_downloads(root / "data/quantumcomputingbench/runtime", registry)
     from website.scripts.qcb_lean_downloads import check_downloads as check_lean_downloads
     check_lean_downloads(root / 'data/quantumcomputingbench/lean-course', manifest.get('lean_course_downloads'))
