@@ -36,6 +36,7 @@ FORMATS = {
 }
 ADAPTERS = {"chat", "anthropic"}
 TOKENS = {"max_tokens", "max_completion_tokens"}
+KNOWN_EXPOSURES = {"unknown", "no_known_prior_access", "known_prior_access"}
 SAFE_LABEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/@+ -]{0,119}")
 HEX32 = re.compile("[0-9a-f]{32}")
 HEX40 = re.compile("[0-9a-f]{40}")
@@ -85,7 +86,7 @@ def suite_identity(registry, track):
 
 
 def validate_profile(profile):
-    required = {"provider", "model", "adapter", "token_field", "max_output_tokens", "reasoning_effort", "timeout_seconds"}
+    required = {"provider", "model", "adapter", "token_field", "max_output_tokens", "reasoning_effort", "timeout_seconds", "known_exposure"}
     if type(profile) is not dict or profile.keys() != required:
         raise ValueError("invalid API model profile")
     if any(not isinstance(profile[k], str) or not SAFE_LABEL.fullmatch(profile[k]) for k in ("provider", "model")):
@@ -100,6 +101,8 @@ def validate_profile(profile):
         raise ValueError("output cap must be 256 to 32768 tokens")
     if type(profile["timeout_seconds"]) is not int or not 5 <= profile["timeout_seconds"] <= 600:
         raise ValueError("request timeout must be 5 to 600 seconds")
+    if profile["known_exposure"] not in KNOWN_EXPOSURES:
+        raise ValueError("invalid public benchmark exposure declaration")
     return profile
 
 
@@ -243,12 +246,14 @@ def collect(registry, directory, *, limit):
         raise ValueError("set QCB_API_KEY for the selected endpoint")
     if not 1 <= limit <= len(tasks):
         raise ValueError("limit must be between one and the pilot task count")
-    endpoint_binding = digest([plan, url])
+    plan_hash = digest(plan)
+    endpoint_binding = digest([plan_hash, url])
     journal_path = directory / "operator/attempts.sqlite3"
     with closing(sqlite3.connect(journal_path)) as journal:
-        journal.execute("CREATE TABLE IF NOT EXISTS run (id INTEGER PRIMARY KEY CHECK (id=1), binding TEXT NOT NULL, started TEXT NOT NULL)")
+        journal.execute("CREATE TABLE IF NOT EXISTS run (id INTEGER PRIMARY KEY CHECK (id=1), binding TEXT NOT NULL, plan_hash TEXT NOT NULL, started TEXT NOT NULL)")
         journal.execute("CREATE TABLE IF NOT EXISTS attempts (task TEXT PRIMARY KEY, result TEXT)")
-        journal.execute("INSERT OR IGNORE INTO run VALUES (1, ?, ?)", (endpoint_binding, datetime.now(timezone.utc).isoformat()))
+        journal.execute("INSERT OR IGNORE INTO run VALUES (1, ?, ?, ?)",
+                        (endpoint_binding, plan_hash, datetime.now(timezone.utc).isoformat()))
         if journal.execute("SELECT binding FROM run").fetchone()[0] != endpoint_binding:
             raise ValueError("provider endpoint or prepared configuration changed")
         journal.commit()
@@ -278,7 +283,9 @@ def evidence(registry, directory):
     if not journal_path.is_file():
         raise ValueError("API collection has not started")
     with closing(sqlite3.connect(journal_path)) as journal:
-        started = journal.execute("SELECT started FROM run").fetchone()[0]
+        started, plan_hash = journal.execute("SELECT started, plan_hash FROM run").fetchone()
+        if plan_hash != digest(plan):
+            raise ValueError("prepared configuration changed after collection began")
         attempts = dict(journal.execute("SELECT task, result FROM attempts"))
     if attempts.keys() - {t["task_id"] for t in tasks}:
         raise ValueError("attempt journal contains an unknown task")

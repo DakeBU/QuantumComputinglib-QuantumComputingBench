@@ -1,0 +1,123 @@
+# Measure premise composition in quantum computing
+
+**Status:** proposed study protocol. The public API pilot calibrates response
+collection and scoring. The matched graph study requires independently reviewed
+task families, a frozen information policy, and recorded model runs.
+
+## Scientific position
+
+QuantumQA combines deterministic scientific checks and semantic audit for
+physics QA and reinforcement learning. AxQM supplies 1,019 Lean proof tasks
+from 479 Nielsen–Chuang items and retains private reference proofs. The
+QAlg/QIT benchmarks evaluate 36 plus 40 formal targets and compare task-only
+access with library-augmented deduction. The authors report gains under LAD and
+document historical execution differences that limit attribution to library
+access. These are different evaluation questions.
+[QuantumQA](https://aclanthology.org/2026.acl-long.1423/) ·
+[AxQM](https://arxiv.org/abs/2609.05157) ·
+[QAlg/QIT](https://arxiv.org/abs/2607.21533)
+
+The QCB study asks whether typed relationships among known quantum results help
+a model carry assumptions across a composition, diagnose a failed implication,
+and justify a repair. The Lean Graph locates declarations and the verified
+library interfaces. The Functor Hypergraph provides curated candidate
+relationships, including joint premises and failure boundaries. For each scored
+relationship, document the exact premise set, the implication or transport
+being assessed, the proof or counterexample, and its current evidence class.
+An import, shared symbol or proposed edge alone has no entailment status.
+
+## Matched conditions
+
+| Condition | Model input | Comparison |
+| --- | --- | --- |
+| Question only | Exact problem, assumptions, conventions and response contract | Baseline |
+| Flat declarations | Baseline plus a fixed list of approved declaration cards | Compare against question only to estimate the effect of supplying premises |
+| Structured relations | Same declaration text and stable IDs plus reviewed relationship metadata | Compare against the flat list to estimate the effect of supplying relationships |
+
+Freeze task, model snapshot or disclosed alias, harness, output cap, timeout,
+attempt policy, and allowed tools within each matched comparison. Record the
+exact token counts and result for each condition. As an additional control,
+match the input length with precommitted neutral metadata and test sensitivity
+to the ordering of cards. Without that control, the structured comparison
+estimates the effect of supplying the relationship information with its context
+overhead, not a benefit attributable solely to graph representation.
+Keep conditions in fresh independent sessions. Preassign the tasks, families,
+condition order and repetitions before collecting results. Preserve any
+missed dispatches, errors and unknown usage records.
+
+The current course's `root_only` and `proof_dag` are proof submission modes.
+Both expose the supplied obligation graph. Use a separate data projection for
+the conditions above. In the Lean-assisted study, hold the compiler
+environment and allowed imports fixed so that changing consultation context
+does not change what Lean can prove. Restrict other retrieval or file access
+according to the declared condition and check for accessible exact-root
+shortcuts. Run generated proofs only under an accepted isolated verifier.
+
+## Candidate work packages
+
+1. **State preparation.** Use [SP005](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/cores/qcb-core-sp-005/)
+   as an editorial example for the marginal norm identity and the existing
+   semantic contrast. Develop separate family-audited cases distinguishing norm
+   preservation from linearity, then advance to SP007's chronological transfer
+   contraction and its clean-input column condition. Keep related variants in
+   the same family during split allocation.
+2. **Block encoding.** Use BE109 and BE112 as a development exercise. The
+   coefficient/selector/system tensor lift, controlled amplitude blocks and
+   system permutation all contribute to product unitarity. The statements
+   about a fixed projected block or deterministic workspace cleanup have
+   their own premises. Replacing the final PREPARE adjoint by a different
+   unitary preserves unitarity and can change the selected block. Ask for a
+   concrete distinguishable branch or cleanup witness and an exact replacement
+   contract. For a one-qubit selector with PREPARE = Hadamard and identity
+   intermediate gates, PREPARE followed by its adjoint gives the identity.
+   Replacing the last gate by the identity gives Hadamard, also unitary. The
+   clean-zero entry changes from 1 to 1/sqrt(2) and the output on clean input
+   has nonzero amplitude on the dirty selector. This is a development example.
+   Use LA004 and BE001 to audit ordered register projection and scale.
+3. **Transfer from a block to a state.** Use the curated
+   `transport:be-to-sp` proposal to generate candidate contracts only. For
+   normalized input `psi`, positive scale `alpha` and an exact block
+   `A / alpha`, the successful branch is `A psi / alpha` with probability
+   `||A psi||² / alpha²`. A normalized conditional state needs nonzero
+   `A psi`. Any efficient preparation claim requires the success and input
+   access cost assumptions of its own contract. Admit only the checked claims.
+
+SP005 and SP007 are public-test references, and BE109/BE112 are development
+references. Their existing statements and solutions are exposed through the
+project. Use them to calibrate the protocol without moving any core across
+splits. Before admitting a new hidden cohort, audit semantic equivalence and
+construction-family reuse across training, reference libraries, workbook,
+other benchmarks and all evidence visible to the model. Keep new withheld
+roots, counterexamples and authored solutions in owner-controlled storage.
+
+## Acceptance and reporting
+
+- Bind every admitted family to independent question-first review, exact
+  source locations, graph snapshot, topic and split. For a paired NL and Lean
+  task, use separate semantic review to check hypotheses, phase, tensor order,
+  dimensions and exact conclusion. Report reviewed scope for each task.
+- Include positive, wrong-goal and missing-premise controls. For repairs,
+  publish success criteria for equivalent alternatives. An accepted Lean
+  theorem certifies its exact checked proposition. Mathematical explanation,
+  premise selection, intermediate claim validity and final completion have
+  separate grades.
+- Report both members of each contrast jointly, and record missed or
+  unnecessary premises, valid counterexamples and semantically faithful
+  repairs. Report raw counts and paired wins, losses and ties. With repeated
+  runs, report uncertainty using pairs or families as the sampling units.
+  Break results down by topic and relationship type only where denominators
+  support interpretation. Record tokens, tool calls, end-to-end duration
+  and any verifiable price metadata separately from correctness.
+- Link public task-level results to the exact reviewed graph nodes and proof
+  receipts. Report unknowns and the public exposure boundary. A successful
+  public calibration run provides no estimate of unseen-family transfer.
+- Use checked claim/repair pairs as potential supervision after verifying the
+  train–test separation. Keep the original claim, exact checked formal
+  statement, verifier outcome, dependency IDs and repair. A compiling tactic
+  on an intermediate goal carries no automatic positive process reward.
+
+The first deliverable is a reviewer-approved comparison packet containing
+matched prompts, exact proposition/edge IDs, complete premise sets, a rubric
+and reference evidence for at least one composition and one failure
+boundary. Follow it with a multi-family pilot that precommits its paired
+analysis. Record null or negative results alongside improvements.

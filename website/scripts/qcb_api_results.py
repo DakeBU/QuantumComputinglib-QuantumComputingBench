@@ -50,6 +50,8 @@ def render_results(runs):
         rendered.append(f'<p>API-reported model {escape(model_names)}. Output cap {profile["max_output_tokens"]:,} '
                         f'using <code>{escape(profile["token_field"])}</code>. Reasoning setting {escape(profile["reasoning_effort"] or "provider default")}. '
                         f'Timeout {profile["timeout_seconds"]} s. Endpoint protocol <code>{escape(profile["adapter"])}</code>. Source <code>{row["source_commit"]}</code>.</p>')
+        exposure = profile["known_exposure"].replace("_", " ")
+        rendered.append(f"<p>Prior public-material access {exposure} (operator declaration).</p>")
         rendered.append("<p>" + escape(elapsed) + ". " + " · ".join(
             f'{label}: {data["sum"]:,} ({data["observed"]}/{row["planned"]} reported)' if data["sum"] is not None else f"{label}: unavailable"
             for label, data in (("Input tokens", row["usage"]["input_tokens"]), ("Output tokens", row["usage"]["output_tokens"]))) + ".</p>")
@@ -61,6 +63,7 @@ def render_results(runs):
                 note += ", correct decision" if task["decision_correct"] else ", incorrect decision"
             if task["rubric_score"] is not None:
                 note += f', {task["review_kind"]} rubric {task["rubric_score"]:.1%}'
-            rendered.append(f"<li>{links} · {escape(note)}</li>")
+            source = f'<a href="../evaluation/graph-evidence/index.html#{escape(task["id"])}">Graph evidence</a>'
+            rendered.append(f"<li>{links} · {escape(note)} · {source}</li>")
         rendered.append("</ul></details>")
     return "".join(rendered) + "</section>"

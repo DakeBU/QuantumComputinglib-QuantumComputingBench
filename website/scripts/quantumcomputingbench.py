@@ -62,6 +62,7 @@ def presentation_contract():
     paths = ("website/scripts/qcb_math.py", "website/static/qcb-math.css",
              "website/scripts/qcb_expert.py", "website/static/qcb-expert.css", "website/static/qcb-expert.js",
              "website/scripts/qcb_benchmark_center.py", "website/scripts/qcb_api_results.py",
+             "website/scripts/qcb_api_evidence.py",
              "benchmarks/quantumcomputingbench/src/qcb_api_eval.py", "benchmarks/quantumcomputingbench/src/qcb_bench_runtime.py",
              "website/scripts/qcb_navigation.py", "website/static/quantumcomputingbench.css", "website/static/quantumcomputingbench.js",
              "website/scripts/qcb_lean_reader.py", "website/scripts/qcb_lean_qa_reader.py",
@@ -701,9 +702,12 @@ def publish(root):
     diagnostic_report = publish_diagnostics(write, intro, diagnostic_packet, diagnostic_qualification, context["commit"], expert_index)
     expert_report = publish_expert(write, intro, expert_index)
     from website.scripts.qcb_api_results import approved_runs
+    from website.scripts.qcb_api_evidence import project as api_evidence_project
     api_runs = approved_runs(registry)
+    api_evidence = api_evidence_project(registry, expert_index)
+    write_json(data_dir / "api-evidence.json", api_evidence)
     write_json(data_dir / "api-results.json", {"schema_version": "qcb.api_results.v1", "runs": api_runs})
-    benchmark_center = publish_center(write, intro, catalog, registry, context["commit"], runtime_environment, api_runs)
+    benchmark_center = publish_center(write, intro, catalog, registry, context["commit"], runtime_environment, api_runs, api_evidence)
     from qcb_assessment_bank import public_status as assessment_public_status
     from qcb_assessment_v3 import public_status as assessment_v3_status
     from website.scripts.qcb_assessment_reader import publish_assessment, training_package as assessment_training_package
@@ -939,6 +943,13 @@ def check_site(root):
         course_views=views, diagnostics=diagnostic_packet)
     if expert_index != expected_expert:
         raise ValueError("expert graph/source projection differs from the exact current registry")
+    from website.scripts.qcb_api_evidence import ROUTE as api_evidence_route, project as api_evidence_project, render_evidence
+    api_evidence = api_evidence_project(registry, expected_expert)
+    evidence_page = (root / api_evidence_route / "index.html").read_text(encoding="utf-8")
+    if (read_json(root / "data/quantumcomputingbench/api-evidence.json") != api_evidence
+            or manifest["benchmark_center"]["api_evidence_digest"] != digest(api_evidence)
+            or render_evidence(api_evidence) not in evidence_page):
+        raise ValueError("API graph evidence differs from the qualified source index")
     check_diagnostic_pages(root, diagnostic_packet, diagnostic_qualification, manifest, expert_index)
     if (manifest.get("experimental_course", {}).get("course_digest") != course_report["course_digest"]
             or manifest["experimental_course"]["distinct_shared_cores"] != course_report["distinct_shared_cores"]

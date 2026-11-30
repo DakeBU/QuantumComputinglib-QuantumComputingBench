@@ -38,7 +38,7 @@ def registry():
 
 def profile(adapter):
     return {"provider": "Fixture service", "model": "fixture-model", "adapter": adapter, "token_field": "max_tokens",
-            "max_output_tokens": 1024, "reasoning_effort": None, "timeout_seconds": 5}
+            "max_output_tokens": 1024, "reasoning_effort": None, "timeout_seconds": 5, "known_exposure": "unknown"}
 
 
 class FixtureHandler(BaseHTTPRequestHandler):
@@ -107,6 +107,14 @@ class ApiEvalTests(unittest.TestCase):
         self.assertIsNone(result["rubric_mean"])
         self.assertIn("Ungraded", render_results([result]))
         self.assertIn("../../cores/core-0/index.html", render_results([result]))
+        self.assertIn("graph-evidence/index.html#qcb-task-", render_results([result]))
+        self.assertIn("Prior public-material access unknown", render_results([result]))
+        plan_path = run / "operator/api-plan.json"
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        plan["profile"]["known_exposure"] = "known_prior_access"
+        plan_path.write_text(json.dumps(plan), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "changed after collection"):
+            evidence(self.registry, run)
         modified = deepcopy(submitted)
         modified["rows"].pop()
         with self.assertRaisesRegex(ValueError, "all planned"):

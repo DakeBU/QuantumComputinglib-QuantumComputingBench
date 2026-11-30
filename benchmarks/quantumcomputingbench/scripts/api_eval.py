@@ -9,7 +9,7 @@ from pathlib import Path
 B = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(B / "src"))
 from qcb_api_eval import (
-    ADAPTERS, RESULTS, TOKENS, VIEWS, bounded_json, collect, evidence, evaluate_submission,
+    ADAPTERS, KNOWN_EXPOSURES, RESULTS, TOKENS, VIEWS, bounded_json, collect, evidence, evaluate_submission,
     pilot_tasks, prepare, public_result, suite_identity, summary,
 )
 from qcb_bench_runtime import build_registry, read_jsonl, review_pack, write_jsonl
@@ -29,6 +29,7 @@ def main():
     init.add_argument("--token-field", choices=sorted(TOKENS), default="max_tokens")
     init.add_argument("--max-output-tokens", type=int, default=4096)
     init.add_argument("--reasoning-effort")
+    init.add_argument("--known-exposure", choices=sorted(KNOWN_EXPOSURES), default="unknown")
     init.add_argument("--timeout-seconds", type=int, default=120)
     run = commands.add_parser("collect")
     run.add_argument("--run-dir", type=Path, required=True)
@@ -55,7 +56,8 @@ def main():
                               "views": [t["view_id"] for t in pilot_tasks(registry, track)]} for track in VIEWS}
         elif args.command == "prepare":
             profile = {key: getattr(args, key) for key in ("provider", "model", "adapter", "token_field",
-                                                           "max_output_tokens", "reasoning_effort", "timeout_seconds")}
+                                                           "max_output_tokens", "reasoning_effort", "timeout_seconds",
+                                                           "known_exposure")}
             result = prepare(registry, args.run_dir, args.track, profile)
         elif args.command == "collect":
             result = collect(registry, args.run_dir, limit=args.limit)

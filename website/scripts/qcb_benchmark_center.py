@@ -30,7 +30,7 @@ def source_link(commit, path, label):
     return '<a href="https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/blob/' + commit + '/' + path + '">' + esc(label) + '</a>'
 
 
-def publish_center(write, intro, catalog, registry, publication_commit, environment=None, api_runs=()):
+def publish_center(write, intro, catalog, registry, publication_commit, environment=None, api_runs=(), api_evidence=None):
     from website.scripts.qcb_api_results import render_results
     tasks = registry['tasks']
     splits = Counter(t['split'] for t in tasks)
@@ -58,11 +58,19 @@ def publish_center(write, intro, catalog, registry, publication_commit, environm
     page('quickstart/', 'First CPU check', 'Verify the task and grading pipeline before using a model service.', content)
 
     content = '<p>' + api_guide + '</p><p>Start with a fixed public pilot in Python. Select an exact model ID, authorize one API request, then collect the remaining tasks with the same settings. Submit the run privately for review.</p>'
+    if api_evidence is not None:
+        content += '<p><a href="graph-evidence/index.html">Locate the pilot tasks in the Lean Graph</a></p>'
     content += '<ol class="qcb-workflow"><li><h2>Choose a capability</h2><p>Use <code>--track nonlean</code> for mathematical answers and rubric review. Use <code>--track semantic</code> for paired decisions and mathematical explanations.</p></li>'
     content += '<li><h2>Prepare answer-free input</h2>' + commands(CLI + 'prepare-run --split test_public --track nonlean --output _out/qcb-nl-run-001') + '<p>Give the student only <code>input/tasks.jsonl</code>. Copy <code>output/responses.template.jsonl</code> for the response schema. Keep the source repository and operator files outside a closed-book student workspace.</p></li>'
     content += '<li><h2>Collect and score responses</h2><p>Use your model or agent to fill the bound response records. Record model/checkpoint, prompt template, thinking mode, decoding and token/call/time budgets. This command does not call a model:</p>' + commands(CLI + 'score --manifest _out/qcb-nl-run-001/manifest.json --responses PATH_TO_RESPONSES.jsonl --output _out/qcb-nl-score-001.json') + '</li></ol>'
     content += '<p><a href="review/index.html">Review mathematical explanations →</a> · <a href="../protocol/index.html">Understand the score dimensions</a></p><p class="qcb-status-line">Public answers exist. Report exposure and contamination limits; an answer-free export is not a hidden test set.</p>'
     page('evaluation/', 'Evaluate knowledge & reasoning', 'A complete evaluation needs the model response and a defensible score for the requested mathematical capability.', content)
+
+    if api_evidence is not None:
+        from website.scripts.qcb_api_evidence import ROUTE, render_evidence
+        page(ROUTE.removeprefix(HUB + "run/"), "Graph evidence for the API pilot",
+             "Trace each evaluation task to the quantum mathematics it examines and its recorded Lean evidence.",
+             render_evidence(api_evidence))
 
     content = section('Create an operator-only review pack', commands(CLI + 'review-pack --manifest _out/qcb-nl-run-001/manifest.json --responses PATH_TO_RESPONSES.jsonl --output _out/qcb-nl-review-001') + '<p>The pack joins the exact question, actual response, reference, weighted rubric and graph anchors. Missing, abstained and blocked responses remain visible. Never give this pack to the student.</p>', 'review-pack')
     content += section('Grade the reasoning, then rescore', '<p>A human or disclosed AI reviewer completes <code>reviews.template.jsonl</code> using the unchanged criteria and saves <code>reviews.completed.jsonl</code>. Accept valid alternative arguments; matching the reference wording is not the criterion.</p>' + commands(CLI + 'score --manifest _out/qcb-nl-run-001/manifest.json --responses PATH_TO_RESPONSES.jsonl --reviews _out/qcb-nl-review-001/reviews.completed.jsonl --output _out/qcb-nl-reviewed-score-001.json'), 'score')
@@ -79,6 +87,8 @@ def publish_center(write, intro, catalog, registry, publication_commit, environm
     content = render_results(api_runs)
     content += section('What a publishable result should contain', '<ul><li>Model, checkpoint, harness revision, exposure mode and source/task hashes.</li><li>Planned-task counts, missing and blocked outcomes, plus subject and task-mode breakdowns.</li><li>Semantic decision accuracy, reviewed mathematical argument scores and isolated formal completion as separate dimensions.</li><li>Tokens, tool calls, elapsed time and run artifacts under a declared budget.</li></ul>', 'report')
     content += '<p>' + api_guide + ' · <a href="../evaluation/index.html">Prepare an evaluation</a> · <a href="../../../data/quantumcomputingbench/api-results.json">Download public result records</a></p>'
+    if api_evidence is not None:
+        content += '<p><a href="../evaluation/graph-evidence/index.html">Trace results to source and graph evidence</a></p>'
     page('results/', 'Results & reporting', 'Comparable results need reproducible task bindings and explicit scoring evidence.', content)
 
     content = section('Export train-only supervision', commands(CLI + 'export --purpose training --split train --output _out/qcb-train-001.jsonl') + '<p>Includes inherited train questions, assumptions, answers and rubrics. Preserve family/split identity across views; keep public-test data outside supervised training. A teacher-data export is not a training launch.</p><p><a download href="../../../data/quantumcomputingbench/runtime/train.jsonl">Download train-only JSONL</a>.</p>', 'export')
@@ -105,4 +115,9 @@ def publish_center(write, intro, catalog, registry, publication_commit, environm
     standard = source_link(publication_commit, 'benchmarks/quantumcomputingbench/BENCHMARK_STANDARD.md', 'Benchmark standard and coverage roadmap')
     content += section('Portable and inspectable tasks', '<p>Inspired by <a href="https://arxiv.org/abs/2601.11868">Terminal-Bench</a>, each task separates the instruction, environment, reference solution and verifier. Following <a href="https://arxiv.org/abs/2103.03874">MATH</a>, <a href="https://arxiv.org/abs/2109.00110">miniF2F</a> and <a href="https://arxiv.org/abs/2306.15626">LeanDojo</a>, we preserve worked mathematics, exact formal targets and family-split boundaries. These are design precedents; our format and qualification status are separate.</p><p>' + standard + ' · ' + docs + ' · ' + benchcard + ' · <a href="../../evidence/index.html">Release boundaries</a></p>', 'contract')
     page('protocol/', 'Task & scoring contract', 'Understand what a result demonstrates before comparing models.', content)
-    return {'schema_version': 'qcb.benchmark_center.v2', 'task_views': len(tasks), 'canonical_cores': len(catalog['cores']), 'routes': routes, 'published_api_runs': len(api_runs)}
+    result = {'schema_version': 'qcb.benchmark_center.v2', 'task_views': len(tasks), 'canonical_cores': len(catalog['cores']),
+              'routes': routes, 'published_api_runs': len(api_runs)}
+    if api_evidence is not None:
+        from qcb_core import digest
+        result["api_evidence_digest"] = digest(api_evidence)
+    return result

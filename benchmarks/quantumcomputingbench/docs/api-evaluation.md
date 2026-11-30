@@ -13,9 +13,17 @@ every model in the comparison.
 The semantic contrasts are a diagnostic within closed-book mathematical QA.
 Every request contains the question, assumptions, conventions and response
 instructions. The public source collection includes worked answers, so report
-the run as a public-test pilot and disclose any known task or answer exposure.
+the run as a public-test pilot. Record known access to tasks or solutions with
+`--known-exposure known_prior_access`. Use `no_known_prior_access` only
+when supported. The default `unknown` is appropriate when pretraining or
+post-training exposure cannot be established. These are operator declarations.
 The [Lean v7 guide](../tracks/lean/COURSE_V7.md) defines the protocol for
 tool-assisted formal completion with an isolated verifier.
+The [matched premise-composition study](graph-composition-study.md) specifies
+the separate research experiment on Lean Graph and Functor Hypergraph access.
+The [pilot evidence page](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/run/evaluation/graph-evidence/)
+joins each task to exact frozen declaration anchors and any supplied Lean course
+companion. Its downloadable JSON is for review; keep it outside the model input.
 
 ## Collect responses
 
@@ -52,7 +60,7 @@ mutable aliases. See the [Gemini compatibility guide](https://ai.google.dev/gemi
 [Anthropic Messages reference](https://platform.claude.com/docs/en/api/messages).
 
 The plan records the model, task hashes, prompt hashes, output cap, requested
-reasoning effort and request timeout. The default output cap is 4,096 tokens.
+reasoning effort, request timeout and prior exposure declaration. The default output cap is 4,096 tokens.
 Chat supports `--reasoning-effort` on compatible providers. When it is omitted,
 generation uses provider defaults. A requested cap can cover different token
 classes on different APIs. Compare matched profiles and disclose provider
