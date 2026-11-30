@@ -64,6 +64,8 @@ class HierarchyTests(unittest.TestCase):
         result = pages[nav.HUB + 'run/results/']
         self.assertIn('data-qcb-results-status="no_model_results"', result)
         self.assertIn('No measured model leaderboard', result)
+        self.assertIn('api-results.json', result)
+        self.assertIn('docs/api-evaluation.md', result)
         self.assertNotIn('<table', result)
         lean = pages[nav.HUB + 'run/agentic-lean/']
         self.assertIn('--exposure approved_interface', lean)

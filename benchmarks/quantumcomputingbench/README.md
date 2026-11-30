@@ -66,6 +66,10 @@ Question authoring, reference validation and workflow smoke tests can run
 without a model endpoint. Actual model responses can be collected later under
 the same run and scoring contracts.
 
+The [public API pilot](docs/api-evaluation.md) collects the same task set across
+model endpoints, exports it for independent review, and builds the community
+results page from maintainer-approved summaries.
+
 The [Lean curriculum](tracks/lean/COURSE_V4.md) complements the NL track with
 21 existing shared cores: contract understanding, local proofs, interface
 composition and parameterized arguments. Use the

@@ -64,7 +64,8 @@ def check_hierarchy(page, base, root, manifest, output):
     if not page.locator('#graph[open]').count() or page.locator('#solution[open]').count():
         raise AssertionError('A graph deep link failed or exposed a solution.')
     page.goto(base + HUB + 'run/results/index.html', wait_until='networkidle')
-    if not page.locator('[data-qcb-results-status="no_model_results"]').is_visible():
+    state = 'community_api_results' if manifest['benchmark_center']['published_api_runs'] else 'no_model_results'
+    if not page.locator(f'[data-qcb-results-status="{state}"]').is_visible():
         raise AssertionError('The results page conflates workflow fixtures with measured models.')
     return {'landing_checks': rows, 'task_pagination_and_filters': True, 'graph_deep_link': True,
             'results_evidence_boundary': True, 'canonical_admissions_changed': False}

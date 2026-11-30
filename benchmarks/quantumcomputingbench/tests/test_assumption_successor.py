@@ -240,6 +240,7 @@ class AssumptionSuccessorTests(unittest.TestCase):
             with patch.object(reader, 'load_catalog', return_value=(catalog, {current['core_id']: current}, self.graph)), \
                     patch.object(reader, 'math_notation_contract', return_value={'unit_fixture': True}), \
                     patch('website.scripts.qcb_expert.build_expert_index', return_value=None), \
+                    patch('website.scripts.qcb_api_evidence.project', return_value=None), \
                     patch('website.scripts.qcb_expert.publish_expert', return_value={'unit_fixture': True, 'routes': []}), \
                     patch('qcb_nonlean_workbook.load_workbook', return_value={'entries': []}), \
                     patch('qcb_nonlean_workbook.check_publication_sources'), \
