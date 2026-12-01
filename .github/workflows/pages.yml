@@ -47,7 +47,10 @@ on:
       - "HARNESS.md"
       - "AGENTS.md"
       - ".github/workflows/pages.yml"
+      - ".github/workflows/qcb-release-contracts.yml"
   workflow_dispatch:
+  # A migration must pass the same real publication checks BEFORE main merge.
+  pull_request:
 
 permissions:
   contents: read
@@ -60,13 +63,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  qcb-contracts:
+    uses: ./.github/workflows/qcb-release-contracts.yml
+
+  # Expose the exporter's own exit status/traceback before the long historical
+  # contracts finish. This clean checkout does not supply artifacts to verify.
+  robin-export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --only-binary=numpy -r requirements-executable.txt
+      - run: python3 -X faulthandler tools/export_robin_evolution.py --task QBE-ROBIN-BE-WARM-001 --arm warm
+
   verify:
+    needs: [qcb-contracts, robin-export]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+
+      # NumPy 1.26.4 supports CPython 3.9 through 3.12. Do not silently
+      # source-build it against the hosted runner's changing system Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Detect proof-layer changes
         id: proof_changes
@@ -103,7 +132,7 @@ jobs:
 
       - name: Require complete Hermite inputs
         run: |
-          python3 -m unittest tools.test_hermite_artifacts website.scripts.test_proof_inputs website.scripts.test_hermite_case website.scripts.test_lean_publication_gate
+          python3 -m unittest tools.test_hermite_artifacts tools.test_technical_lemma_registry website.scripts.test_proof_inputs website.scripts.test_hermite_case website.scripts.test_lean_publication_gate
           python3 tools/check_hermite_artifacts.py
 
       - name: Set up Lean and fetch the Mathlib cache
@@ -115,7 +144,7 @@ jobs:
           use-mathlib-cache: true
 
       - name: Install executable-verification dependencies
-        run: python3 -m pip install -r requirements-executable.txt -r benchmarks/quantumcomputingbench/requirements.txt
+        run: python3 -m pip install --only-binary=numpy -r requirements-executable.txt -r benchmarks/quantumcomputingbench/requirements.txt
 
       - name: Revalidate the committed Hermite executable packet
         run: |
@@ -204,7 +233,7 @@ jobs:
 
       - name: Verify the CPU student workspace and separate grader
         run: |
-          python3 benchmarks/quantumcomputingbench/scripts/bench.py bundle --track semantic --split test_public --output "$RUNNER_TEMP/qcb-portable"
+          python3 benchmarks/quantumcomputingbench/scripts/current_bench.py --version qcb-current-lean433-v1 bundle --track semantic --split test_public --output "$RUNNER_TEMP/qcb-portable"
           python3 benchmarks/quantumcomputingbench/scripts/container_smoke.py --bundle "$RUNNER_TEMP/qcb-portable" --output _out/qcb-container-smoke
 
       - name: Build and verify the unified site

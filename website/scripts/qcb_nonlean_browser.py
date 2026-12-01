@@ -8,9 +8,13 @@ from website.scripts.qcb_render_test_support import recover_prose_source
 from website.scripts.qcb_workbook_reader import common_error_texts, route
 
 
-def check_workbook(page, base, root, manifest, output):
+def check_workbook(page, base, root, manifest, output, *, provider=None):
     from qcb_nonlean_workbook import load_workbook
-    workbook = load_workbook()
+    if provider is None:
+        workbook = load_workbook()
+    else:
+        from website.scripts.qcb_current_reader import historical_payload
+        workbook = historical_payload(provider, "workbook")
     output = Path(output)
     if manifest['supplementary_workbook']['workbook_digest'] != workbook['workbook_digest']:
         raise AssertionError('Browser workbook differs from the source-qualified intake.')

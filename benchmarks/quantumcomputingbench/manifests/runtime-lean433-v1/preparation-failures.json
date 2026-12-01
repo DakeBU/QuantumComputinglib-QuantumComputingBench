@@ -1,0 +1,33 @@
+{
+  "schema_version": "qcb.runtime_association_preparation_failures.v1",
+  "version": "runtime-lean433-v1",
+  "identity": "agent-task:lean433-current-qa-map",
+  "admitted": false,
+  "current_benchmark_pass": false,
+  "failures": [
+    {
+      "attempt": 1,
+      "command": "python -m unittest discover -s benchmarks/quantumcomputingbench/tests -p test_runtime_association.py -v",
+      "failure_class": "IMPLEMENTATION_FAILED",
+      "tests_run": 0,
+      "elapsed_seconds": 0.454,
+      "error": "protected historical artifact changed: benchmarks/quantumcomputingbench/reports/lean-course-v4/diagnostics/analytic-full-decoder-input.json",
+      "source_sha256_raw": "a6fac7fa1b8eecc32108e32871e369faaaf9823e38edb9c6c179694b93caee23",
+      "test_sha256_raw": "a61d4f5be1c5eeb9ba22a9f130b4226774223eddf2b7509c0d9821b881380f74",
+      "diagnosis": "The preparation implementation incorrectly assumed every historical text Git blob was LF. This reviewed artifact retains CRLF in Git. No historical bytes were changed; protection now records raw-byte policy for exact raw-preserved Git objects and LF policy for ordinary transported text."
+    },
+    {
+      "attempt": 2,
+      "command": "python -m unittest discover -s benchmarks/quantumcomputingbench/tests -p test_runtime_association.py -v",
+      "failure_class": "IMPLEMENTATION_FAILED",
+      "tests_run": 15,
+      "failures": 1,
+      "elapsed_seconds": 18.618,
+      "error": "test_actual_graph_and_tail_or_missing_node_change_refused selected an added node rather than a frozen node; expected missing-frozen-ID refusal did not occur",
+      "source_sha256_raw": "ab88ced6a9ff6ac623cfa2b49d7a3909cd5d584aab6980ab7c865866eeb42824",
+      "test_sha256_raw": "a61d4f5be1c5eeb9ba22a9f130b4226774223eddf2b7509c0d9821b881380f74",
+      "diagnosis": "Corrected only the negative test's node selection to an actual frozen ID. The separate extra-node-admission negative remains strict. No graph identity or admission condition was weakened."
+    }
+  ],
+  "salvage": "Both implementation failures retained; neither is a mathematical counterexample or a claimed source/QA failure."
+}
