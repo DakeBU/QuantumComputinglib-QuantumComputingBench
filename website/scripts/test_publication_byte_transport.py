@@ -1,16 +1,22 @@
 """Exercise real Git checkout transport without changing the trusted checker."""
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
+from website.scripts import check_research_publications as publication_gate
 from website.scripts.check_research_publications import binding_digest, validate_record
 
 
 ROOT = Path(__file__).resolve().parents[2]
+C25_CHECKER_COMMIT = "9445dd2f19f10f6026fc16947248a3ccc772c43b"
+C25_CHECKER_BLOB = "fa590755db7a97e3c882cbfcb0792189aa47fdcc"
+C25_CHECKER_SHA256 = "f8f6d7232376b5bc19a480b7e0ef549a5fafa8d66017e07482f7e6999962f8ad"
 
 
 class PublicationByteTransportTests(unittest.TestCase):
@@ -93,8 +99,19 @@ class PublicationByteTransportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             binding_digest(self.root, self.record)
 
-    def test_actual_c25_runtime_inputs_keep_original_raw_bytes(self):
-        """No normalization exception or rewritten frozen report is allowed."""
+    def c25_checker_bytes(self):
+        """Replay the actual C25 checker, not the later maintenance dispatcher."""
+        import hashlib
+        name = "website/scripts/check_research_publications.py"
+        obj = C25_CHECKER_COMMIT + ":" + name
+        self.assertEqual(self.git(ROOT, "rev-parse", obj).decode().strip(),
+                         C25_CHECKER_BLOB)
+        raw = self.git(ROOT, "show", obj)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), C25_CHECKER_SHA256)
+        return raw
+
+    def test_historical_c25_runtime_inputs_keep_original_raw_bytes(self):
+        """Keep immutable C25 evidence separate from current checker admission."""
         packet = ROOT / "reviews/publication/finite-real-tensor-train/final-review-inputs-c25.json"
         self.assertTrue(packet.is_file())
         frozen = json.loads(packet.read_text(encoding="utf-8"))["input_sha256"]
@@ -102,11 +119,16 @@ class PublicationByteTransportTests(unittest.TestCase):
                  "reports/lean-433-migration/c25-cf77-context.md")
         import hashlib
         before = {name: (ROOT / name).read_bytes() for name in names}
-        for name, raw in before.items():
+        historical = dict(before)
+        historical[names[1]] = self.c25_checker_bytes()
+        self.assertNotEqual(before[names[1]], historical[names[1]],
+                            "the independently reviewed maintenance dispatcher is a successor")
+        self.assertEqual(frozen[names[1]], C25_CHECKER_SHA256)
+        for name, raw in historical.items():
             self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen[name])
         projection = Path(self.temp.name) / "actual-runtime-projection"
         projection.mkdir()
-        files = {".gitattributes": (ROOT / ".gitattributes").read_bytes(), **before}
+        files = {".gitattributes": (ROOT / ".gitattributes").read_bytes(), **historical}
         for name, raw in files.items():
             target = projection / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -122,10 +144,43 @@ class PublicationByteTransportTests(unittest.TestCase):
                 self.git(Path(self.temp.name), "clone", "-q", "--no-checkout", str(projection), str(dest))
                 self.git(dest, "config", "core.autocrlf", autocrlf)
                 self.git(dest, "checkout", "-q", "HEAD")
-                for name, raw in before.items():
+                for name, raw in historical.items():
                     self.assertEqual(raw, (dest / name).read_bytes(), name)
         for name, raw in before.items():
             self.assertEqual(raw, (ROOT / name).read_bytes())
+
+    def test_current_dispatcher_preserves_ordinary_policy_and_exact_maintenance_lane(self):
+        """Historical replay never accepts the current production checker for free."""
+        historical = ast.parse(self.c25_checker_bytes())
+        current = ast.parse((ROOT / "website/scripts/check_research_publications.py").read_bytes())
+        def functions(tree):
+            return {node.name: ast.dump(node, include_attributes=False)
+                    for node in tree.body if isinstance(node, ast.FunctionDef)}
+        old_functions, new_functions = functions(historical), functions(current)
+        for name in ("local_file", "load", "changed_modules", "binding_digest", "validate_record"):
+            self.assertEqual(old_functions[name], new_functions[name], name)
+
+        registry = publication_gate.load(ROOT, "website/research/publications.json")
+        ordinary = registry["records"]
+        maintenance = registry["maintenance_records"]
+        self.assertEqual((len(ordinary), len(maintenance)), (50, 1))
+        self.assertEqual(maintenance[0]["case"]["module"], "QuantumBlockEncoding/RobinMatrix.lean")
+        changed = sorted([row["module"] for row in ordinary] +
+                         [row["case"]["module"] for row in maintenance])
+        # Control only diff selection so this remains meaningful after merge.
+        # Both validators, all current evidence/files and Git baseline checks run.
+        with patch.object(publication_gate, "changed_modules", return_value=changed):
+            result = publication_gate.check(ROOT, "CONTROLLED_CURRENT_REGISTRY_SELECTION")
+        self.assertEqual(result["accepted_module_packets"], 51)
+        self.assertEqual(result["source_assimilated_module_packets"], 50)
+        self.assertEqual(result["compatibility_maintenance_module_packets"], 1)
+        self.assertIs(result["natural_language_equivalence_proved"], False)
+        inventory = {row["fullName"]: row for row in json.loads(
+            (ROOT / "web/library/declarations.json").read_bytes())["declarations"]}
+        attempted_ordinary_robin = dict(ordinary[0], module=maintenance[0]["case"]["module"],
+                                       declarations=maintenance[0]["declarations"])
+        with self.assertRaisesRegex(ValueError, "unfinished/experimental source"):
+            validate_record(ROOT, attempted_ordinary_robin, inventory)
 
     def test_current_thin_lq_frozen_context_round_trip(self):
         """Check the actual complete bound tree, not only the small fixture."""
