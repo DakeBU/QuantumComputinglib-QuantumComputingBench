@@ -1,0 +1,40 @@
+"""Static replay parser regressions; these do not run Lean."""
+import importlib.util
+from pathlib import Path
+import unittest
+
+SPEC = importlib.util.spec_from_file_location("rotation_tree_replay", Path(__file__).with_name("replay.py"))
+replay = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(replay)
+
+
+def observations(axioms):
+    return "\n".join(f"'QuantumBlockEncoding.LatticeRotationTree.{name}' depends on axioms: [{axioms}]"
+                     for name in replay.PUBLIC_THEOREMS)
+
+
+class ReplayTests(unittest.TestCase):
+    def test_plain_ordinary_axioms(self):
+        self.assertEqual(len(replay.check_axioms(observations("propext, Classical.choice, Quot.sound"))), 3)
+
+    def test_actual_universe_annotated_format(self):
+        result = replay.check_axioms(observations("propext,\n Classical.choice.{u},\n Quot.sound.{u}"))
+        self.assertTrue(all(set(a) == replay.ALLOWED_AXIOMS for a in result.values()))
+
+    def test_missing_observation_rejects(self):
+        with self.assertRaisesRegex(ValueError, "missing"):
+            replay.check_axioms("")
+
+    def test_duplicate_observation_rejects(self):
+        raw = observations("propext")
+        with self.assertRaisesRegex(ValueError, "duplicated"):
+            replay.check_axioms(raw + "\n" + raw)
+
+    def test_extra_axiom_rejects(self):
+        for extra in ("sorryAx", "bad.{u}", "Classical.choiceFake"):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "unauthorized"):
+                replay.check_axioms(observations("propext," + extra))
+
+
+if __name__ == "__main__":
+    unittest.main()

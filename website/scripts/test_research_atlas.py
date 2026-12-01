@@ -18,9 +18,26 @@ class ResearchCatalogTests(unittest.TestCase):
     def test_catalog(self):
         atlas.validate_catalog(self.catalog)
 
+    def test_lattice_intake_is_pinned_and_not_promoted(self):
+        packet = atlas.context_packet(self.catalog, route_id="spw-conditional-mass")
+        family = next(f for f in packet["families"] if f["id"] == "family:conditional-mass-preparation")
+        self.assertEqual(family["lean_refs"], [])
+        self.assertEqual(family["technical_card"]["lean_status"], "obligation")
+        self.assertEqual(family["technical_card"]["lean_decl"], [])
+        self.assertIn("/4", family["formula"])
+        source = next(s for s in packet["sources"] if s["id"] == "anthropic-lattices-2026")
+        self.assertIn("487d55985d80f85f6b749248c513ec43eae38336", source["url"])
+        self.assertNotIn("/main/", source["url"])
+        self.assertIn("No upstream replay", source["formal_status"])
+        edge = next(e for e in packet["hyperedges"] if e["id"] == "transport:conditional-mass-state")
+        self.assertEqual(edge["status"], "proposal")
+        self.assertEqual(edge["lean_refs"], [])
+        self.assertEqual(edge["tails"], ["family:conditional-mass-preparation", "family:matrix-contract", "family:charged-access"])
+        self.assertIn("physical synthesis", edge["failure_boundary"])
+
     def test_every_requested_research_direction_has_acceptance_steps(self):
         routes = {item["id"]: item for item in self.catalog["wiki"]["routes"]}
-        self.assertEqual(set(routes), {"spw-structured", "spw-envelope", "spw-no-qram", "spw-controlled", "spw-ground", "spw-gibbs", "spw-fault-tolerant", "spw-verification", "spw-cvdv", "spw-walsh", "spw-diagonal", "spw-uncompute"})
+        self.assertEqual(set(routes), {"spw-structured", "spw-envelope", "spw-no-qram", "spw-controlled", "spw-ground", "spw-gibbs", "spw-fault-tolerant", "spw-verification", "spw-cvdv", "spw-walsh", "spw-diagonal", "spw-uncompute", "spw-conditional-mass"})
         self.assertTrue(all(len(r["steps"]) >= 3 for r in routes.values()))
 
     def test_cannot_promote_conceptual_functor(self):
