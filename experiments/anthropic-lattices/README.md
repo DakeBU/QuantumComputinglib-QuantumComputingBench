@@ -34,6 +34,21 @@ provider context**; main still has its distinct 4.29.1 context. Focused proof
 status must not be confused with production admission, full repository build,
 protected QA acceptance or deployment.
 
+**Migration compatibility (1 December 2026).** The unchanged adapter and its
+consumer tests also [recompiled against the proposed 4.33.0 release](../../reports/external-intake/anthropic-lattices/migration-provider-293df073/result.json)
+(`293df073`, PR #86). Both the imported real-amplitude provider and freshly
+produced adapter had the same compiled hashes as in focused attempt 02. The
+[actual transcript](../../reports/external-intake/anthropic-lattices/migration-provider-293df073/transcript.log)
+records all nine steps, theorem signatures and axiom dependencies. This is
+downstream compatibility with that candidate, not a main-branch or Graph/QA
+admission. No theorem, frozen seal, dependency or resource claim changed.
+
+A preceding run compiled successfully but was **not publishable**: one Lean
+dependency listing used the physical location of a shared Mathlib cache. Its
+private transcript digest is `306b098dab4cd6af51048b46e354072b99212beb8f3a5b6f6492196a80b009c3`.
+The replay now labels the resolved package root before exporting the log. The
+linked packet is a separate execution after that change, not a restamped log.
+
 ## Reproduce
 
 Supply an existing dependency checkout pinned to 4.33.0; no update or download

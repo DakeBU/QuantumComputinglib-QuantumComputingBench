@@ -14,6 +14,16 @@ def observations(axioms):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_shared_package_observation_preserves_module_but_not_host_location(self):
+        # Fictional roots, independent of OS and of the machine running tests.
+        base = r"X:\fixture\provider"
+        physical = r"Y:\fixture\cache\packages"
+        paths = [(base, "<dependency-checkout>"), (physical, "<dependency-checkout>/.lake/packages")]
+        for spelling in (physical, physical.replace("\\", "/")):
+            actual = replay.public_text(spelling + "/mathlib/Bounds.olean", paths)
+            self.assertEqual(actual, "<dependency-checkout>/.lake/packages/mathlib/Bounds.olean")
+        self.assertEqual(replay.public_text(base + "/Local.olean", paths), "<dependency-checkout>/Local.olean")
+
     def test_plain_ordinary_axioms(self):
         self.assertEqual(len(replay.check_axioms(observations("propext, Classical.choice, Quot.sound"))), 3)
 

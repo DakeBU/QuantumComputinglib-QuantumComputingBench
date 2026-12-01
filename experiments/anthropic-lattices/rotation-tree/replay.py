@@ -31,6 +31,14 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def public_text(text, replacements):
+    # Lean --deps can report the physical target of a shared Lake package
+    # directory rather than its lexical path in the provider checkout.
+    for old, new in sorted(replacements, key=lambda pair: len(pair[0]), reverse=True):
+        text = text.replace(old, new).replace(old.replace("\\", "/"), new)
+    return text
+
+
 def check_axioms(output: str) -> dict:
     found = {}
     for theorem in PUBLIC_THEOREMS:
@@ -58,7 +66,9 @@ def main() -> int:
     # Preserve failed/censored attempts, rather than overwriting their receipts.
     output.mkdir(parents=True, exist_ok=False)
     deps = args.dependency_checkout.resolve()
-    replacements = [(str(ROOT), "<repository>"), (str(deps), "<dependency-checkout>")]
+    packages = deps / ".lake" / "packages"
+    replacements = [(str(ROOT), "<repository>"), (str(deps), "<dependency-checkout>"),
+                    (str(packages.resolve()), "<dependency-checkout>/.lake/packages")]
     logs, commands = [], []
     report = {"schema_version": 1, "status": "RUNNING", "admission": "EXPERIMENTAL_NOT_PRODUCTION",
               "scope": "actual circuit tree precision and existing table-preparation consumer only",
@@ -67,9 +77,7 @@ def main() -> int:
     start = time.monotonic()
 
     def sanitize(text):
-        for old, new in sorted(replacements, key=lambda pair: len(pair[0]), reverse=True):
-            text = text.replace(old, new).replace(old.replace("\\", "/"), new)
-        return text
+        return public_text(text, replacements)
 
     def run(label, command, *, env=None, timeout=300):
         commands.append(label)
