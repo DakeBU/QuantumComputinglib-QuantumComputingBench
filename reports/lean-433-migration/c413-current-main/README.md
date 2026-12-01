@@ -36,13 +36,20 @@ current runtime associations still reject the changed sources. The 4.33
 library compile does not authorize replacing old source hashes, questions,
 answers, splits, scores, reviews or execution reports. An explicit additive
 current-runtime association and fresh reference receipts are in preparation;
-full QA, Blueprint/site/browser and required CI admission remain mandatory.
+full QA, unified site/browser and required CI admission remain mandatory.
+
+The standalone [Blueprint build](blueprint-observation.json) has now completed
+under the exact 4.33 runtime. Sequential chapter targets avoided an initial
+parallel-build environment failure; the unchanged build script then checked
+fragments, search, style options and local-path sanitization. This is not yet
+the unified site, browser review or a deployed release.
 
 Separate bounded fixed-reference diagnostics have actually compiled the old
 reference roots and six applications with real wrong-type and unfinished-proof
 negative controls. Those observations are not canonical QA admission or
 new model-performance evidence. Historical packet identities and current
-compiler observations remain distinct.
+compiler observations remain distinct. The [text evidence archive](fresh-reference/README.md)
+retains the failures, successful replay, helpers and precise reproduction scope.
 
 The Anthropic lattice-work adapter remains a separate draft checkpoint; this
 integration does not merge it, solve the Hermite finite-bit root, or claim the
