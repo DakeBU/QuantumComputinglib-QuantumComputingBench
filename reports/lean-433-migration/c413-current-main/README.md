@@ -54,3 +54,17 @@ retains the failures, successful replay, helpers and precise reproduction scope.
 The Anthropic lattice-work adapter remains a separate draft checkpoint; this
 integration does not merge it, solve the Hermite finite-bit root, or claim the
 new textbooks or full lattice papers have been formalized.
+
+## Additive association and reference-proof checkpoints
+
+The [revision-002 association review](../../../reviews/lean-433-integration-20261201/source-association/002/REPORT.md)
+preserves the original QA dispositions and independently checks actual rendered
+declaration fragments/source links. [Rendered observations](blueprint-associations/README.md)
+are artifact inspection, not unified-site/browser/deployment approval.
+
+Actual current-context replay also exposed old reference-proof incompatibilities.
+Six [bounded proof-only successors](reference-repairs/README.md) have a distinct
+source/task review and a successful actual focused compiler receipt. Per-task
+exact-import/dependency submission, fresh final and negative-control replays
+remain a separate gate; original failed batches are not relabelled successful.
+The pending runtime input package is likewise not a current QA admission.
