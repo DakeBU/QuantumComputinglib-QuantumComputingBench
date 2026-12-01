@@ -1,0 +1,69 @@
+# Anthropic lattice algorithms and shared quantum mechanisms
+
+Pinned source: [anthropics/formal-math, lattices](https://github.com/anthropics/formal-math/tree/487d55985d80f85f6b749248c513ec43eae38336/lattices),
+commit `487d55985d80f85f6b749248c513ec43eae38336`.
+The source is Apache-2.0, Copyright 2026 Anthropic, PBC. Its exact
+[LICENSE](LICENSE) and [NOTICE](NOTICE) are retained here. The repository's
+own default remains MIT; adapted upstream proof material retains Apache-2.0.
+The four PDFs and the full upstream proof tree are not copied into this repository.
+
+## What is being reused
+
+The useful first bridge is a refinement of the existing real-amplitude
+preparation tree, not a second state/circuit API. Upstream
+`QL.sum_amps_sub_sq_le` bounds the sum of squared amplitude errors by
+tree depth times the squared conditional-angle error. Our existing circuit
+already has low-bit-first preparation, exact uniformly controlled RY blocks
+and an all-zero first-column contract. Standard RY uses half the supplied
+angle, so the candidate local bound is `n * delta^2 / 4`, not `n * delta^2`.
+This controls the **logical conditional angles before** exact multiplexor
+decomposition. Independent rounding of the resulting physical gates still
+uses the existing aligned-circuit perturbation theorem.
+
+The next source route is conditional-mass or CDF-based preparation. A small
+description of a density is not sufficient: one must compute the conditional
+masses or cumulative weights on every required prefix with controlled bit
+length and reversible workspace. Upstream's enumerated-weight route explicitly
+requires polynomial access to the support size `2^g`; its CDF route makes a
+different, stronger structural promise.
+
+Lattice-Gaussian preparation, fixed-point amplification, finite-angle
+computation and reversible compilers are separately scoped follow-ups. They
+do not make arbitrary amplitude tables efficient. An upstream Gaussian
+statement with `for every input, there exists a unit phase` is not yet a
+phase-clean coherent family supplier for PREPARE–SELECT.
+
+## Evidence and toolchain boundaries
+
+The [source manifest](source-manifest.json) is generated from exact Git blobs.
+It records file hashes, roles and lexical imports/trust markers, **not**
+elaborated theorem dependencies or successful kernel replay. `Challenge/`
+contains comparison statements with placeholders; `Solution/` imports proof
+roots. Neither is admitted as a local certificate merely by being indexed.
+
+Upstream pins Lean 4.34.1. The intake baseline main pins 4.29.1; isolated local
+adapters target 4.33.0 and must name their actual dependency context. No
+upstream package, native tactic, compiler executable or large build is run
+by the inventory tool. Upstream's [departures](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/docs/departures.md)
+separate machine-step bounds, printed algorithms, cited subroutines and
+paper-specific weakening.
+
+The [intake record](../../anthropic-lattices-2026-intake.json) gives the
+cluster scope; canonical human/agent status stays in the existing source,
+mechanism and Wiki records. The [experimental adapter](../../../experiments/anthropic-lattices/rotation-tree/RotationTree.lean)
+must pass its own compilation, statement, axiom, independent review and
+integration gates before a solid local Lean Graph edge is warranted.
+
+## Reproduce the source inventory
+
+From this repository, with an unmodified clone of the pinned upstream:
+
+```sh
+python experiments/anthropic-lattices/intake.py --upstream UPSTREAM_CHECKOUT --output _out/lattices/source-manifest.json
+python -m unittest discover -s experiments/anthropic-lattices -p test_intake.py
+```
+
+`UPSTREAM_CHECKOUT` is supplied at execution time and is never written into
+the generated public inventory. The tool rejects a different revision,
+dirty scoped inputs, missing licenses/configuration and malformed paths.
+It performs no network fetch and does not execute the indexed Lean code.
