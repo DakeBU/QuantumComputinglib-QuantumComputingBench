@@ -1,7 +1,107 @@
 # QuantumComputingBench
 
+## Two evaluation tracks, one mathematical graph
+
+| Mode | What we evaluate |
+| --- | --- |
+| Non-agentic Mathematical QA | Mathematical knowledge, derivation, assumptions and proof without tools. |
+| Agentic Lean-assisted QA | Interactive mathematical proof under a pinned library, feedback and verifier contract. |
+Both tracks assess relationships between mathematical ideas. Graph-given proof
+planning is a proposed optional information condition, with distinct scores;
+it does not create a third dataset or increase shared core counts.
+
+[Benchmark standard and coverage roadmap](BENCHMARK_STANDARD.md) ·
+[Continuation goals for contributors](CONTRIBUTOR_GOALS.md) ·
+[Graph diagnostic proposals](tracks/structured-graph/README.md) ·
+[Current Lean course v7](tracks/lean/COURSE_V7.md)
+
+The tracks share mathematical core IDs and family/split policies. Track-specific
+scores are separate; public reference proofs do not constitute hidden tests.
+
+The [v3 assessment protocol](tracks/lean/ASSESSMENT_V3.md) distinguishes the
+baseline training export from an explicitly filtered family-withholding
+profile. It preserves the frozen v2 questions, source evidence and public
+catalog while adding separately identified study contracts; qualification does
+not establish whole-domain model mastery.
+
 Graph-grounded quantum-computing QA for training and evaluating specialized
-mathematical models, backed by QuantumComputinglib's sources and graph.
+mathematical models: knowledge, reasoning and library-aware Lean proof skills.
+QuantumComputinglib supplies the mathematical sources and graph anchors;
+question contracts and scored evidence remain explicit.
+
+[**Run the benchmark**](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/run/) ·
+[**Explore tasks**](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/tasks/) ·
+[**Study by subject or level**](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/study/) ·
+[**Expert graph atlas**](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/expert/)
+
+## Use the benchmark
+
+For training versus assessment, start with the
+[sealed-assessment protocol](tracks/lean/ASSESSMENT_V2.md). Public solutions
+support study and calibration; train-only supervision, first-answer reasoning,
+reviewed arguments and isolated formal completion have separate contracts.
+The additional sealed question/reference bundle stays outside this public
+repository. No published result establishes whole-graph model mastery.
+
+```sh
+python -m pip install -r benchmarks/quantumcomputingbench/requirements.txt
+python benchmarks/quantumcomputingbench/scripts/bench.py doctor
+python benchmarks/quantumcomputingbench/scripts/bench.py validate
+python benchmarks/quantumcomputingbench/scripts/bench.py list
+```
+
+The [runtime manual](docs/runtime.md) covers train-only exports, answer-free
+evaluation inputs, prepared runs, task-bound responses, independent grading and
+portable environments. The [benchmark card](BENCHMARK_CARD.md) defines the
+measurement scope, split/exposure rules and result dimensions. The expert atlas
+connects each core and view to its exact graph anchors, source version and
+available proof evidence.
+
+Use `bench.py review-pack` to join the exact question, actual response,
+reference, rubric and source graph for an operator reviewer. Completed reviews
+bind the response hash. Decision labels, reviewed mathematical arguments and
+isolated formal completion stay separate; unreviewed work is not auto-scored.
+
+Question authoring, reference validation and workflow smoke tests can run
+without a model endpoint. Actual model responses can be collected later under
+the same run and scoring contracts.
+
+The [Lean curriculum](tracks/lean/COURSE_V4.md) complements the NL track with
+21 existing shared cores: contract understanding, local proofs, interface
+composition and parameterized arguments. Use the
+[staged Lean route](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/lean/)
+to browse, `evaluate_agentic.py --suite course-v4` to select qualified proof
+tasks, and `lean_training.py` for train-only whole-root supervision. Recorded
+authored proofs, independently reviewed explanations and future isolated model
+execution retain separate evidence boundaries.
+
+The [Hamiltonian companions and sparse-address study](tracks/lean/LEAN_QA_V5.md)
+extend the course to 23 existing shared cores and add an owner-sealed
+four-proposition assessment. The paired train export includes the new
+Hamiltonian proofs and withholds four overlapping cores across all modalities.
+The [coverage audit](tracks/lean/LEAN_QA_COVERAGE.md) maps the remaining gaps
+by compiled source and graph relationship.
+
+[Course v6](tracks/lean/COURSE_V6.md) adds orientation repair and wire-renaming
+companions, reaching 25 existing shared cores. Its cumulative question-only
+splits and separate train-reference export preserve earlier course and study
+identities. Concise mathematical pages explain assumptions, boundaries and
+source relationships before the optional Lean details.
+
+[Course v7](tracks/lean/COURSE_V7.md) extends that curriculum to 29 existing
+shared cores with register-layout, matrix-linearity and controlled-bit-action
+tasks. It retains the original core splits and separates training references,
+question-only downloads, authored verification and prospective model results.
+
+The [supplementary NL workbook](docs/nonlean-workbook.md) has 24 exercises
+across eight chapters and provisional D2–D4 routes. The newest chapters map
+local rotations and weighted permutations to state preparation, calibration
+and trace recovery. Four exercises offer additional expositions of existing
+cores, and 20 are unassigned public study candidates. The workbook provides
+separate question, reference and graph-index downloads.
+
+<details>
+<summary>Distribution status and retained editorial checkpoints</summary>
 
 Current distribution: **v0.1.0-preview.1**. This is a working public preview,
 not complete whole-graph coverage or a newly certified mathematical teacher.
@@ -37,6 +137,8 @@ records source/answer repairs and their remaining obligations. The
 [polynomial/converse checkpoint](docs/textbook-polynomial-and-converse-checkpoint-2026-10-23.md)
 remains available as historical evidence.
 
+</details>
+
 ## Hierarchical exercise book
 
 The website reader organizes the retained native cores into five parts:
@@ -46,10 +148,22 @@ exercise pages with assumptions first and hints, solutions, rubrics and evidence
 folded by default. It uses the existing QuantumComputinglib textbook shell.
 
 - [Mathematical reader (no Lean required)](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/non-lean/)
+- [Guided course: knowledge facets and D1–D4 construction levels](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/course/)
+- [How graph connections become reasoning questions](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/reasoning/)
 - [Lean companion and diagnostic warmups](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/lean/)
+- [Public quantum-semantic diagnostic questions](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/quantumcomputingbench/diagnostics/)
 - [Shared core and split contract](shared/CONTRACT.md)
 - [Non-Lean collaborator goal](tracks/non-lean/AGENT_GOAL.md)
 - [Lean collaborator goal](tracks/lean/AGENT_GOAL.md)
+
+The [semantic diagnostic pilot](tracks/lean/LEARNING_VALIDITY.md) adds 16 candidate
+propositions in eight true/refuted contrasts, with readable answers, independently
+reviewed rubrics and exact authored Lean polarity references. It tests distinctions
+about assumptions, representations, composition and degree boundaries. These
+public candidates preserve their parent contracts and splits and add no canonical
+cores or formal admissions. Question/reference qualification needs no actual model
+responses; a [future matched experiment](tracks/lean/LEARNING_EXPERIMENT.md) is a
+separate specification, not a present claim of learned understanding or transfer.
 
 These are two views/contribution tracks, not duplicate datasets. Existing core
 contracts and splits are preserved; new UUID proposals remain uncounted until
@@ -67,11 +181,48 @@ python benchmarks/quantumcomputingbench/scripts/curriculum.py stable-check
 No broad whole-graph completeness, new isolated evaluator or model baseline is
 implied by the website presentation.
 
+The guided course is a separate projection of the qualified
+[course manifest](tracks/lean/curriculum/course-v3.json). It links each
+companion back to its existing canonical exercise page. The course and
+canonical native formal inventories overlap and must not be added together.
+D0 asks readers to inspect the same questions' objects, assumptions and
+conventions; it adds no items. D1–D4 describe provisional reference construction
+routes, not measured model difficulty or graph distance. Unannotated cores are
+not assigned a course band. Optional course panels retain every supplied
+obligation and input; the original hints, solutions and formal evidence remain
+folded. Subject navigation is shared foundations plus the library's four
+subject areas; planned formal frontiers remain labeled.
+
+The reasoning guide distinguishes a library anchor, suggested reading, an
+import, a conceptual Functor Hypergraph interface and a supplied proof
+obligation. Its examples cover an individual representation bridge, a
+finite-sum/composition chain, an AND join, and the Hermite shared-provider
+endpoint diamond with all side inputs. These examples explain the library's
+value for breadth, reuse and deeper composition without treating every graph
+combination as a valid question or every checked step as a process reward.
+
 The first [native Lean companion batch](tracks/lean/README.md#first-native-formal-view-batch)
 contains three aligned library-lemma applications over existing core IDs.
 Source-blind decoding, independent comparison and actual reference/axiom checks
 are separate evidence records. They are not three new questions, deep proof
 synthesis results, or kernel certification of the entire NL explanation.
+
+## Lean-enabled agentic evaluation
+
+The [experimental evaluator](tracks/lean/EVALUATOR.md) exposes four
+reference-qualified proof-task views with fixed shared IDs, scoped premise
+retrieval, provided proof obligations and repair/final-replay protocols. Its
+[handoff](tracks/lean/LOCAL_PILOT_HANDOFF.md) separates actual authored Lean
+evidence from synthetic scheduling tests and unmeasured model performance.
+Offline profile templates and validation prepare bounded model configurations;
+model-generated formal proofs remain gated on accepted isolated execution.
+The canonical catalog and public-preview release status are unchanged.
+
+The [staged Lean course](tracks/lean/COURSE.md) extends that pilot to 18
+existing cores with explicit mathematical-construction bands, prerequisite and
+split checks, source-node coverage and answer-free exports. Its reference
+qualification is separate from canonical formal-view admission and empirical
+model-difficulty calibration.
 
 ## Audited mathematical corrections
 

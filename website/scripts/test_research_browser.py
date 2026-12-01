@@ -56,6 +56,7 @@ def check_blueprint_search(page, base: str) -> None:
 def check_curriculum_explorer(page, base: str) -> None:
     """Exercise filters and disclosures on real rendered chapter cards."""
     page.goto(f"{base}/learning/index.html", wait_until="networkidle", timeout=90000)
+    page.locator('[data-reader-group="textbook-explorer"] > summary').click()
     cards = page.locator('[data-curriculum-card]')
     total = cards.count()
     if total < 4 or not page.locator('[data-curriculum-controls]').is_visible():
@@ -92,9 +93,25 @@ def check_compact_sidebar(page, base: str) -> None:
     nav = page.locator('nav[data-compact-navigation="1"]')
     if nav.count() != 1 or nav.locator('[data-book-part]').count() != 4:
         raise AssertionError("Missing single compact four-textbook sidebar")
+    for width in (390, 1280):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for entry in ('library', 'lean-graph', 'hypergraph', 'bench'):
+            link = page.locator(f'main [data-home-entry="{entry}"]')
+            if link.count() != 1 or not link.is_visible():
+                raise AssertionError('Primary homepage entry is missing or hidden: ' + entry)
+        if len(page.locator('main').inner_text().split()) > 350:
+            raise AssertionError('Homepage asks readers to process too much text')
+        if page.locator('main #news li:visible').count() != 4:
+            raise AssertionError('Curated homepage news should be visible and compact')
+        if page.evaluate('document.documentElement.scrollWidth > innerWidth + 2'):
+            raise AssertionError('Homepage overflows its viewport')
     hrefs = nav.locator('a').evaluate_all('(links) => links.map(a => a.href)')
     if len(hrefs) != len(set(hrefs)) or nav.locator('details[open]').count():
         raise AssertionError("Home sidebar duplicated a destination or expanded all content")
+    for route in ('lean-graph/', 'functor-hypergraph/'):
+        if not nav.locator(f'.sidebar-primary a[href="./{route}index.html"]').is_visible():
+            raise AssertionError('Graph entry is hidden in a secondary collection')
+    nav.locator('[data-nav-section="research"] > summary').click()
     summary = nav.locator('[data-nav-section="examples"] > summary')
     summary.focus()
     summary.press('Enter')
@@ -108,13 +125,14 @@ def check_compact_sidebar(page, base: str) -> None:
         raise AssertionError("Mobile sidebar did not announce its open state")
     page.keyboard.press('Escape')
     page.goto(f"{base}/library/index.html", wait_until="networkidle", timeout=90000)
-    if not page.locator('[data-nav-section="tools"][open]').count():
+    if not page.locator('[data-nav-section="textbooks"][open]').count():
         raise AssertionError("Current library page did not open its navigation group")
 
 
 def check_curriculum_diagram(page, base: str, output: Path) -> None:
     """Check the rendered legend, sparse links and disclosures at both widths."""
     page.goto(f"{base}/index.html", wait_until="networkidle", timeout=90000)
+    page.locator('[data-reader-group="textbooks"] > summary').click()
     figure = page.locator('#diagram-quantum-domain-roadmap')
     figure.locator('[data-curriculum-layout="stacked"]').wait_for(state='attached', timeout=30000)
     if figure.locator('[data-curriculum-node="CORE"] h3').text_content() != 'Shared Lean foundations':
@@ -149,6 +167,24 @@ def check_curriculum_diagram(page, base: str, output: Path) -> None:
             figure.screenshot(path=str(output / f'curriculum-{width}-{theme}.png'))
 
 
+def check_licensing(page, base: str, output: Path) -> None:
+    page.goto(f"{base}/licensing/index.html", wait_until="networkidle", timeout=90000)
+    if 'default license is MIT' not in page.locator('main').inner_text():
+        raise AssertionError('License guide lost its project MIT boundary')
+    for name in ('MIT.txt', 'Apache-2.0.txt', 'NOTICE.md', 'Third-party-notices.md', 'MathJax-LICENSE.txt'):
+        if page.locator(f'main a[href="../licenses/{name}"]').count() != 1:
+            raise AssertionError('License guide lost a full-text download: ' + name)
+    if page.locator('footer a[data-license-link="1"]').count() != 1:
+        raise AssertionError('Native license footer entry is missing or duplicated')
+    for width in WIDTHS:
+        page.set_viewport_size({'width': width, 'height': 900})
+        for theme in THEMES:
+            page.evaluate('theme => document.documentElement.dataset.theme = theme', theme)
+            if page.evaluate('document.documentElement.scrollWidth > innerWidth + 2'):
+                raise AssertionError('License guide overflows at ' + str(width) + '/' + theme)
+            page.screenshot(path=str(output / f'licensing-{width}-{theme}.png'), full_page=True)
+
+
 def run(root: Path, output: Path, browser_channel: str | None = None,
         require_blueprint: bool = False) -> None:
     from playwright.sync_api import sync_playwright
@@ -168,6 +204,7 @@ def run(root: Path, output: Path, browser_channel: str | None = None,
             page.on("pageerror", lambda error: failures.append(str(error)))
             check_compact_sidebar(page, base)
             check_curriculum_diagram(page, base, output)
+            check_licensing(page, base, output)
             page.set_viewport_size({"width": 390, "height": 900})
             check_curriculum_explorer(page, base)
             for width in WIDTHS:
