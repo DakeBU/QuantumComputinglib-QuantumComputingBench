@@ -66,14 +66,36 @@ jobs:
   qcb-contracts:
     uses: ./.github/workflows/qcb-release-contracts.yml
 
+  # Expose the exporter's own exit status/traceback before the long historical
+  # contracts finish. This clean checkout does not supply artifacts to verify.
+  robin-export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --only-binary=numpy -r requirements-executable.txt
+      - run: python3 -X faulthandler tools/export_robin_evolution.py --task QBE-ROBIN-BE-WARM-001 --arm warm
+
   verify:
-    needs: qcb-contracts
+    needs: [qcb-contracts, robin-export]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+
+      # NumPy 1.26.4 supports CPython 3.9 through 3.12. Do not silently
+      # source-build it against the hosted runner's changing system Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Detect proof-layer changes
         id: proof_changes
@@ -122,7 +144,7 @@ jobs:
           use-mathlib-cache: true
 
       - name: Install executable-verification dependencies
-        run: python3 -m pip install -r requirements-executable.txt -r benchmarks/quantumcomputingbench/requirements.txt
+        run: python3 -m pip install --only-binary=numpy -r requirements-executable.txt -r benchmarks/quantumcomputingbench/requirements.txt
 
       - name: Revalidate the committed Hermite executable packet
         run: |
