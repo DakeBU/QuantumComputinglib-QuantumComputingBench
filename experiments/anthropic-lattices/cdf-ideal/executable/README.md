@@ -15,7 +15,7 @@ Each fixture gives nine cumulative values, constant past the last endpoint, and 
 
 The acceptance tolerance is 1e-12. Reversing the wire labels of every stored instruction (undoing the sealed placement) gives support **3,4**, disjoint from **1,6**, with max error 0.8. Flipping the sign only at 1 leaves the probabilities unchanged and gives max amplitude error 1.2. A stronger control changes the empty-parent fraction in the mixed fixture from 0 to 1/2: a first-column simulation still passes, but Lean rejects the exact gate-list binding. A passing statevector by itself would have missed that defect.
 
-**Replay against the library owner:** with Lean 4.33.0 and the matching library proof inputs, run
+**Replay against the library owner:** for the current corrected-source context, use the [Lean-bound QASM replay](qasm3/README.md). To reproduce the earlier library epoch with its own exact proof inputs, run
 
 ```sh
 lake build QuantumBlockEncoding.LatticeCDF ABEISTests.LatticeCDF
