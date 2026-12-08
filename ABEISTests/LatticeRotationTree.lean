@@ -1,4 +1,4 @@
-import RotationTree
+import QuantumBlockEncoding.LatticeRotationTree
 
 set_option autoImplicit false
 set_option pp.universes true

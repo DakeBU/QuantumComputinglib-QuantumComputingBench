@@ -1,12 +1,13 @@
 # Bounded Anthropic lattice-work assimilation
 
 This package isolates one useful mathematical mechanism from the pinned
-`anthropics/formal-math/lattices` source. It is **not a production Lean module**
-or an acceptance record for the lattice algorithms.
+`anthropics/formal-math/lattices` source. This directory contains the replay
+driver and historical inputs; it does not define a second quantum circuit API.
 
 ## Actual compiled precision bridge
 
-`rotation-tree/RotationTree.lean` reuses the existing `PrimitiveBasis`,
+[The sole library implementation](../../QuantumBlockEncoding/LatticeRotationTree.lean)
+reuses the existing `PrimitiveBasis`,
 `PrimitiveCircuit`, exact UCRY compiler and `RealAmplitudePreparation`.
 It proves the complete first-column squared Euclidean error bound
 
@@ -51,12 +52,15 @@ linked packet is a separate execution after that change, not a restamped log.
 
 ## Reproduce
 
-Supply an existing dependency checkout pinned to 4.33.0; no update or download
-is performed by this driver. `lake` must resolve to the intended installation,
+Run in a prepared checkout of this candidate pinned to 4.33.0. To use a separate
+build checkout, pass `--dependency-checkout`; it must contain the same module and
+test source bytes. Historical standalone-adapter receipts can instead be
+reproduced with their original driver at commit `d90ef617`.
+`lake` must resolve to the intended installation,
 or supply `--lake` at runtime. Use a new dedicated output directory per attempt:
 
 ```sh
-python experiments/anthropic-lattices/rotation-tree/replay.py --dependency-checkout DEPENDENCY_CHECKOUT --output _out/lattice-replay-01
+python experiments/anthropic-lattices/rotation-tree/replay.py --output _out/lattice-replay-01
 python -m unittest discover -s experiments/anthropic-lattices -p test_intake.py
 python -m unittest discover -s experiments/anthropic-lattices/rotation-tree -p test_replay.py
 ```

@@ -50,7 +50,7 @@ paper-specific weakening.
 
 The [intake record](../../anthropic-lattices-2026-intake.json) gives the
 cluster scope; canonical human/agent status stays in the existing source,
-mechanism and Wiki records. The [experimental adapter](../../../experiments/anthropic-lattices/rotation-tree/RotationTree.lean)
+mechanism and Wiki records. The [rotation-tree candidate](../../../QuantumBlockEncoding/LatticeRotationTree.lean)
 must pass its own compilation, statement, axiom, independent review and
 integration gates before a solid local Lean Graph edge is warranted.
 
