@@ -19,12 +19,15 @@ that specify it, not to relicense this project, references or other materials.
 
 ## Anthropic lattices adaptation
 
-The proof adaptation in `QuantumBlockEncoding/LatticeRotationTree.lean`
-uses the angle-error mechanism from `anthropics/formal-math`, `lattices/`,
-commit `487d55985d80f85f6b749248c513ec43eae38336`.
+The proof adaptations in `QuantumBlockEncoding/LatticeRotationTree.lean`
+and `QuantumBlockEncoding/LatticeCDF.lean` use, respectively, the
+angle-error and dyadic interval-splitting arguments from
+`anthropics/formal-math`, `lattices/`, commit
+`487d55985d80f85f6b749248c513ec43eae38336`. The sealed experimental
+versions of these adaptations likewise retain their own notices.
 Copyright 2026 Anthropic, PBC; Apache-2.0. The exact upstream LICENSE and NOTICE
 are retained under `research-wiki/external-lean-libraries/anthropic-lattices/`.
-The adapted Lean file prominently records its modifications. This does not
+The adapted Lean files record their modifications. This does not
 relicense unrelated project-authored work or assert local proof admission.
 
 ## References and dependencies

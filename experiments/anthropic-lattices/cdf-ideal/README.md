@@ -2,7 +2,9 @@
 
 **Status: ideal first column proved locally on Lean 4.33.0.** [IdealColumn.lean](IdealColumn.lean) proves the sealed proposition for all widths. A [separate caller](RootGate.lean) uses the original type verbatim; a [fresh-module replay](focused-result.json) checks the actual compiler providers, exact source hashes, and axioms. This is experimental evidence, not publication or admission of an efficient CDF supplier.
 
-To rerun the symbolic proof and its regressions from the repository root:
+For the receiving library build, use `lake build QuantumBlockEncoding.LatticeCDF ABEISTests.LatticeCDF`; see the [mathematical lesson](../../../docs/lessons/lattice-cdf.md). Do not import this experiment together with the library owner. The files below are the frozen experimental subjects, not a second public API.
+
+To rerun the *historical experimental receipts*, use a checkout at [`7a10ce69`](https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/commit/7a10ce6999526ceb79ed576549ff0ee317f1a700). Their provider checks deliberately reject later production proof inputs. From that checkout's root:
 
 ```sh
 python -B experiments/anthropic-lattices/cdf-ideal/test_replay.py
