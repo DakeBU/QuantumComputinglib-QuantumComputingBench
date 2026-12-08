@@ -1,0 +1,99 @@
+{
+  "schema_version": "qcb.runtime_association_preparation_verification.v1",
+  "identity": "agent-task:lean433-current-qa-map",
+  "version": "runtime-lean433-v1",
+  "status": "PREPARATION_ONLY_PENDING",
+  "admitted": false,
+  "current_benchmark_pass": false,
+  "runtime_source_commit": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+  "authoring_base_commit": "4e83c962dfeb1a3202e0cfcee487876bf9bdba8b",
+  "proof_inputs_sha256": "88a2b07ab6ca13e7c19c4e84ef80660f724d20d438ca7b27770298c5c5cf305e",
+  "runtime_association_digest": "8364f8546a7d3caf7fc493c7be459301c095eeb556d865b2112afde2c0326f43",
+  "files": {
+    "benchmarks/quantumcomputingbench/src/qcb_runtime_association.py": {
+      "raw_sha256": "7929486466b1ddd30a8141feceb60edb45266cc48ddb9a9ca1798144f4b2f357",
+      "lf_sha256": "7929486466b1ddd30a8141feceb60edb45266cc48ddb9a9ca1798144f4b2f357",
+      "bytes": 21711
+    },
+    "benchmarks/quantumcomputingbench/scripts/runtime_association.py": {
+      "raw_sha256": "a19a9e77be20e5a54589c0d93769bd53f148a523742b9061ba189a385bcd42fb",
+      "lf_sha256": "a19a9e77be20e5a54589c0d93769bd53f148a523742b9061ba189a385bcd42fb",
+      "bytes": 1946
+    },
+    "benchmarks/quantumcomputingbench/tests/test_runtime_association.py": {
+      "raw_sha256": "a6ec9e213b37a507146a10ba40dbc1d42600fba172a7de01023a6bd85c43e7c3",
+      "lf_sha256": "a6ec9e213b37a507146a10ba40dbc1d42600fba172a7de01023a6bd85c43e7c3",
+      "bytes": 11968
+    },
+    "benchmarks/quantumcomputingbench/manifests/runtime-lean433-v1/preparation.json": {
+      "raw_sha256": "c604ed8d9728d30e08221ec5b7db7f6fcca46b54ec26a56ddd61e1ab774a449d",
+      "lf_sha256": "c604ed8d9728d30e08221ec5b7db7f6fcca46b54ec26a56ddd61e1ab774a449d",
+      "bytes": 857975
+    },
+    "benchmarks/quantumcomputingbench/manifests/runtime-lean433-v1/attempts/preparation-001-before-hermetic-tests.json": {
+      "raw_sha256": "6a987968db4fc9a9c85f7bab6fef0b835511586e6f50da23f00edae6888e1ecd",
+      "lf_sha256": "6a987968db4fc9a9c85f7bab6fef0b835511586e6f50da23f00edae6888e1ecd",
+      "bytes": 857975
+    }
+  },
+  "unit_verification": {
+    "command": "python -m unittest discover -s benchmarks/quantumcomputingbench/tests -p test_runtime_association.py -v",
+    "exit_code": 0,
+    "tests_run": 15,
+    "elapsed_seconds": 2.069,
+    "scope": "Default Python-only unit suite. Synthetic observation packet/recomputation boundary; no actual local compiler gate or .olean required. Read-only checkout source/graph/Git guards are exercised separately from synthetic gate/provider observations."
+  },
+  "hermetic_guard_control": {
+    "tests_run": 15,
+    "exit_code": 0,
+    "elapsed_seconds": 1.951,
+    "actual_local_gate_or_provider_reads": [],
+    "method": "Ran the same unittest suite with _bytes guarded to raise if the local gate or any .lake provider was actually read. Synthetic stale-gate input is supplied inside the test."
+  },
+  "real_integration_validation": {
+    "command": "python benchmarks/quantumcomputingbench/scripts/runtime_association.py validate",
+    "exit_code": 0,
+    "wall_seconds": 8.5015489,
+    "status": "PREPARATION_ONLY_PENDING",
+    "gate_path": "_out/lean433/lean-gate.json",
+    "gate_replayed": false,
+    "source_records": 207,
+    "compiled_modules": 202,
+    "observed_local_olean_providers": 204,
+    "protected_historical_qcb_artifacts": 1267,
+    "source_pairs": 58,
+    "operative_use_sites": 339,
+    "source_groups": 31,
+    "pending_current_reference_runs": 12,
+    "scope": "Actual source/artifact/Git/gate/provider/graph/native packet reread and comparison. No Lean invocation, review verdict, reference replay or admission."
+  },
+  "negative_cli_controls": [
+    {
+      "command": "runtime_association.py validate --version runtime-lean434-v1",
+      "exit_code": 1,
+      "status": "PREPARATION_REFUSED",
+      "reason": "unknown runtime association version"
+    },
+    {
+      "command": "runtime_association.py prepare --output ../outside.json",
+      "exit_code": 1,
+      "status": "PREPARATION_REFUSED",
+      "reason": "this bounded version owns only its exact preparation.json path"
+    }
+  ],
+  "preserved_previous_preparation": {
+    "path": "attempts/preparation-001-before-hermetic-tests.json",
+    "runtime_association_digest": "b56df9a6edb5946f94c993f6e2f3d1e89c870448447d4533c8f13cbf1f84f03c",
+    "status": "Historical successful integrity extraction; superseded because default unit tests needed hermetic observations and stricter path validation. Original bytes/digest preserved, not relabelled as final."
+  },
+  "old_tracked_qcb_changes": [],
+  "remaining": [
+    "Distinct independent review of the exact new code/pipeline/packet",
+    "Independent source-pair/use-site/graph-anchor/native/warmup association review",
+    "Actual separately versioned current reference receipts and real controls",
+    "Separately reviewed loader/site/CI dispatch and CURRENT selection, none implemented here"
+  ],
+  "no_git_writes": true,
+  "no_lean_builds": true,
+  "no_old_validator_or_score_changes": true
+}

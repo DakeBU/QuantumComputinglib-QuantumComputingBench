@@ -30,8 +30,12 @@ TOPICS = {
 }
 
 
-def publication(commit):
+def publication(commit, *, provider=None):
     """Read only public inputs and require the exact qualifications before projection."""
+    if provider is not None:
+        from website.scripts.qcb_current_reader import checked_identity
+        checked_identity(provider)
+        return provider.companion("v5")
     from qcb_course_hamiltonian import EVIDENCE, PLAN, qualified
     from qcb_sparse_study import QUALIFICATION, load_seal, validate_qualification
 
@@ -133,7 +137,7 @@ def _evidence_link(source_url, path, label, *, line=1):
             else f'<span>{escape(label)} · <code>{escape(path)}</code></span>')
 
 
-def _companion(write, intro, section, disclosure, source_url, core, nodes, live_nodes, reference_commit):
+def _companion(write, intro, section, disclosure, source_url, core, nodes, live_nodes, reference_commit, *, historical_sources=False):
     core_id = core["core_id"]
     route = companion_route(core_id)
     math = HUB + "cores/" + core_id + "/index.html#question"
@@ -161,8 +165,10 @@ def _companion(write, intro, section, disclosure, source_url, core, nodes, live_
             anchors.append("<li>" + escape(label) + " · frozen graph anchor</li>")
             continue
         target = "lean-graph/index.html?focus=" + quote(node["id"], safe="")
+        from website.scripts.qcb_current_reader import source_anchor
+        anchor = source_anchor(live, node, historical=historical_sources)
         anchors.append("<li>" + _link(route, target, label) + " · "
-                       + _evidence_link(source_url, live["source"], "Lean source", line=live["line"]) + "</li>")
+                       + _evidence_link(source_url, anchor["source"], "Lean source", line=anchor["line"]) + "</li>")
     proof = SOURCE + "reports/lean-course-hamiltonian-v1/"
     evidence = "<ul>" + "".join(anchors) + "</ul>"
     evidence += "<p>" + " · ".join([
@@ -174,7 +180,7 @@ def _companion(write, intro, section, disclosure, source_url, core, nodes, live_
     write(route, core["title"], body + "</div>", core["question_summary"])
 
 
-def publish(write, intro, section, disclosure, source_url, data_dir, record, live_nodes):
+def publish(write, intro, section, disclosure, source_url, data_dir, record, live_nodes, *, historical_sources=False):
     if record is None:
         return None
     manifest, task_nodes, training = record
@@ -196,7 +202,7 @@ def publish(write, intro, section, disclosure, source_url, data_dir, record, liv
         routes.append(COMPANIONS + "index.html")
         for core in hamiltonian["companions"]:
             _companion(write, intro, section, disclosure, source_url, core, task_nodes[core["core_id"]],
-                       live_nodes, hamiltonian["reference_commit"])
+                       live_nodes, hamiltonian["reference_commit"], historical_sources=historical_sources)
             routes.append(companion_route(core["core_id"]) + "index.html")
 
     sparse = manifest.get("sparse_address_assessment")
@@ -232,8 +238,8 @@ def _artifacts(manifest, training):
     return artifacts
 
 
-def check(root, reader_manifest):
-    record = publication(reader_manifest["source_commit"])
+def check(root, reader_manifest, *, provider=None):
+    record = publication(reader_manifest["source_commit"], provider=provider)
     folder = root / DATA
     summary = reader_manifest.get("lean_qa_v1")
     if record is None:

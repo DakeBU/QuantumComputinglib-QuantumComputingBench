@@ -125,17 +125,8 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   website.scripts.test_deployed_research `
   website.scripts.test_site_contracts `
   website.scripts.test_sidebar_navigation `
-  website.scripts.test_quantumcomputingbench `
-  website.scripts.test_qcb_diagnostics `
-  website.scripts.test_qcb_math `
-  website.scripts.test_qcb_expert `
-  website.scripts.test_qcb_publication_contract `
-  website.scripts.test_qcb_hierarchy `
-  website.scripts.test_qcb_lean_reader `
-  website.scripts.test_qcb_linear_circuit_reader `
-  website.scripts.test_qcb_circuit_basics_reader `
-  website.scripts.test_qcb_assessment_reader `
-  website.scripts.test_qcb_nonlean_workbook `
+  website.scripts.test_qcb_current_reader `
+  website.scripts.test_qcb_contract_lanes `
   website.scripts.test_teaching_enrichment `
   website.scripts.test_casebook_enrichment `
   website.scripts.test_casebook_polish
@@ -172,7 +163,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $PythonCommand website/scripts/research_atlas.py publish --root _out/site
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-& $PythonCommand website/scripts/quantumcomputingbench.py publish --root _out/site
+& $PythonCommand website/scripts/quantumcomputingbench.py publish --root _out/site --qa-version qcb-current-lean433-v1
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $site = Assert-RepositoryOutput "_site"
@@ -194,7 +185,7 @@ New-Item -ItemType File -Path (Join-Path $site ".nojekyll") -Force | Out-Null
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $PythonCommand website/scripts/research_atlas.py check-site --root _site
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-& $PythonCommand website/scripts/quantumcomputingbench.py check-site --root _site
+& $PythonCommand website/scripts/quantumcomputingbench.py check-site --root _site --qa-version qcb-current-lean433-v1
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($env:CI -eq "true") {
   & $PythonCommand -m pip install --quiet playwright
@@ -203,7 +194,7 @@ if ($env:CI -eq "true") {
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   & $PythonCommand website/scripts/test_research_browser.py --root _site --require-blueprint
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-  & $PythonCommand website/scripts/test_quantumcomputingbench_browser.py --root _site
+  & $PythonCommand website/scripts/test_quantumcomputingbench_browser.py --root _site --qa-version qcb-current-lean433-v1
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   Copy-Item _out/qcb-browser/browser-report.json _site/data/quantumcomputingbench/browser-report.json
   Copy-Item _out/research-browser/browser-report.json _site/data/research/browser-report.json

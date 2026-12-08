@@ -58,7 +58,13 @@ def check_exposition(evidence):
         raise ValueError("Course v6 displayed mathematics lacks a current content-bound review")
 
 
-def publication(commit):
+def publication(commit, *, provider=None):
+    if provider is not None:
+        from website.scripts.qcb_current_reader import checked_identity
+        checked_identity(provider)
+        from qcb_course_linear_circuit import EVIDENCE
+        check_exposition(EVIDENCE)
+        return provider.companion("v6")
     from qcb_course_linear_circuit import EVIDENCE, qualified
     if not (EVIDENCE / "reference-checks.json").is_file():
         return None
@@ -138,7 +144,7 @@ def mathematics(core_id, section, disclosure):
     return body
 
 
-def publish(write, intro, section, disclosure, source_url, data_dir, record, live_nodes):
+def publish(write, intro, section, disclosure, source_url, data_dir, record, live_nodes, *, historical_sources=False):
     if record is None:
         return None
     manifest, artifacts, views, graph = record
@@ -170,8 +176,10 @@ def publish(write, intro, section, disclosure, source_url, data_dir, record, liv
             node = live_nodes.get(key)
             if node is None:
                 raise ValueError("Course v6 source anchor missing from live graph: " + key)
+            from website.scripts.qcb_current_reader import source_anchor
+            anchor = source_anchor(node, record[3].get(key), historical=historical_sources)
             anchors.append("<li>" + link(route, "lean-graph/index.html?focus=" + quote(key, safe=""), key.rsplit(".", 1)[-1])
-                           + ' · ' + source_link(source_url, node["source"], node["line"], "Lean source") + '</li>')
+                           + ' · ' + source_link(source_url, anchor["source"], anchor["line"], "Lean source") + '</li>')
         evidence = "<ul>" + "".join(anchors) + "</ul><p>"
         proof_dir = SOURCE + "reports/lean-course-linear-circuit-v1/"
         evidence += " · ".join(source_link(source_url, proof_dir + path, 1, label) for path, label in (
@@ -202,8 +210,8 @@ def publish(write, intro, section, disclosure, source_url, data_dir, record, liv
     return {"routes": routes, "manifest_digest": digest(manifest)}
 
 
-def check(root, reader_manifest):
-    record = publication(reader_manifest["source_commit"])
+def check(root, reader_manifest, *, provider=None):
+    record = publication(reader_manifest["source_commit"], provider=provider)
     summary = reader_manifest.get("lean_course_v6")
     folder = root / DATA
     if record is None:

@@ -30,7 +30,7 @@ Gaussian tail, polynomial-time mass supplier or synthesis theorem is proved.
 The first bounded replay compiles the exact adapter and consumer tests under
 Lean 4.33.0, checks actual import providers and prints full signatures and
 ordinary axioms. It uses the existing 4.33 contribution as an **explicit
-provider context**; main still has its distinct 4.29.1 context. Focused proof
+provider context**; at that time main still had its distinct 4.29.1 context. Focused proof
 status must not be confused with production admission, full repository build,
 protected QA acceptance or deployment.
 
@@ -92,7 +92,7 @@ reviewed source is retained byte-for-byte rather than silently re-sealed.
 The first branch QA run rejected changes to frozen source/catalog inputs.
 The optional curriculum placement was withdrawn; the source/atlas/Wiki
 candidate still requires an explicit versioned source association, not a hash
-waiver. User priority is now the main4.33 integration dependency. Ordinary
+waiver. Main adopted 4.33.0 in merge `c9f132c4` (PR #86). Ordinary
 production/reader/QA gates remain separate. The canonical source,
 mechanism and Wiki records continue to label the route an obligation until
 actual admission. No declarations are inserted into the generated production

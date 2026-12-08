@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "identity": "agent-task:lean433-publication-audit",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "reviewer assertion failed at first declaration rotateRows",
+      "assertion": "statement-fragment div must contain the data-decl source-render div",
+      "same_unchanged_repeat": 1,
+      "diagnosis": "The rendered design deliberately uses sibling informal-statement and Lean-code panels, with an explicit associated-declaration link between them. Physical DOM containment was an unjustified extra condition, not the requested semantic/link association.",
+      "mathematical_or_source_or_renderer_defect": false,
+      "correction": "Read actual surrounding HTML and generator; independently follow each statement wrapper's explicit external-declaration link, verify its unique same-page target and exact data-decl owner, then verify that owner's unique source link. No renderer/source/helper HTML was changed."
+    },
+    {
+      "attempt": 2,
+      "result": "reviewer parser assertion failed at external declaration ownership",
+      "diagnosis": "The external-declaration ID is attached to an li element, not a div. The first reviewer parser tracked only div-bound IDs.",
+      "correction": "Track the actual external target's tag-specific depth, independently of div-contained data-decl and source-link ownership. This corrects reviewer instrumentation only."
+    }
+  ],
+  "parent_probe_001_failure_retained": {
+    "status": "FAIL",
+    "source_start_equals_header_false_failures": 2331,
+    "missing_fragments": 0,
+    "not_relabelled_as_pass": true
+  }
+}

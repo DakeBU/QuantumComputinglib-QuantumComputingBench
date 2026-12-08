@@ -140,7 +140,9 @@ def main() -> int:
         if any(sha(PACKAGE / name) != digest for name, digest in report["source_sha256"].items()):
             raise ValueError("adapter/test/seal inputs changed during replay")
         report["status"] = "FOCUSED_PASS"
-        report["remaining_gates"] = ["distinct source-blind decoding", "independent source/semantic review", "full production integration", "main toolchain migration", "reader and QA admission"]
+        # A focused compiler run cannot infer repository-wide admission (or
+        # invalidate existing review receipts). Record scope, not stale status.
+        report["not_evaluated_by_this_run"] = ["source-blind decoding", "independent source/semantic review", "production integration", "reader and QA admission"]
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         report["status"] = "FAILED"
         report["error"] = sanitize(str(error))

@@ -56,7 +56,14 @@ def route_for(core_id):
     return START + TOPICS[core_id][1]
 
 
-def publication(commit):
+def publication(commit, *, provider=None):
+    if provider is not None:
+        from website.scripts.qcb_current_reader import checked_identity
+        checked_identity(provider)
+        record = provider.companion("v7")
+        from qcb_course_circuit_basics import EVIDENCE
+        check_notation(EVIDENCE, {v["task"]["core_id"]: v["task"]["question"] for v in record[2].values()})
+        return record
     from qcb_course_circuit_basics import EVIDENCE
     if not (EVIDENCE / "reference-checks.json").is_file():
         return None
@@ -109,7 +116,7 @@ def entry_links(route, record):
     return ('<p class="qcb-reading-options">' + " · ".join(link(route, *target) for target in targets) + "</p>") if targets else ""
 
 
-def publish(write, intro, section, disclosure, source_url, data_dir, record, live_nodes):
+def publish(write, intro, section, disclosure, source_url, data_dir, record, live_nodes, *, historical_sources=False):
     if record is None:
         return None
     manifest, artifacts, views, _ = record
@@ -150,8 +157,10 @@ def publish(write, intro, section, disclosure, source_url, data_dir, record, liv
             node = live_nodes.get(key)
             if node is None:
                 raise ValueError("Course v7 source anchor missing: " + key)
+            from website.scripts.qcb_current_reader import source_anchor
+            anchor = source_anchor(node, record[3].get(key), historical=historical_sources)
             anchors.append("<li>" + link(route, "lean-graph/index.html?focus=" + quote(key, safe=""), key.rsplit(".", 1)[-1])
-                           + " · " + source_link(source_url, node["source"], node["line"], "Lean source") + "</li>")
+                           + " · " + source_link(source_url, anchor["source"], anchor["line"], "Lean source") + "</li>")
         evidence_path = SOURCE + "reports/lean-course-circuit-basics-v1/"
         evidence = "<ul>" + "".join(anchors) + "</ul><p>" + " · ".join(source_link(source_url, evidence_path + name, 1, label)
             for name, label in (("source-and-exposure-review.json", "Independent mathematics and exposure review"), ("comparison.json", "Semantic comparison"), ("notation-review.json", "Notation review"),
@@ -182,8 +191,8 @@ def publish(write, intro, section, disclosure, source_url, data_dir, record, liv
     return {"routes": routes, "manifest_digest": digest(manifest)}
 
 
-def check(root, reader_manifest):
-    record = publication(reader_manifest["source_commit"])
+def check(root, reader_manifest, *, provider=None):
+    record = publication(reader_manifest["source_commit"], provider=provider)
     summary = reader_manifest.get("lean_course_v7")
     folder = root / DATA
     known = {START + "index.html", RUN + "index.html", *(route_for(core) + "index.html" for core in TOPICS)}

@@ -1,0 +1,260 @@
+{
+  "schema_version": "qcb.reference_compatibility_repair_candidates.v1",
+  "status": "CANDIDATE_NOT_COMPILED",
+  "current_benchmark_pass": false,
+  "runtime_revision": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+  "input_bundle_digest": "497a3542d32b81b262381b4d80e01a69cdc6da378d32371b036c29ca06255a80",
+  "helper_sha256": "31e9d736b1011516c23bb4f84d0856bfd9aa214c13f0a3d12954ce7c20736244",
+  "source_sha256": "37d7bc8981b4973cc943b0c4277ad1e3d6bcd5ca1e62348e4a2ece388d33007a",
+  "repairs": [
+    {
+      "scope": "learning-validity",
+      "probe_id": "b0c5d76c-2aa7-4818-8009-c451c9c1081a",
+      "node_id": "assessment_root",
+      "runtime_task": {
+        "alignment_status": "experimental_diagnostic_not_canonical; decision_polarity_only",
+        "assumptions": [],
+        "contract_hash": "1fb36c418968a76b1fc2cb38841d570fa8fabbac18cb15ac495c2d6e8ae24323",
+        "conventions": [
+          "Equalities are exact. Fin n denotes the finite index set {0,...,n-1}; it is empty when n=0."
+        ],
+        "core_id": "candidate:b0c5d76c-2aa7-4818-8009-c451c9c1081a",
+        "family": "state_core_isometry_and_mass",
+        "imports": [
+          "QuantumBlockEncoding.TensorTrainCanonical"
+        ],
+        "interfaces": [],
+        "library_revision": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+        "nodes": [
+          {
+            "depends_on": [],
+            "id": "assessment_root",
+            "target": "¬ (∀ {l r : ℕ} (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r), A * A.transpose = 1 → ∀ v : Fin l → ℝ, QuantumBlockEncoding.TensorTrainCanonical.mass (Matrix.vecMul v A) = 1)"
+          }
+        ],
+        "question": "Let l,r,A and M be as follows: A is a real matrix with old-bond rows Fin l and output columns Fin 2 × Fin r, AAᵀ=I_l, and M(w)=∑_i w_i². Proposition P: every real row boundary v satisfies M(vA)=1. No further assumption on v is supplied. Decide P, and if it fails give exact dimensions, entries and a boundary, then state the minimum extra premise or corrected conclusion.",
+        "root_id": "assessment_root",
+        "schema_version": "qcb.proof_obligation_task.v1",
+        "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+        "split": "train"
+      },
+      "runtime_task_hash": "b5d0570fe086ecdbebf99f7a2bdac1216f89a3fbcd02a1a3674ab3d10e5919b1",
+      "failure_context_sha256": "8121a4d6796173f591d9aa05db74220bee3e12fbfc56b61714f910c4189f82ea",
+      "original_proof": "by\n  intro h\n  let A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 1 := fun _ out => if out.1 = 0 then 1 else 0\n  have hA : A * A.transpose = 1 := by\n      ext a c\n      fin_cases a\n      fin_cases c\n      norm_num [A, Matrix.mul_apply, Matrix.transpose_apply,\n        Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two]\n  have bad := h A hA (fun _ => 2)\n  norm_num [QuantumBlockEncoding.TensorTrainCanonical.mass, Matrix.vecMul, dotProduct, A,\n    Fintype.sum_prod_type, Fin.sum_univ_two] at bad",
+      "original_proof_sha256": "f8001d5a18f99b206a57fb3129949991e59d6a68af6d4765ab7c61de2624ca21",
+      "candidate_proof": "by\n  intro h\n  let A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 1 := fun _ out => if out.1 = 0 then 1 else 0\n  have hA : A * A.transpose = 1 := by\n      ext a c\n      fin_cases a\n      fin_cases c\n      change (∑ out : Fin 2 × Fin 1, A 0 out * A 0 out) = 1\n      norm_num [A, Matrix.mul_apply, Matrix.transpose_apply,\n        Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_one]\n  have bad := h A hA (fun _ => 2)\n  norm_num [QuantumBlockEncoding.TensorTrainCanonical.mass, Matrix.vecMul, dotProduct, A,\n    Fintype.sum_prod_type, Fin.sum_univ_two] at bad",
+      "candidate_proof_sha256": "d744d60198269fef37ca33f92fabe0b6885fc33f00202d8052f0ae900a953060",
+      "changed_task_fields": [],
+      "status": "CANDIDATE_NOT_COMPILED"
+    },
+    {
+      "scope": "learning-validity",
+      "probe_id": "c947872c-f1ae-4f09-9ff9-0d535c93b11c",
+      "node_id": "assessment_root",
+      "runtime_task": {
+        "alignment_status": "experimental_diagnostic_not_canonical; decision_polarity_only",
+        "assumptions": [],
+        "contract_hash": "d2ea8cfbf058b7029c82dc469678fa4a9d0ff5f588c99198222ba24f04bf8855",
+        "conventions": [
+          "Equalities are exact. Fin n denotes the finite index set {0,...,n-1}; it is empty when n=0."
+        ],
+        "core_id": "candidate:c947872c-f1ae-4f09-9ff9-0d535c93b11c",
+        "family": "state_core_isometry_and_mass",
+        "imports": [
+          "QuantumBlockEncoding.TensorTrainCanonical"
+        ],
+        "interfaces": [],
+        "library_revision": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+        "nodes": [
+          {
+            "depends_on": [],
+            "id": "assessment_root",
+            "target": "¬ (∀ (A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 2), A * A.transpose = 1 → (fun (out : Fin 2 × Fin 2) (a : Fin 1) => (A a (out.2, out.1) : ℂ)) = QuantumBlockEncoding.TensorTrainCanonical.complexCore A)"
+          }
+        ],
+        "question": "There is one old-bond basis vector, one two-level physical bit and one two-level new bond. Let A be a real 1 × 4 row, indexed by (bit,new bond), with AAᵀ=[1]. Define U_{(b,j),0}=A_{0,(b,j)} as complex entries, and define V_{(j,b),0}=A_{0,(b,j)}. Both ordered output sets happen to be Fin 2 × Fin 2. Proposition P: V=U as matrices with the same literal pair labels, for every such A. Decide P, including an exact witness if needed and the correct relationship between entries.",
+        "root_id": "assessment_root",
+        "schema_version": "qcb.proof_obligation_task.v1",
+        "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+        "split": "train"
+      },
+      "runtime_task_hash": "1edd639db0872e01fd314e6aed625dee71cef05edf7f159cd0d4475fdaf7ceb6",
+      "failure_context_sha256": "cf386e54d7f14380bffc90a0f5b46dee135b8a3520701720baaa5be84f47deff",
+      "original_proof": "by\n  intro h\n  let A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 2 := fun _ out => if out = (1, 0) then 1 else 0\n  have hA : A * A.transpose = 1 := by\n      ext a c\n      fin_cases a\n      fin_cases c\n      norm_num [A, Matrix.mul_apply, Matrix.transpose_apply,\n        Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two]\n  have bad := congrFun (congrFun (h A hA) (0, 1)) 0\n  norm_num [A, QuantumBlockEncoding.TensorTrainCanonical.complexCore] at bad",
+      "original_proof_sha256": "8a7a228ee2d43220eef70769d1a94c57632dba176f6e8eff7a8fcd8fd0b7db5d",
+      "candidate_proof": "by\n  intro h\n  let A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 2 := fun _ out => if out = (1, 0) then 1 else 0\n  have hA : A * A.transpose = 1 := by\n      ext a c\n      fin_cases a\n      fin_cases c\n      change (∑ out : Fin 2 × Fin 2, A 0 out * A 0 out) = 1\n      norm_num [A, Matrix.mul_apply, Matrix.transpose_apply,\n        Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_one]\n  have bad := congrFun (congrFun (h A hA) (0, 1)) 0\n  norm_num [A, QuantumBlockEncoding.TensorTrainCanonical.complexCore] at bad",
+      "candidate_proof_sha256": "7f5db296913b51b6cd929b183085e876b68401715720887a2f1a77889787c9af",
+      "changed_task_fields": [],
+      "status": "CANDIDATE_NOT_COMPILED"
+    },
+    {
+      "scope": "learning-validity",
+      "probe_id": "d883d091-46d3-4f97-9dd7-b560d53238f0",
+      "node_id": "assessment_root",
+      "runtime_task": {
+        "alignment_status": "experimental_diagnostic_not_canonical; decision_polarity_only",
+        "assumptions": [],
+        "contract_hash": "1957e1adb1f3ee8a1bb3f6193b4483500ce18468ed739dd59e78f51f1a8d5f34",
+        "conventions": [
+          "Equalities are exact. Fin n denotes the finite index set {0,...,n-1}; it is empty when n=0."
+        ],
+        "core_id": "candidate:d883d091-46d3-4f97-9dd7-b560d53238f0",
+        "family": "state_core_isometry_and_mass",
+        "imports": [
+          "QuantumBlockEncoding.TensorTrainCanonical"
+        ],
+        "interfaces": [],
+        "library_revision": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+        "nodes": [
+          {
+            "depends_on": [],
+            "id": "assessment_root",
+            "target": "¬ (∀ {l r : ℕ} (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r), A * A.transpose = 1 → (QuantumBlockEncoding.TensorTrainCanonical.complexCore A) * (QuantumBlockEncoding.TensorTrainCanonical.complexCore A).conjTranspose = 1)"
+          }
+        ],
+        "question": "For arbitrary natural l,r let A be a real l × (2r) matrix with AAᵀ=I_l. Let U have output rows (bit,new bond)∈Fin 2 × Fin r and input columns a∈Fin l, with U_{out,a}=A_{a,out} embedded in C. Proposition P: UU†=I_(Fin 2 × Fin r). Decide P; give an exact finite witness if it fails and explain the dimension and physical-register issue.",
+        "root_id": "assessment_root",
+        "schema_version": "qcb.proof_obligation_task.v1",
+        "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+        "split": "train"
+      },
+      "runtime_task_hash": "f37b27dbbcf53915e97984a65505e280a10f00455d5e254b434f7f1adb688db2",
+      "failure_context_sha256": "cf3678d50d890e905579b5ca83fbe3108994819bbc123d73a14e30e08a2bb8dd",
+      "original_proof": "by\n  intro h\n  let A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 1 := fun _ out => if out.1 = 0 then 1 else 0\n  have hA : A * A.transpose = 1 := by\n      ext a c\n      fin_cases a\n      fin_cases c\n      norm_num [A, Matrix.mul_apply, Matrix.transpose_apply,\n        Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two]\n  have bad := congrFun (congrFun (h A hA) (1, 0)) (1, 0)\n  norm_num [A, QuantumBlockEncoding.TensorTrainCanonical.complexCore, Matrix.mul_apply,\n    Matrix.conjTranspose_apply, Matrix.one_apply] at bad",
+      "original_proof_sha256": "5995b47e2a7b832e68628f9558570f5f4a44ea49c837eb1fd2f80ad950409895",
+      "candidate_proof": "by\n  intro h\n  let A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 1 := fun _ out => if out.1 = 0 then 1 else 0\n  have hA : A * A.transpose = 1 := by\n      ext a c\n      fin_cases a\n      fin_cases c\n      change (∑ out : Fin 2 × Fin 1, A 0 out * A 0 out) = 1\n      norm_num [A, Matrix.mul_apply, Matrix.transpose_apply,\n        Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_one]\n  have bad := congrFun (congrFun (h A hA) (1, 0)) (1, 0)\n  norm_num [A, QuantumBlockEncoding.TensorTrainCanonical.complexCore, Matrix.mul_apply,\n    Matrix.conjTranspose_apply, Matrix.one_apply] at bad",
+      "candidate_proof_sha256": "7cd0171e53a7090a480882ba6353acfafcb2b169eaa7d46557eba66b46e87bc7",
+      "changed_task_fields": [],
+      "status": "CANDIDATE_NOT_COMPILED"
+    },
+    {
+      "scope": "learning-validity",
+      "probe_id": "badaa09e-22b6-482f-b277-b0ab8c1f28e7",
+      "node_id": "assessment_root",
+      "runtime_task": {
+        "alignment_status": "experimental_diagnostic_not_canonical; decision_polarity_only",
+        "assumptions": [],
+        "contract_hash": "487cdb135faaef3d69966b906e65e12ae40d99c9f3028d424e1957ed61a71ad9",
+        "conventions": [
+          "Equalities are exact. Fin n denotes the finite index set {0,...,n-1}; it is empty when n=0."
+        ],
+        "core_id": "candidate:badaa09e-22b6-482f-b277-b0ab8c1f28e7",
+        "family": "controlled_permutation_semantics",
+        "imports": [
+          "QuantumBlockEncoding.Robin.ComplexLCU"
+        ],
+        "interfaces": [],
+        "library_revision": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+        "nodes": [
+          {
+            "depends_on": [],
+            "id": "assessment_root",
+            "target": "∀ {coefficient : Type} {selector : Type} {system : Type} [fc : Fintype coefficient] [dc : DecidableEq coefficient] [fs : Fintype selector] [ds : DecidableEq selector] [fx : Fintype system] [dx : DecidableEq system] (permutation : selector → system ≃ system), (@QuantumBlockEncoding.Robin.ComplexLCU.selectLift coefficient selector system dc ds dx (fun s => (permutation s).symm) * @QuantumBlockEncoding.Robin.ComplexLCU.selectLift coefficient selector system dc ds dx permutation = 1) ∧ (@QuantumBlockEncoding.Robin.ComplexLCU.selectLift coefficient selector system dc ds dx permutation * @QuantumBlockEncoding.Robin.ComplexLCU.selectLift coefficient selector system dc ds dx (fun s => (permutation s).symm) = 1)"
+          }
+        ],
+        "question": "Use exact complex amplitudes and column vectors. For finite sets C, S, X and a family p assigning a bijection p_s:X→X to every s∈S, the basis is A=C×(S×X). The controlled map is F_p(c,(s,x))=(c,(s,p_s(x))). The SELECT matrix is U_p(r,k)=1 if r=F_p(k), and 0 otherwise. Thus coefficient c and selector s are preserved, and no ancilla is added. All statements are exact equalities of matrices over ℂ; finite sets may be empty unless a concrete set is specified. For every s put q_s=(p_s)⁻¹. Proposition: for every C,S,X,p, both U_q U_p=I_A and U_p U_q=I_A. Decide whether the stated proposition is valid under exactly the supplied assumptions. Give a mathematical reason. If it is invalid, give an exact finite basis witness and state a repair; distinguish the original proposition from the repair.",
+        "root_id": "assessment_root",
+        "schema_version": "qcb.proof_obligation_task.v1",
+        "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+        "split": "train"
+      },
+      "runtime_task_hash": "07b4dc0e8aba89e98fccdc3c90b3ab4bf5e2ffc63978fd330c7940c57f30126f",
+      "failure_context_sha256": "fcd49768faf6faf04b177a979e0e417df27d492bed2866fb852aee10e638b04b",
+      "original_proof": "by\n  intro coefficient selector system fc dc fs ds fx dx permutation\n  have undo (p : selector → system ≃ system) :\n      QuantumBlockEncoding.Robin.ComplexLCU.selectLift\n          (coefficient := coefficient) (fun s => (p s).symm) *\n        QuantumBlockEncoding.Robin.ComplexLCU.selectLift p = 1 := by\n    change QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix\n          (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv\n            (coefficient := coefficient) (fun s => (p s).symm)) *\n        QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix\n          (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv p) = 1\n    rw [QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix_mul]\n    have cancel :\n        (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv\n          (coefficient := coefficient) p).trans\n          (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv\n            (fun s => (p s).symm)) = Equiv.refl _ := by\n      ext ⟨c, s, x⟩ <;>\n        simp [QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv]\n    rw [cancel]\n    ext row column\n    simp [QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix,\n      Matrix.one_apply]\n  exact ⟨undo permutation, by simpa using undo (fun s => (permutation s).symm)⟩\n",
+      "original_proof_sha256": "f6e062201456df8d4f130852a6f822938302bb1746601d3c525324690a9f6e6a",
+      "candidate_proof": "by\n  intro coefficient selector system fc dc fs ds fx dx permutation\n  have undo (p : selector → system ≃ system) :\n      QuantumBlockEncoding.Robin.ComplexLCU.selectLift\n          (coefficient := coefficient) (fun s => (p s).symm) *\n        QuantumBlockEncoding.Robin.ComplexLCU.selectLift p = 1 := by\n    change QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix\n          (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv\n            (coefficient := coefficient) (fun s => (p s).symm)) *\n        QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix\n          (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv p) = 1\n    rw [QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix_mul]\n    have cancel :\n        (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv\n          (coefficient := coefficient) p).trans\n          (QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv\n            (fun s => (p s).symm)) = Equiv.refl _ := by\n      ext ⟨c, s, x⟩ <;>\n        simp [QuantumBlockEncoding.Robin.ComplexLCU.controlledSystemEquiv]\n    rw [cancel]\n    ext row column\n    simp [QuantumBlockEncoding.Robin.ComplexLCU.equivPermutationMatrix,\n      Matrix.one_apply]\n    rfl\n  exact ⟨undo permutation, by simpa using undo (fun s => (permutation s).symm)⟩\n",
+      "candidate_proof_sha256": "9a03ebc36369c6c84e8fdbabd5a96e844be80164aff966af43c02f21ce677cac",
+      "changed_task_fields": [],
+      "status": "CANDIDATE_NOT_COMPILED"
+    },
+    {
+      "scope": "course-v1",
+      "core_id": "qcb-core-sp-114",
+      "node_id": "rank_bridge",
+      "runtime_task": {
+        "alignment_status": "experimental_course_candidate; evaluator_owned_semantic_and_reference_qualification; NL_prose_separately_graded",
+        "assumptions": [],
+        "contract_hash": "6e2d748a68eaa027d7f2a2b760f7eea213c3a9f48c6b1eda1d5c108347afef37",
+        "conventions": [],
+        "core_id": "qcb-core-sp-114",
+        "family": "hermite-cut-rank",
+        "imports": [
+          "QuantumBlockEncoding.HermiteCutRank"
+        ],
+        "interfaces": [
+          {
+            "module": "QuantumBlockEncoding.HermiteCutRank",
+            "name": "QuantumBlockEncoding.HermiteCutRank.FactorsThrough",
+            "source_node_id": "declaration:QuantumBlockEncoding.HermiteCutRank.FactorsThrough",
+            "type": "∀ {α : Type u} {β : Type v} {ι : Type*} [Fintype ι], Matrix α β ℝ → Prop"
+          },
+          {
+            "module": "QuantumBlockEncoding.HermiteCutRank",
+            "name": "QuantumBlockEncoding.HermiteCutRank.polynomial_add_factorization",
+            "source_node_id": "declaration:QuantumBlockEncoding.HermiteCutRank.polynomial_add_factorization",
+            "type": "∀ {α : Type u} {β : Type v} (p : Polynomial ℝ) (d : ℕ) (hd : p.natDegree ≤ d) (row : α → ℝ) (col : β → ℝ), @QuantumBlockEncoding.HermiteCutRank.FactorsThrough α β (Fin (d + 1)) inferInstance (fun x y => p.eval (row x + col y))"
+          },
+          {
+            "module": "QuantumBlockEncoding.HermiteCutRank",
+            "name": "QuantumBlockEncoding.HermiteCutRank.FactorsThrough.rank_le",
+            "source_node_id": "declaration:QuantumBlockEncoding.HermiteCutRank.FactorsThrough.rank_le",
+            "type": "∀ {α : Type u} {β : Type v} {ι : Type*} [Fintype β] [Fintype ι] {F : Matrix α β ℝ}, @QuantumBlockEncoding.HermiteCutRank.FactorsThrough α β ι inferInstance F → F.rank ≤ Fintype.card ι"
+          },
+          {
+            "module": "QuantumBlockEncoding.HermiteCutRank",
+            "name": "QuantumBlockEncoding.HermiteCutRank.polynomial_add_rank_le",
+            "source_node_id": "declaration:QuantumBlockEncoding.HermiteCutRank.polynomial_add_rank_le",
+            "type": "∀ {α : Type u} {β : Type v} [Fintype β] (p : Polynomial ℝ) (d : ℕ) (hd : p.natDegree ≤ d) (row : α → ℝ) (col : β → ℝ), Matrix.rank (fun x y => p.eval (row x + col y) : Matrix α β ℝ) ≤ d + 1"
+          }
+        ],
+        "library_revision": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+        "nodes": [
+          {
+            "depends_on": [],
+            "id": "expansion",
+            "target": "∀ {α : Type u} {β : Type v} (p : Polynomial ℝ) (d : ℕ) (hd : p.natDegree ≤ d) (row : α → ℝ) (col : β → ℝ), ∀ x y, p.eval (row x + col y) = ∑ i : Fin (d + 1), (Polynomial.taylor (row x) p).coeff (i : ℕ) * col y ^ (i : ℕ)"
+          },
+          {
+            "depends_on": [
+              "expansion"
+            ],
+            "id": "factorization",
+            "target": "∀ {α : Type u} {β : Type v} (p : Polynomial ℝ) (d : ℕ) (hd : p.natDegree ≤ d) (row : α → ℝ) (col : β → ℝ), @QuantumBlockEncoding.HermiteCutRank.FactorsThrough α β (Fin (d + 1)) inferInstance (fun x y => p.eval (row x + col y))"
+          },
+          {
+            "depends_on": [],
+            "id": "rank_bridge",
+            "target": "∀ {α : Type u} {β : Type v} [Fintype β] (d : ℕ) {F : Matrix α β ℝ}, @QuantumBlockEncoding.HermiteCutRank.FactorsThrough α β (Fin (d + 1)) inferInstance F → F.rank ≤ d + 1"
+          },
+          {
+            "depends_on": [
+              "expansion",
+              "factorization",
+              "rank_bridge"
+            ],
+            "id": "root",
+            "target": "∀ {α : Type u} {β : Type v} [Fintype β] (p : Polynomial ℝ) (d : ℕ) (hd : p.natDegree ≤ d) (row : α → ℝ) (col : β → ℝ), (∀ x y, p.eval (row x + col y) = ∑ i : Fin (d + 1), (Polynomial.taylor (row x) p).coeff (i : ℕ) * col y ^ (i : ℕ)) ∧ @QuantumBlockEncoding.HermiteCutRank.FactorsThrough α β (Fin (d + 1)) inferInstance (fun x y => p.eval (row x + col y)) ∧ (Matrix.rank (fun x y => p.eval (row x + col y) : Matrix α β ℝ) ≤ d + 1)"
+          }
+        ],
+        "question": "Consider a bivariate real array F(x,y) = q(u(x) + v(y)), where q is a real polynomial of degree at most d and u, v are arbitrary real-valued functions of the row index x and column index y respectively. Prove that F factorizes as a matrix product A * B with inner dimension d+1, and conclude that the rank of F is at most d+1. Make explicit which polynomial identity provides the factorization and why only the degree of q — not the number of rows or columns — controls the inner dimension.",
+        "root_id": "root",
+        "schema_version": "qcb.proof_obligation_task.v2",
+        "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+        "split": "dev",
+        "universe_parameters": [
+          "u",
+          "v"
+        ]
+      },
+      "runtime_task_hash": "020a7acaafb5565701ae4ae4bb94a2e6461a516714be0e91025b6da6c501fe9a",
+      "original_proof": "by\n  intro α β inst d F h\n  obtain ⟨A, B, rfl⟩ := h\n  simpa using (Matrix.rank_mul_le_left A B).trans (Matrix.rank_le_card_width A)",
+      "candidate_proof": "by\n  intro α β inst d F h\n  obtain ⟨A, B, hAB⟩ := h\n  have hmul : F = A * B := by\n    ext x y\n    rw [Matrix.mul_apply]\n    exact hAB x y\n  rw [hmul]\n  simpa using (Matrix.rank_mul_le_left A B).trans (Matrix.rank_le_card_width A)",
+      "original_proof_sha256": "bf0b817ecc006f10c0ce7b41b36db2b2a93583260c3a25f319cfeaafb65070f6",
+      "candidate_proof_sha256": "9f61a53c9dbca8503bd2d127a99ceb49c8b5d8845639bb804fbc5dca35746eb5",
+      "changed_task_fields": [],
+      "status": "CANDIDATE_NOT_COMPILED"
+    }
+  ],
+  "old_inputs_modified": false,
+  "boundary": "Proof terms only; all targets/tasks unchanged. Focused compilation, distinct semantic review and actual strict protocol replays remain mandatory."
+}
