@@ -206,8 +206,24 @@
       "reviewer_evidence": "reviews/publication/lattice-cdf/reviewer-evidence.json",
       "statement_seal": "experiments/anthropic-lattices/cdf-ideal/statement-seal.json",
       "source_proof_coverage": "reviews/publication/lattice-cdf/reviewer-source-first.md",
+      "proof_digestion": {
+        "existing": [
+          "LatticeRotationTree.rotationTree and the exact uniformly controlled RY compiler give the primitive action and per-layer counts.",
+          "TensorTrainWord.reverseBasis, primitiveBasisLEEquiv and PrimitiveWireRename supply the basis indexing, gate placement and count preservation."
+        ],
+        "bookkeeping": [
+          "address_snoc turns an appended bit t into the dyadic address 2r+t; mass_split cancels the shared midpoint, while mass_nonneg uses monotonicity.",
+          "split_entry aligns rational division and real square roots with complex RY matrix entries; tree_counts sums the existing layer counts before the wire relabeling."
+        ],
+        "new_reusable": [
+          "QuantumBlockEncoding.LatticeCDF.ideal_firstColumn: exact nonnegative square roots of normalized CDF increments at the public sample indices.",
+          "QuantumBlockEncoding.LatticeCDF.reference_gate_counts: exact RY and CNOT counts of the emitted reference list, not a lower bound on alternative preparations."
+        ],
+        "new_topology": "A positive total, nonnegative child masses and endpoint additivity give the two weighted child amplitudes. Handle a zero parent without cancelling it, then induct on contiguous windows. Reverse prefix addresses and gate operands to recover public sample order. A separate list-count proof does not supply a finite-precision coherent evaluator."
+      },
       "purification": {
         "status": "PENDING_POST_MERGE",
+        "reader_default": "Splitting cumulative mass gives square-root amplitudes. This reference enumerates the prefixes; a cheap, clean angle evaluator is still an obligation.",
         "remaining": "Verify final source anchors, reader layout, deduplication and the compiled source/graph relation on the landed commit."
       },
       "binding_sha256": "ebe64bc0292946681d3a12af3d160e7f72ee33def4190a263a5d475ea96c584f"
