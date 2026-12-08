@@ -31,6 +31,12 @@ class ClusterPathTests(unittest.TestCase):
         for cluster in record["clusters"]:
             with self.subTest(cluster=cluster["id"]):
                 self.assertTrue(cluster["paths"])
+                if cluster["class"] == "adapter-backed":
+                    owner = PurePosixPath(cluster["candidate"])
+                    self.assertEqual(owner.parts[0], "QuantumBlockEncoding")
+                    self.assertNotIn("..", owner.parts)
+                    self.assertEqual(owner.suffix, ".lean")
+                    self.assertTrue((ROOT / owner).is_file())  # existence only, not proof admission
                 for anchor in cluster.get("source_anchors", []):
                     self.assertIn(".", anchor, "expected the upstream namespace, not a bare basename")
 
