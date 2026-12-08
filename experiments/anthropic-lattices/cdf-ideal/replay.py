@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from tools.proof_trust import scan_lean_source
 from website.scripts.proof_inputs import proof_input_digest
 
-FILES = ("Contract", "IdealColumn", "ContractTests", "RootGate")
+FILES = ("Contract", "IdealColumn", "ContractTests", "RootGate", "ReferenceCounts")
 
 
 def digest(path):
@@ -25,6 +25,14 @@ def digest(path):
 def require(test, message):
     if not test:
         raise ValueError(message)
+
+
+def observed_axioms(name, log):
+    found = re.findall(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
+    require(len(found) == 1, "no unique axiom observation for " + name)
+    axioms = sorted(a.strip() for a in found[0].split(",") if a.strip())
+    require(set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}, "unauthorized axiom")
+    return axioms
 
 
 def check(provider):
@@ -56,7 +64,8 @@ def check(provider):
         out = Path(directory)
         env = dict(os.environ, LEAN_PATH=str(out) + os.pathsep + paths)
         for n, imports in (("Contract", owners), ("IdealColumn", ("Contract",)),
-                           ("ContractTests", ("Contract",)), ("RootGate", ("IdealColumn",))):
+                           ("ContractTests", ("Contract",)), ("RootGate", ("IdealColumn",)),
+                           ("ReferenceCounts", ("Contract",))):
             src = HERE / (n + ".lean")
             deps = [Path(s).resolve() for s in run([lean, "--deps", src], env).splitlines()]
             for imported in imports:
@@ -66,15 +75,16 @@ def check(provider):
                         [expected.resolve()], "missing, shadowed or duplicate provider: " + imported)
             log = run([lean, "-j1", "--root", HERE, "-o", out / (n + ".olean"), src], env)
             if n == "RootGate":
-                observed = re.findall(r"'QuantumBlockEncoding\.LatticeCDF\.ideal_firstColumn' depends on axioms: \[([^\]]*)\]", log)
-                require(len(observed) == 1, "no unique axiom observation from the independent caller")
-                axioms = sorted(a.strip() for a in observed[0].split(",") if a.strip())
-                require(set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}, "unauthorized axiom")
+                axioms = observed_axioms("QuantumBlockEncoding.LatticeCDF.ideal_firstColumn", log)
+            elif n == "ReferenceCounts":
+                count_axioms = observed_axioms("QuantumBlockEncoding.LatticeCDF.reference_gate_counts", log)
     require(before == source_hashes() and inputs == proof_input_digest(provider) == proof_input_digest(ROOT),
             "source changed during replay")
     return {"status":"proved_locally_ideal_first_column", "version":version, "sources_sha256":before,
             "provider_commit":run(["git", "rev-parse", "HEAD"]), "provider_proof_inputs_sha256":inputs,
-            "axioms":axioms, "numerical_or_resource_certificate":False, "production_admission":False}
+            "axioms":axioms, "reference_counts_axioms":count_axioms,
+            "resource_scope":"exact RY/CX counts of the emitted unoptimized list only",
+            "finite_precision_or_polynomial_cost_certificate":False, "production_admission":False}
 
 
 if __name__ == "__main__":

@@ -9,7 +9,9 @@ python -B experiments/anthropic-lattices/cdf-ideal/test_replay.py
 python -B experiments/anthropic-lattices/cdf-ideal/replay.py
 ```
 
-The optional `--provider` uses an already installed project checkout with identical Lean proof inputs. All four Lean files are required. The failure controls remove each file in turn, alter the seal, and insert an unproved proposition in disposable copies.
+The optional `--provider` uses an already installed project checkout with identical Lean proof inputs. The original four-file first-column [receipt](focused-result.json) is unchanged. The current [replay](counts-focused-result.json) also requires the separate [gate-count audit](ReferenceCounts.lean). The failure controls remove each required file in turn, alter the seal, check axiom-report binding, and insert an unproved proposition in disposable copies.
+
+**This emitter is exponential.** On $g$ data wires the literal list has exactly $2^g-1$ RY gates and $2(2^g-1-g)$ CNOTs. These are counts of instructions actually emitted, including identity rotations: at $g=0$ the list is empty, and at $g=3$ it contains seven RY and eight CNOT instructions. Relabeling operands changes neither count. This is an upper and lower count for this particular unoptimized list, **not** a lower bound on other CDF algorithms. A polytime classical CDF routine alone does not replace the enumerating multiplexor; a genuinely efficient design must implement the coherent conditional rotation differently. See the [cost model](counts-contract.md) and [independent ideal-column semantic review](../../../reviews/external-intake/anthropic-lattices/cdf-ideal-s17/semantic-review.md).
 
 Let $F$ be a nondecreasing rational cumulative weight and $g$ the number of public wires. The required circuit must give sample $j$ amplitude
 

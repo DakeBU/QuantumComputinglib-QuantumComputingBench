@@ -13,6 +13,15 @@ spec.loader.exec_module(replay)
 
 
 class PreflightTests(unittest.TestCase):
+    def test_each_axiom_observation_is_exact(self):
+        name = "QuantumBlockEncoding.LatticeCDF.reference_gate_counts"
+        valid = "'" + name + "' depends on axioms: [propext, Quot.sound]"
+        self.assertEqual(replay.observed_axioms(name, valid), ["Quot.sound", "propext"])
+        for invalid in ("", valid + "\n" + valid, valid.replace("propext", "sorryAx"),
+                        valid.replace("reference_gate_counts", "ideal_firstColumn")):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                replay.observed_axioms(name, invalid)
+
     def prepare(self, target):
         for name in (*[n + ".lean" for n in replay.FILES], "statement-seal.json"):
             shutil.copyfile(HERE / name, target / name)
