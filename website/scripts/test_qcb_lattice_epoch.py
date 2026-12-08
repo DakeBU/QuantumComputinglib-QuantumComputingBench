@@ -38,15 +38,29 @@ class LiveEditionTests(unittest.TestCase):
         edge = next(x for x in atlas["hyperedges"] if x["id"] == "transport:conditional-mass-state")
         decls = read("web/library/declarations.json")["declarations"]
         check_refs(family, route, edge, decls)
-        # The focused proof witness is separate from benchmark qualification.
-        # Check the actual module, consumer and statement packet, not just their names.
-        receipt = read("reports/external-intake/anthropic-lattices/qualified-layout-attempt02/result.json")
-        self.assertEqual((receipt["status"], receipt["admission"]), ("FOCUSED_PASS", "FOCUSED_ONLY"))
-        self.assertEqual(set(receipt["source_sha256"]), {"QuantumBlockEncoding/LatticeRotationTree.lean",
-            "ABEISTests/LatticeRotationTree.lean", "experiments/anthropic-lattices/rotation-tree/statement-seal.json"})
-        for path, expected in receipt["source_sha256"].items():
-            with self.subTest(path=path):
-                self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected)
+        # Same unmodified Lean replay, two real runs. The original used a
+        # dirty provider; its three exact candidate inputs landed in #132.
+        # Do not transplant its observations onto the corrected docstring.
+        evidence = Path("reports/external-intake/anthropic-lattices")
+        landed = "3bd14197bb0734d200de0c45b3635ce3017f97be"
+        corrected = "64dbd11cdaefb0ceab11ae3821844cdc543e6fcf"
+        inputs = {"QuantumBlockEncoding/LatticeRotationTree.lean", "ABEISTests/LatticeRotationTree.lean",
+                  "experiments/anthropic-lattices/rotation-tree/statement-seal.json"}
+        for epoch, folder in ((landed, "qualified-layout-attempt02"), (corrected, "reviewed-reader-64db")):
+            report = read(evidence / folder / "result.json")
+            with self.subTest(epoch=epoch):
+                self.assertEqual((report["status"], report["admission"]), ("FOCUSED_PASS", "FOCUSED_ONLY"))
+                self.assertEqual(set(report["source_sha256"]), inputs)
+                if epoch == corrected:
+                    self.assertEqual(report["provider_commit"], corrected)
+                    self.assertIs(report["provider_inputs_differ_from_git"], False)
+            for path, expected in report["source_sha256"].items():
+                with self.subTest(epoch=epoch, path=path):
+                    blob = pair.lanes.git(ROOT, "cat-file", "blob", epoch + ":" + path)
+                    self.assertEqual(hashlib.sha256(blob).hexdigest(), expected)
+                    if epoch == corrected:
+                        self.assertEqual(pair.lanes.git(ROOT, "cat-file", "blob", "HEAD:" + path), blob)
+                        self.assertEqual((ROOT / path).read_bytes(), blob)
         with self.assertRaisesRegex(ValueError, "references"):
             check_refs(family, {**route, "lean_refs": REFS[:-1]}, edge, decls)
         with self.assertRaisesRegex(ValueError, "AND condition"):

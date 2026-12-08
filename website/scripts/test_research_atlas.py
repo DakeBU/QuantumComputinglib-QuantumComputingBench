@@ -97,6 +97,41 @@ class ResearchCatalogTests(unittest.TestCase):
         self.assertEqual(edge["tails"], ["family:conditional-mass-preparation", "family:matrix-contract", "family:charged-access"])
         self.assertIn("physical synthesis", edge["failure_boundary"])
 
+    def test_worked_reference_is_a_lesson_not_a_supplier_certificate(self):
+        from website.scripts import build_site as site
+        family = next(f for f in self.catalog["atlas"]["families"]
+                      if f["id"] == "family:conditional-mass-preparation")
+        roots = family["reference_example"]["declarations"]
+        # A worker may download the standalone obligation card without the parent family.
+        card = family["technical_card"]
+        self.assertEqual((card["lean_status"], card["lean_decl"]), ("obligation", []))
+        for root in roots:
+            self.assertIn(root, card["next_action"])
+        replay = "experiments/anthropic-lattices/cdf-ideal/executable/check_qasm3.py"
+        self.assertIn(replay, card["next_action"])
+        self.assertTrue((atlas.ROOT / replay).is_file())
+        owner = "QuantumBlockEncoding/LatticeCDF.lean"
+        lesson = "docs/lessons/lattice-cdf.md"
+        rows = [{"module": owner, "lesson_path": lesson, "declarations": roots,
+                 "source_id": "anthropic-lattices-2026"}]
+        decls = {n: {"source": owner} for n in roots}
+        ctx = {"commit": "c" * 40, "repository": "fixture/reader", "publishedRef": True}
+        def link(r=rows, d=decls, c=ctx, f=family):
+            return atlas.reference_example_link(f, r, d, c)
+        with patch.object(site, "path_is_clean", return_value=True), patch.object(site, "path_exists_at_head", return_value=True):
+            self.assertIn(f'https://github.com/fixture/reader/blob/{ctx["commit"]}/{lesson}"', link())
+            self.assertEqual(link(c={**ctx, "publishedRef": False}), "")
+            self.assertEqual(link(f={}), "")
+            for kwargs in ({"r": []}, {"r": rows * 2}, {"r": [{**rows[0], "declarations": roots[:1]}]},
+                           {"d": {}}, {"r": [{**rows[0], "source_id": "different"}]},
+                           {"r": [{**rows[0], "lesson_path": "../outside.md"}]}, {"c": {**ctx, "commit": "main"}}):
+                with self.subTest(case=kwargs), self.assertRaises(ValueError):
+                    link(**kwargs)
+        with patch.object(site, "path_is_clean", return_value=False), self.assertRaises(ValueError):
+            link()
+        self.assertEqual(family["technical_card"]["lean_status"], "obligation")
+        self.assertEqual(family["technical_card"]["lean_decl"], [])
+
     def test_every_requested_research_direction_has_acceptance_steps(self):
         routes = {item["id"]: item for item in self.catalog["wiki"]["routes"]}
         self.assertEqual(set(routes), {"spw-structured", "spw-envelope", "spw-no-qram", "spw-controlled", "spw-ground", "spw-gibbs", "spw-fault-tolerant", "spw-verification", "spw-cvdv", "spw-walsh", "spw-diagonal", "spw-uncompute", "spw-conditional-mass"})

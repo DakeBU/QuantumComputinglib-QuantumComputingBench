@@ -1,0 +1,33 @@
+{
+  "schema": "aspbe.external-intake.quantum-statement-seal.v1",
+  "stage": "statement_sealed_only",
+  "id": "lattice-cdf-placed-ideal-column-v1",
+  "contract": "Contract.lean",
+  "contract_sha256_raw": "9dafa64c29c4df588b53473afc62733b7b768b675dfd8fc0068fb838c071033f",
+  "signature_sha256_raw": "865e816f3433ea75095237b296d6fb473ad35b85c49a28e6aabf33828f8cbc78",
+  "signature_region": "Exact bytes from '#check ' up to, excluding, '-- SEALED STATEMENT END', including terminating LF.",
+  "upstream": {"commit":"487d55985d80f85f6b749248c513ec43eae38336","path":"lattices/proof/QL/Quantum/Built/Prepare/Grover.lean","git_blob":"6f39057d8b9a9766d530d0cc08aa64f32e19e0f4","anchor":"QL.ideal_bisection_mulVec, lines 346-354; intervalSum and bisection, lines 338-342"},
+  "local_provider_commit": "e70891228d8e0b620ad10ca07c966c6fcd013ef1",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "pre_proof_typecheck_exit": 0,
+  "binders": {
+    "g : Nat": "TYPING; any data width, including zero.",
+    "F : Nat -> Rat": "TYPING; a rational cumulative weight, not necessarily normalized or zero at zero.",
+    "Monotone F": "SOURCE; monotonicity on all naturals, not a replacement by a finite list.",
+    "F 0 < F (2^g)": "SOURCE; strict positive total increment; interior zero masses remain legal.",
+    "x : PrimitiveBasis g": "TYPING; named output entry, testing the entire zero-input column pointwise."
+  },
+  "definition_audit": {
+    "intervalMass": "literal dyadic endpoint difference in rationals on the entire carrier.",
+    "angles": "literal rational right/parent, square root and arcsine; local standard-RY angle is twice the source trigonometric angle. Zero denominator uses total rational division; sqrt/arcsin are evaluated exactly as mathematical real functions, not finite-bit subroutines. Only b<g is consumed by rotationTree; all b are typed, no exterior rounds are executed.",
+    "circuit": "literal gate construction: compile the conditional rotations with the existing tree, then relabel each physical operand; not a free output permutation on a fixed circuit. No new foundation APIs."
+  },
+  "semantic_boundary": {
+    "public_index": "Wire 0 is least significant in j. The circuit places the first chronological decision on the most-significant public wire. Matrix reindexing affects input and output; zero is invariant.",
+    "claim": "Exact complex amplitude, real nonnegative with fixed phase, all-zero data input, no measurement/postselection/ancillary register. Not all columns of the source unitary.",
+    "source_precision": "The upstream ideal column has the same displayed target for every q. This is a new local ideal realization, not an identification of finite-q implementations or a proof relating compiled upstream matrices.",
+    "omissions": ["good_bisection and its clean-spare norm guarantee", "QStg.bisection, uniform evaluation, reversible workspace and cleanup", "finite-angle synthesis and precision", "polynomial gate count/depth, hardware routing or Hermite resources"]
+  },
+  "dependency_policy": "Child nonnegativity/additivity, positive root, zero-branch action, half-angle identity, circuit semantics and public-coordinate reindexing must be derived inside the proof, never added as public hypotheses.",
+  "admission": {"lean_root_proved":false,"source_blind_decoder":false,"local_semantic_review":false,"production_graph_node":false,"new_qa_item":false}
+}

@@ -23,6 +23,7 @@ STATE_PREP_MODULES = {
     "RealAmplitudePreparation.lean",
     "HermiteStatePreparation.lean",
     "LatticeRotationTree.lean",
+    "LatticeCDF.lean",
     "StatePreparationBenchmarksCoreFixed.lean",
     "StatePreparationPrimitiveRoutes.lean",
     "StatePreparationBellRoute.lean",
