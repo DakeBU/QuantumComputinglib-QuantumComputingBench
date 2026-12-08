@@ -11981,13 +11981,13 @@ Source: [QuantumBlockEncoding/LatticeRotationTree.lean:147](../../../../library/
 :::
 
 :::definition "QuantumBlockEncoding.LatticeRotationTree.tableAngles" (lean := "QuantumBlockEncoding.LatticeRotationTree.tableAngles")
-*Plain-English reading.* This definition gives the library's named construction or computation for “table angles”. The existing table preparer's split angles, with zero only at unused levels outside the requested width.
+*Plain-English reading.* This definition gives the library's named construction or computation for “table angles”. The existing table preparer's split angles.
 
 *Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
 
 *Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
 
-*Technical source note.* The existing table preparer's split angles, with zero only at unused levels outside the requested width. No table evaluation cost is asserted.
+*Technical source note.* The existing table preparer's split angles. Unused levels default to zero; used levels take the split angle, which may also be zero. No table evaluation cost is asserted.
 
 *Declaration kind.* def.
 
