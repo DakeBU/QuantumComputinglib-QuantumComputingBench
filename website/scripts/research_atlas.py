@@ -90,6 +90,37 @@ def rotation_lesson_link(item: dict[str, Any], records: list[dict[str, Any]],
             '(GitHub, this build).</p>')
 
 
+def reference_example_link(family, records, declarations, context):
+    """A worked reference circuit illustrates a family without closing its supplier."""
+    from website.scripts import build_site as site
+    example = family.get("reference_example")
+    if example is None:
+        return ""
+    roots = example["declarations"]
+    if not roots or len(set(roots)) != len(roots) or not example["label"].strip():
+        raise ValueError("worked reference needs a label and distinct roots")
+    matches = [r for r in records if set(roots) <= set(r["declarations"])]
+    if len(matches) != 1:
+        raise ValueError("worked reference has no unique publication owner")
+    record = matches[0]
+    if record["source_id"] not in family["source_ids"] or any(
+        declarations.get(name, {}).get("source") != record["module"] for name in roots
+    ):
+        raise ValueError("worked reference disagrees with the declaration or source owner")
+    lesson = record["lesson_path"]
+    if not re.fullmatch(r"docs/lessons/[A-Za-z0-9_-]+\.md", lesson) or not (ROOT / lesson).is_file():
+        raise ValueError("worked reference needs its tracked textbook lesson")
+    if not context.get("publishedRef"):
+        return ""
+    if not re.fullmatch(r"[0-9a-f]{40}", str(context.get("commit", ""))):
+        raise ValueError("worked reference needs an exact commit")
+    url = site.external_source_url(lesson, 1, context)
+    if not url:
+        raise ValueError("worked reference lesson is not clean at the published commit")
+    return ('<p><a data-reference-example href="' + esc(url.removesuffix("#L1")) + '">' +
+            esc(example["label"]) + '</a> (GitHub, this build).</p>')
+
+
 def load_catalog(directory: Path = DATA) -> dict[str, Any]:
     return {name: read_json(directory / filename) for name, filename in FILES.items()}
 
@@ -513,6 +544,7 @@ def publish(root: Path) -> dict[str, Any]:
         prefix = "../../"
         body = hero(f["label"], f["question"]) + math(f["formula"])
         body += rotation_lesson_link(f, lesson_records, declarations, context)
+        body += reference_example_link(f, lesson_records, declarations, context)
         body += section("What this technique preserves", '<p>' + esc(f["mechanism"]) + '</p>', "mechanism")
         body += section("Hypotheses and hidden contracts", paragraphs(f["assumptions"]), "hypotheses")
         body += section("Mathematical proof mechanism", '<p>This is an authored reusable derivation guide, not a claim that the full family has been source-assimilated.</p>' + paragraphs(f["proof_steps"], True), "proof")
@@ -565,6 +597,8 @@ def publish(root: Path) -> dict[str, Any]:
     for r in wiki["routes"]:
         body = hero(r["title"], r["motivation"]) + '<p><span class="ra-tag">research target</span> <code>' + esc(r["setting_id"]) + '</code></p>' + math(r["formula"])
         body += rotation_lesson_link(r, lesson_records, declarations, context)
+        for family_id in dict.fromkeys(r["families"]):
+            body += reference_example_link(families[family_id], lesson_records, declarations, context)
         if r.get("reading_layers"):
             layers = ''.join('<details class="ra-code" data-reading-layer><summary>' + esc(layer["title"]) + '</summary><p>' + esc(layer["summary"]) + '</p>' + paragraphs(layer["items"]) + '</details>' for layer in r["reading_layers"])
             body += section("Choose your reading depth", '<p>Question → mechanism → mathematical suppliers → evidence. Open only the level you need; the contract and unproved boundaries remain visible below.</p>' + layers, "reading-depth")

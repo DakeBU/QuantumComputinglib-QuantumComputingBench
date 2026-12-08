@@ -56,8 +56,8 @@ mechanism and Wiki records. The [rotation-tree candidate](../../../QuantumBlockE
 must pass its own compilation, statement, axiom, independent review and
 integration gates before a solid local Lean Graph edge is warranted.
 
-**Where to resume the CDF route.** The [experimental ideal first-column
-proof](../../../experiments/anthropic-lattices/cdf-ideal/README.md) uses the
+**Where to resume the CDF route.** The [CDF lesson](../../../docs/lessons/lattice-cdf.md)
+and its [Lean module](../../../QuantumBlockEncoding/LatticeCDF.lean) use the
 existing wire-renaming semantics to put contiguous dyadic prefixes on the
 correct physical wires. For monotone rational cumulative weights of positive
 total increment it prepares the nonnegative square roots of the normalized
@@ -65,8 +65,10 @@ increments, including zero-mass windows. Its [gate-count audit](../../../experim
 also shows why this is a reference construction, not an efficient supplier:
 the list contains exactly `2^g - 1` RY gates and `2(2^g - 1 - g)` CNOTs
 on `g` wires. A short, clean, finite-precision circuit is still missing.
-This experimental evidence is not a new protected QA item or a production
-Lean Graph declaration. The upstream word-RAM model does not fill the gap.
+The [original experiment](../../../experiments/anthropic-lattices/cdf-ideal/README.md)
+is preserved for replay; its files are not a second library. The local
+ideal-column and list-count theorems are not a new protected QA item or an
+efficient-supplier certificate. The upstream word-RAM model does not fill the gap.
 
 ## Reproduce the source inventory
 

@@ -15,7 +15,17 @@ Each fixture gives nine cumulative values, constant past the last endpoint, and 
 
 The acceptance tolerance is 1e-12. Reversing the wire labels of every stored instruction (undoing the sealed placement) gives support **3,4**, disjoint from **1,6**, with max error 0.8. Flipping the sign only at 1 leaves the probabilities unchanged and gives max amplitude error 1.2. A stronger control changes the empty-parent fraction in the mixed fixture from 0 to 1/2: a first-column simulation still passes, but Lean rejects the exact gate-list binding. A passing statevector by itself would have missed that defect.
 
-From a checkout containing commit `8c601e5cc379be62d1d687669c35f39f12c43fdc`, with the project's Lean 4.33.0 toolchain and pinned dependencies:
+**Replay against the library owner:** with Lean 4.33.0 and the matching library proof inputs, run
+
+```sh
+lake build QuantumBlockEncoding.LatticeCDF ABEISTests.LatticeCDF
+python -B experiments/anthropic-lattices/cdf-ideal/executable/check_library_trace.py
+python -B experiments/anthropic-lattices/cdf-ideal/executable/test_library_trace.py
+```
+
+The [library receipt](library-observed.json) binds the same trace bytes to the installed module. Both fixture equalities and both library roots were checked. The empty-branch mutation must fail at its exact Lean equality, not at an import or setup step.
+
+**Reproduce the earlier experimental receipt:** use the [pre-integration checkout](https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/commit/7a10ce6999526ceb79ed576549ff0ee317f1a700) with its Lean 4.33.0 toolchain and pinned dependencies:
 
 ```sh
 python -B experiments/anthropic-lattices/cdf-ideal/executable/replay_trace.py

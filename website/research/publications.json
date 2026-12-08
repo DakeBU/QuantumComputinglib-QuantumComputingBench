@@ -121,6 +121,98 @@
       }
     },
     {
+      "module": "QuantumBlockEncoding/LatticeCDF.lean",
+      "source_id": "anthropic-lattices-2026",
+      "source_statement": "For a monotone rational cumulative weight F with positive total increment over 2^g entries, the ideal bisection circuit applied to ket zero gives the nonnegative square roots of the normalized increments at the public indices. The emitted-list count in this module is local and is not an upstream efficiency result.",
+      "source_anchor": "anthropics/formal-math@487d55985d80f85f6b749248c513ec43eae38336, lattices/proof/QL/Quantum/Built/Prepare/Grover.lean:338–354, intervalSum, bisection and ideal_bisection_mulVec. The neighboring good_bisection and following QStg.bisection are not ported.",
+      "lesson_path": "docs/lessons/lattice-cdf.md",
+      "declarations": [
+        "QuantumBlockEncoding.LatticeCDF.intervalMass",
+        "QuantumBlockEncoding.LatticeCDF.angles",
+        "QuantumBlockEncoding.LatticeCDF.circuit",
+        "QuantumBlockEncoding.LatticeCDF.ideal_firstColumn",
+        "QuantumBlockEncoding.LatticeCDF.reference_gate_counts"
+      ],
+      "obligation_map": [
+        {
+          "kind": "prerequisite",
+          "source_obligation": "Realize the dyadic endpoint differences and right-child mass as a full standard-RY angle in local wire conventions.",
+          "declarations": [
+            "QuantumBlockEncoding.LatticeCDF.intervalMass",
+            "QuantumBlockEncoding.LatticeCDF.angles"
+          ]
+        },
+        {
+          "kind": "proof-edge",
+          "source_obligation": "Use the compiled primitive rotation tree on the specified operands to prove the ideal zero-input column at each public sample index.",
+          "declarations": [
+            "QuantumBlockEncoding.LatticeCDF.circuit",
+            "QuantumBlockEncoding.LatticeCDF.ideal_firstColumn"
+          ]
+        },
+        {
+          "kind": "proof-edge",
+          "source_obligation": "Local cost boundary, not a source resource guarantee: count RY and CNOT instructions in this particular unoptimized list, including identity RY instructions.",
+          "declarations": [
+            "QuantumBlockEncoding.LatticeCDF.reference_gate_counts"
+          ]
+        }
+      ],
+      "assumption_deltas": [
+        {
+          "classification": "same",
+          "source": "Monotone F on all naturals and F(0) < F(2^g).",
+          "formal": "Same hypotheses for the ideal column, including possible zero interior increments and nonzero starting offset.",
+          "explanation": "No conditional mass evaluator, strict interior positivity or normalization premise is added."
+        },
+        {
+          "classification": "API-limitation",
+          "source": "The upstream q-indexed approximation object has an ideal component which does not use q; output indices use Bits.val.",
+          "formal": "Only the ideal column is realized. Local width-g data wires have a little-endian public index; reversing the prefix and placing the actual gates reconciles tree order with contiguous dyadic windows.",
+          "explanation": "No equality of full unitaries, finite-q implementations or spare-register action is asserted."
+        },
+        {
+          "classification": "same",
+          "source": "There is no source claim giving these counts for the receiving primitive list.",
+          "formal": "The local gate-count theorem quantifies arbitrary g and F, without monotonicity or positive total.",
+          "explanation": "Counts depend on list shape, not on the correctness hypotheses or the complexity of evaluating F."
+        }
+      ],
+      "graph_contribution": {
+        "baseline": "Existing LatticeRotationTree, exact uniformly controlled RY compilation, TensorTrainWord.reverseBasis, primitiveBasisLEEquiv and PrimitiveWireRename matrix/count transport.",
+        "classes": [
+          "add-node",
+          "bridge"
+        ],
+        "node_ids": [
+          "declaration:QuantumBlockEncoding.LatticeCDF.intervalMass",
+          "declaration:QuantumBlockEncoding.LatticeCDF.angles",
+          "declaration:QuantumBlockEncoding.LatticeCDF.circuit",
+          "declaration:QuantumBlockEncoding.LatticeCDF.ideal_firstColumn",
+          "declaration:QuantumBlockEncoding.LatticeCDF.reference_gate_counts"
+        ],
+        "views": [
+          "source-construction",
+          "lean-graph",
+          "compressed-quantum-spine",
+          "functor-hypergraph"
+        ],
+        "preserved_contract": "An entrywise exact complex column on the all-zero input at public little-endian indices; gates relabel both matrix axes; no free final permutation, uncontrolled phase, ancilla or discarded garbage.",
+        "remaining_boundary": "An ideal exponential reference. A polynomial finite-bit coherent supplier with clean workspace and charged access remains a joint obligation; neither a BE transport nor the upstream machine compiler is admitted."
+      },
+      "formalizer": "QuantumComputinglib integration /root, production owner at 233cf26c1c5ce06cb966242487fba4efa75e6c72",
+      "residual_boundary": "No whole-upstream replay, finite-q clean-spare guarantee, circuit-generating algorithm, synthesis precision, resource-efficient CDF/Hermite preparation, or benchmark performance.",
+      "decoder_evidence": "reviews/publication/lattice-cdf/decoder-evidence.json",
+      "reviewer_evidence": "reviews/publication/lattice-cdf/reviewer-evidence.json",
+      "statement_seal": "experiments/anthropic-lattices/cdf-ideal/statement-seal.json",
+      "source_proof_coverage": "reviews/publication/lattice-cdf/reviewer-source-first.md",
+      "purification": {
+        "status": "PENDING_POST_MERGE",
+        "remaining": "Verify final source anchors, reader layout, deduplication and the compiled source/graph relation on the landed commit."
+      },
+      "binding_sha256": "ebe64bc0292946681d3a12af3d160e7f72ee33def4190a263a5d475ea96c584f"
+    },
+    {
       "module": "QuantumBlockEncoding/PrimitiveMacros.lean",
       "source_id": "aspbe-local-exact-primitives-controlled-rotations-finite-cubic",
       "source_statement": "Frozen retrospective local source S1–S10; exact phase-preserving H/T/Tdg/CCX, independent context-selected Ry compiler and exponential counts, finite n=2 cubic diagonal clean block. Whole module, private and ambient scope retained.",
