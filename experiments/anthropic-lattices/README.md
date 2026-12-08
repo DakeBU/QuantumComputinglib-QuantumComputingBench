@@ -61,7 +61,7 @@ or supply `--lake` at runtime. Use a new dedicated output directory per attempt:
 
 ```sh
 python experiments/anthropic-lattices/rotation-tree/replay.py --output _out/lattice-replay-01
-python -m unittest discover -s experiments/anthropic-lattices -p test_intake.py
+python -m unittest discover -s experiments/anthropic-lattices -p 'test_*.py'
 python -m unittest discover -s experiments/anthropic-lattices/rotation-tree -p test_replay.py
 ```
 
