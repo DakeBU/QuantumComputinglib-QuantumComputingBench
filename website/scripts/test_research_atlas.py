@@ -102,6 +102,14 @@ class ResearchCatalogTests(unittest.TestCase):
         family = next(f for f in self.catalog["atlas"]["families"]
                       if f["id"] == "family:conditional-mass-preparation")
         roots = family["reference_example"]["declarations"]
+        # A worker may download the standalone obligation card without the parent family.
+        card = family["technical_card"]
+        self.assertEqual((card["lean_status"], card["lean_decl"]), ("obligation", []))
+        for root in roots:
+            self.assertIn(root, card["next_action"])
+        replay = "experiments/anthropic-lattices/cdf-ideal/executable/check_qasm3.py"
+        self.assertIn(replay, card["next_action"])
+        self.assertTrue((atlas.ROOT / replay).is_file())
         owner = "QuantumBlockEncoding/LatticeCDF.lean"
         lesson = "docs/lessons/lattice-cdf.md"
         rows = [{"module": owner, "lesson_path": lesson, "declarations": roots,
