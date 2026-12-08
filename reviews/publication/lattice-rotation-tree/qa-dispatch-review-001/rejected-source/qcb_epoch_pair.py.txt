@@ -1,0 +1,126 @@
+"""Exercise the published QCB edition AND its current checkout consumers.
+
+Four immutable mutation tests require the original exact 207-file / 59-delta
+fixture. Running them on arbitrary new proof inputs would test the wrong error.
+The old runner executes its whole suite in a clean, pinned checkout; only
+those four test IDs belong exclusively to that fixture. No verifier is patched.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+
+from website.scripts import qcb_contract_lanes as lanes
+
+EPOCH = "c9f132c40f6f534b77ff1488980bff3269d89d46"
+PREFIX = "benchmarks.quantumcomputingbench.tests."
+FIXTURE_ONLY = frozenset(PREFIX + suffix for suffix in (
+    "test_runtime_association.RuntimeAssociationTests.test_actual_source_drift_cannot_create_a_new_same_version_pair",
+    "test_runtime_association.RuntimeAssociationTests.test_actual_graph_and_tail_or_missing_node_change_refused",
+    "test_runtime_association.RuntimeAssociationTests.test_actual_stale_gate_rejected_without_running_lean",
+    "test_runtime_inputs.RuntimeInputsTests.test_real_imported_helper_drift_plus_resealed_true_candidate_refused",
+))
+
+
+def flatten(suite):
+    for test in suite:
+        if isinstance(test, unittest.TestSuite):
+            yield from flatten(test)
+        else:
+            yield test
+
+
+def partition(ids):
+    names = set(ids)
+    lanes.require(len(names) == len(ids) and FIXTURE_ONLY <= names,
+                  "duplicate discovered ID or missing version-bound mutation test")
+    return names - FIXTURE_ONLY
+
+
+def live_units(root):
+    modules = [lanes.module(p) for p in lanes.assignment(root)["current"]]
+    suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
+    if unittest.defaultTestLoader.errors:
+        raise ValueError("failed to discover all current QCB tests")
+    tests = list(flatten(suite))
+    selected = partition([t.id() for t in tests])
+    result = unittest.TextTestRunner(verbosity=2).run(
+        unittest.TestSuite(t for t in tests if t.id() in selected))
+    lanes.require(result.wasSuccessful() and not result.skipped and result.testsRun == len(selected),
+                  "incomplete live test execution")
+    print(json.dumps({"live_count": result.testsRun, "live_test_ids": sorted(selected),
+                      "fixture_only": sorted(FIXTURE_ONLY)}))
+
+
+def frozen_success_ids(log):
+    # Verbose unittest prints an optional first docstring line between the ID
+    # and the outcome (notably the historical in-memory helper-drift test).
+    matches = re.findall(r"^test_\w+ \(([^()\n]+)\)(?:\n(?!test_|Ran |ERROR|FAIL)[^\n]+)? \.\.\. ok$",
+                         log, re.M)
+    totals = re.findall(r"^Ran (\d+) tests? in", log, re.M)
+    lanes.require(len(totals) == 1 and len(matches) == len(set(matches)) == int(totals[0])
+                  and FIXTURE_ONLY <= set(matches), "missing actual pinned unit-test results")
+    return set(matches)
+
+
+def run_pair(root, recorded, output):
+    root, recorded, output = (p.resolve() for p in (root, recorded, output))
+    lanes.require(not output.exists() and not any(output.is_relative_to(p) for p in (root, recorded))
+                  and not root.is_relative_to(recorded) and not recorded.is_relative_to(root),
+                  "two distinct checkouts and fresh external evidence directory required")
+    lanes.require(lanes.git(recorded, "rev-parse", "HEAD").decode().strip() == EPOCH
+                  and not lanes.git(recorded, "status", "--porcelain", "--untracked-files=all"),
+                  "recorded full-suite checkout must be clean and exact")
+    lanes.git(root, "merge-base", "--is-ancestor", EPOCH, "HEAD")
+    # Never redirect a newly edited test body or a changed tested backend to
+    # an old checkout. A change to these frozen implementations needs a new
+    # reviewed fixture assignment, not a pass from the previous edition.
+    pinned = {lanes.BENCH + p for p in (
+        "tests/test_runtime_inputs.py", "tests/test_runtime_association.py",
+        "src/qcb_runtime_inputs.py", "src/qcb_runtime_association.py", "src/qcb_learning_validity.py")}
+    pinned.add("website/scripts/proof_inputs.py")
+    for path in sorted(pinned):
+        expected = lanes.git(root, "show", EPOCH + ":" + path)
+        observed = (root / path).read_bytes().replace(b"\r\n", b"\n")
+        lanes.require(observed == expected.replace(b"\r\n", b"\n"), "revisit fixture assignment: " + path)
+    output.mkdir(parents=True)
+    old = output / "recorded-lean433-v1"
+    subprocess.run([sys.executable, "-B", "website/scripts/qcb_contract_lanes.py", "--lane", "current",
+                    "--root", ".", "--output", str(old)], cwd=recorded, check=True,
+                   env=dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1"))
+    previous = json.loads((old / "receipt.json").read_bytes())
+    lanes.require(previous["passed"] is True and previous["git_state_before"]["head"] == EPOCH,
+                  "missing successful release-edition receipt")
+    old_ids = frozen_success_ids((old / "command-001.private.log").read_text(encoding="utf-8"))
+    live = output / "live"
+    current = lanes.run(root, "live", live)
+    dispatch = json.loads((live / "command-001.private.log").read_text(encoding="utf-8").splitlines()[-1])
+    lanes.require(current["passed"] is True and set(dispatch["fixture_only"]) == FIXTURE_ONLY
+                  and not FIXTURE_ONLY.intersection(dispatch["live_test_ids"])
+                  and old_ids - FIXTURE_ONLY <= set(dispatch["live_test_ids"]),
+                  "a previously exercised test was lost from the combined release checks")
+    summary = {"schema_version": "qcb.post_migration_epoch_pair.v1", "recorded_edition": EPOCH,
+               "recorded_count": len(old_ids), "live_count": dispatch["live_count"],
+               "fixture_only": sorted(FIXTURE_ONLY), "live_head": current["git_state_before"]["head"],
+               "new_benchmark_items_admitted": False, "new_learner_results_claimed": False, "passed": True}
+    (output / "pair.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--live-unit-tests", action="store_true")
+    mode.add_argument("--frozen", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.live_unit_tests:
+        live_units(Path.cwd())
+    elif args.output:
+        run_pair(Path.cwd(), args.frozen, args.output)
+    else:
+        parser.error("--frozen requires --output")

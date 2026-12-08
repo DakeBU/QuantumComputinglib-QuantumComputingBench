@@ -17,6 +17,7 @@ import subprocess
 import sys
 from collections import Counter
 from copy import deepcopy
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -53,6 +54,40 @@ _PUBLIC_SOURCE_AUTHOR_DISPLAY = {
 
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+# Reader navigation only. A source citation by itself is never a lesson binding.
+def rotation_lesson_link(item: dict[str, Any], records: list[dict[str, Any]],
+                         declarations: dict[str, Any], context: dict[str, Any]) -> str:
+    from website.scripts import build_site as site
+    if item["id"] not in {"family:conditional-mass-preparation", "spw-conditional-mass"}:
+        return ""
+    module = "QuantumBlockEncoding/LatticeRotationTree.lean"
+    lesson = "docs/lessons/lattice-rotation-tree.md"
+    source = "anthropic-lattices-2026"
+    expected = {"QuantumBlockEncoding.LatticeRotationTree." + name for name in
+                ("firstColumn_error_sq_le", "rotationTree_tableAngles", "normalized_target_error_sq_le")}
+    matches = [r for r in records if r.get("module") == module]
+    if len(matches) != 1:
+        raise ValueError("missing or ambiguous rotation-tree lesson registration")
+    record = matches[0]
+    if (record.get("source_id") != source or source not in item["source_ids"]
+            or record.get("lesson_path") != lesson or not (ROOT / lesson).is_file()
+            or not expected <= set(record["declarations"]) or not expected <= set(item["lean_refs"])
+            or any(declarations.get(name, {}).get("source") != module for name in expected)):
+        raise ValueError("rotation-tree lesson, source and declared Lean roots must agree")
+    # Use the builder's published-ref and clean tracked-file checks. No URL or
+    # file path supplied by a route or source is interpolated into a link.
+    if not context.get("publishedRef"):
+        return ""
+    if not re.fullmatch(r"[0-9a-f]{40}", str(context.get("commit", ""))):
+        raise ValueError("rotation-tree lesson link needs an exact build commit")
+    url = site.external_source_url(lesson, 1, context)
+    if url is None:
+        raise ValueError("rotation-tree lesson missing or modified at the published commit")
+    return ('<p><a data-rotation-tree-lesson href="' + esc(url.removesuffix("#L1")) +
+            '">Read the full proof: why angle precision depends on tree depth</a> '
+            '(GitHub, this build).</p>')
 
 
 def load_catalog(directory: Path = DATA) -> dict[str, Any]:
@@ -451,6 +486,7 @@ def publish(root: Path) -> dict[str, Any]:
     for filename in ("research-atlas.css", "research-atlas.js", "research-focus.js", "research-delta.js"):
         shutil.copyfile(ROOT / "website/static" / filename, root / "static" / filename)
     additions: list[dict[str, Any]] = []
+    lesson_records = read_json(DATA / "publications.json")["records"]
     def write(route: str, title: str, body: str, toc: list[tuple[str, str]] | None = None) -> None:
         prefix = site.prefix_for(route)
         breadcrumbs = '<nav class="ra-breadcrumb" aria-label="Research views">' + "".join(f'<a href="{prefix}{path}index.html">{esc(label)}</a>' for label, path in VIEWS) + '</nav>'
@@ -476,6 +512,7 @@ def publish(root: Path) -> dict[str, Any]:
     for f in atlas["families"]:
         prefix = "../../"
         body = hero(f["label"], f["question"]) + math(f["formula"])
+        body += rotation_lesson_link(f, lesson_records, declarations, context)
         body += section("What this technique preserves", '<p>' + esc(f["mechanism"]) + '</p>', "mechanism")
         body += section("Hypotheses and hidden contracts", paragraphs(f["assumptions"]), "hypotheses")
         body += section("Mathematical proof mechanism", '<p>This is an authored reusable derivation guide, not a claim that the full family has been source-assimilated.</p>' + paragraphs(f["proof_steps"], True), "proof")
@@ -527,6 +564,7 @@ def publish(root: Path) -> dict[str, Any]:
     write("state-preparation-wiki/", "StatePreparationWiki", agenda)
     for r in wiki["routes"]:
         body = hero(r["title"], r["motivation"]) + '<p><span class="ra-tag">research target</span> <code>' + esc(r["setting_id"]) + '</code></p>' + math(r["formula"])
+        body += rotation_lesson_link(r, lesson_records, declarations, context)
         if r.get("reading_layers"):
             layers = ''.join('<details class="ra-code" data-reading-layer><summary>' + esc(layer["title"]) + '</summary><p>' + esc(layer["summary"]) + '</p>' + paragraphs(layer["items"]) + '</details>' for layer in r["reading_layers"])
             body += section("Choose your reading depth", '<p>Question → mechanism → mathematical suppliers → evidence. Open only the level you need; the contract and unproved boundaries remain visible below.</p>' + layers, "reading-depth")
@@ -625,6 +663,36 @@ def source_digest() -> str:
     return digest.hexdigest()
 
 
+def check_rotation_lesson_pages(root: Path) -> None:
+    """Verify the clickable destinations in the assembled HTML, not just its source metadata."""
+    meta = read_json(root / "site-metadata.json")
+    if not meta["publishedRef"]:
+        return
+    commit = meta["commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("expected a pinned lesson build")
+    rows = read_json(root / "library/declarations.json")["declarations"]
+    name = "QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le"
+    owner = next((r.get("sourceUrl") for r in rows if r["fullName"] == name), "") or ""
+    match = re.fullmatch(r"(https://github\.com/[-\w.]+/[-\w.]+/blob/" + commit +
+                         r"/)QuantumBlockEncoding/LatticeRotationTree\.lean#L\d+", owner)
+    if not match:
+        raise ValueError("published rotation-tree declaration must link to its own build commit")
+    expected = match.group(1) + "docs/lessons/lattice-rotation-tree.md"
+    class Links(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "a" and "data-rotation-tree-lesson" in a:
+                self.links.append(a.get("href"))
+    for page in ("mathematical-methods/conditional-mass-preparation", "state-preparation-wiki/spw-conditional-mass"):
+        parser = Links()
+        parser.links = []
+        parser.feed((root / page / "index.html").read_text(encoding="utf-8"))
+        parser.close()
+        if parser.links != [expected]:
+            raise ValueError(f"missing, duplicated or wrong-commit authored lesson link on {page}")
+
+
 def check_published(root: Path) -> None:
     catalog = load_catalog()
     expected = public_catalog(catalog)
@@ -640,6 +708,7 @@ def check_published(root: Path) -> None:
         raise ValueError("published research metadata is stale")
     if metadata["leanGraphSha256"] != hashlib.sha256((root / "data/lean-graph.json").read_bytes()).hexdigest():
         raise ValueError("published graph provenance changed")
+    check_rotation_lesson_pages(root)
     hyper = (root / "functor-hypergraph/index.html").read_text(encoding="utf-8")
     for marker in ("All inputs required", "AND", "Failure boundary", "no Lean-certified", "data-ra-hypergraph"):
         if marker not in hyper:

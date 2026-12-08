@@ -1,0 +1,78 @@
+name: Versioned QuantumComputingBench release contracts
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  historical-contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: current
+      - name: Check out the exact frozen historical contract epoch
+        uses: actions/checkout@v4
+        with:
+          ref: b5373332e9cdc8e1b4cfe997ccd8966d95fcaed5
+          fetch-depth: 0
+          path: historical
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r historical/benchmarks/quantumcomputingbench/requirements.txt
+      - name: Run every original workflow command and every frozen QCB unittest
+        run: python current/website/scripts/qcb_contract_lanes.py --lane historical --root historical --output "${{ runner.temp }}/qcb-historical-contracts"
+        env:
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+      - name: Retain actual contract diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qcb-historical-contracts-${{ matrix.os }}
+          path: ${{ runner.temp }}/qcb-historical-contracts
+          if-no-files-found: error
+
+  current-contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: live
+      - name: Check out the original published Lean 4.33 QA edition
+        uses: actions/checkout@v4
+        with:
+          ref: c9f132c40f6f534b77ff1488980bff3269d89d46
+          fetch-depth: 0
+          path: recorded-433
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r live/benchmarks/quantumcomputingbench/requirements.txt -r recorded-433/benchmarks/quantumcomputingbench/requirements.txt
+      - name: Run the exact full QA edition and current checkout contracts
+        working-directory: live
+        run: python -m website.scripts.qcb_epoch_pair --frozen ../recorded-433 --output "${{ runner.temp }}/qcb-current-contracts"
+        env:
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+      - name: Retain actual contract diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qcb-current-contracts-${{ matrix.os }}
+          path: ${{ runner.temp }}/qcb-current-contracts
+          if-no-files-found: error

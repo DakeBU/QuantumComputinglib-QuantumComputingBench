@@ -28,6 +28,7 @@ CURRENT_TESTS = (
     BENCH + "tests/test_current_admission.py",
     "website/scripts/test_qcb_current_reader.py",
     "website/scripts/test_qcb_contract_lanes.py",
+    "website/scripts/test_qcb_lattice_epoch.py",
 )
 BROWSER_TEST = "website/scripts/test_quantumcomputingbench_browser.py"
 
@@ -150,7 +151,9 @@ def planned_commands(root, lane, output, *, cli_only=False):
         return [shlex.split(c.replace("${{ runner.temp }}", output.as_posix())) for c in commands]
     require(not cli_only, "cli-only applies only to historical diagnostics")
     inventory = assignment(root)
-    return [["python", "-m", "unittest", *(module(p) for p in inventory["current"]), "-v"],
+    units = (["python", "-m", "website.scripts.qcb_epoch_pair", "--live-unit-tests"] if lane == "live"
+             else ["python", "-m", "unittest", *(module(p) for p in inventory["current"]), "-v"])
+    return [units,
             ["python", BENCH + "scripts/current_bench.py", "--version", "qcb-current-lean433-v1", "validate"],
             ["python", BENCH + "scripts/current_bench.py", "--version", "qcb-current-lean433-v1",
              "smoke", "--output", str(output / "current-runtime-smoke")]]
@@ -189,7 +192,8 @@ def run(root, lane, output, *, cli_only=False):
                      "private_log_sha256": hashlib.sha256(log.read_bytes()).hexdigest()})
         record = {"schema_version": "qcb.actual_contract_lane.v1", "lane": lane,
                   "historical_revision": HISTORICAL if lane == "historical" else None,
-                  "command_scope": "CLI_ONLY_DIAGNOSTIC" if cli_only else "ALL_ASSIGNED_CONTRACTS",
+                  "command_scope": ("CLI_ONLY_DIAGNOSTIC" if cli_only else
+                                    "LIVE_ONLY_REQUIRES_RECORDED_COMPANION" if lane == "live" else "ALL_ASSIGNED_CONTRACTS"),
                   "planned_commands": len(commands), "outcomes": rows,
                   "completed": len(rows) == len(commands), "passed": False,
                   "elapsed_seconds": time.monotonic() - started,
