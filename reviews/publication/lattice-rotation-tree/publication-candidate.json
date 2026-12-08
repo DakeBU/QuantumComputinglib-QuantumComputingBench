@@ -1,0 +1,118 @@
+{
+  "module": "QuantumBlockEncoding/LatticeRotationTree.lean",
+  "binding_sha256": "5cd08b405a8323afd1f0812bb0b4f42b4e7c3d4240037c72536d29ad3e321841",
+  "source_id": "anthropic-lattices-2026",
+  "source_statement": "For the source's recursively split real amplitudes, changing every active branch angle by at most ε gives total squared amplitude error ≤ l ε² after l levels. The source lower-bit product applied to the all-zero ket realizes those amplitudes. Our RY input is the full rotation angle, yielding the corresponding bound n δ²/4 on two actual first columns.",
+  "source_anchor": "anthropics/formal-math@487d55985d80f85f6b749248c513ec43eae38336, lattices/proof/QL/Quantum/Built/Prepare/Grover.lean:46–72 (sum_amps_sub_sq_le), 169–176 (ByBits.prodRev_lower_mulVec); 28–43 are dependency context, not additional paper roots. The normalized-table comparison is a local corollary.",
+  "lesson_path": "docs/lessons/lattice-rotation-tree.md",
+  "declarations": [
+    "QuantumBlockEncoding.LatticeRotationTree.rotationTree",
+    "QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le",
+    "QuantumBlockEncoding.LatticeRotationTree.tableAngles",
+    "QuantumBlockEncoding.LatticeRotationTree.rotationTree_tableAngles",
+    "QuantumBlockEncoding.LatticeRotationTree.normalized_target_error_sq_le"
+  ],
+  "obligation_map": [
+    {
+      "kind": "proof-edge",
+      "source_obligation": "Lower-bit controlled rotations convert a zero input into the recursive amplitude column. Local recursion is on wire assignments, not the source's residue arithmetic; private entry_succ and entry_real use the verified UCRY and spectator lift.",
+      "declarations": [
+        "QuantumBlockEncoding.LatticeRotationTree.rotationTree"
+      ]
+    },
+    {
+      "kind": "proof-edge",
+      "source_obligation": "Pair both children before summing: use unit squared mass of both parent columns and a signed cross-term bound, restrict nearness to earlier levels, and induct. The public quantity is the squared norm of the entire complex first-column difference.",
+      "declarations": [
+        "QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le"
+      ]
+    },
+    {
+      "kind": "prerequisite",
+      "source_obligation": "Local reuse only: realize the reference angles by the original table preparer's marginal and splitAngle; prove literal circuit list equality, including the empty-width case. Neither fact certifies a fast conditional-mass supplier.",
+      "declarations": [
+        "QuantumBlockEncoding.LatticeRotationTree.tableAngles",
+        "QuantumBlockEncoding.LatticeRotationTree.rotationTree_tableAngles"
+      ]
+    },
+    {
+      "kind": "proof-edge",
+      "source_obligation": "Local consumer, not an extra upstream theorem: use the exact table-preparation first-column theorem with nonnegative, nonzero-mass data to compare a specified normalized target to the approximate tree.",
+      "declarations": [
+        "QuantumBlockEncoding.LatticeRotationTree.normalized_target_error_sq_le"
+      ]
+    }
+  ],
+  "assumption_deltas": [
+    {
+      "classification": "same",
+      "source": "Pointwise angle nearness on every active level and label, including branches with a zero amplitude.",
+      "formal": "∀ b < n, ∀ x : PrimitiveBasis b, |(θ b x).eval − (φ b x).eval| ≤ δ; no explicit positivity hypothesis on δ.",
+      "explanation": "Labels enumerate all bit assignments at that level; off-tree values play no role. Width zero makes the premise vacuous."
+    },
+    {
+      "classification": "source-implicit",
+      "source": "Source angles act directly by cos/sin on the two amplitudes and indices identify residues modulo powers of two.",
+      "formal": "The existing literal standard RY uses half the evaluated logical angle on the new high wire, controlled by all low wires.",
+      "explanation": "Substitute ε = δ/2; the conventions describe the same binary split mechanism, not a definitional Lean identification of the two libraries."
+    },
+    {
+      "classification": "mathematically-necessary",
+      "source": "The two-tree robustness comparison does not take a target table as a premise.",
+      "formal": "Only the local normalized-target corollary assumes nonnegative f and strictly positive sum of its squares; the circuit-list equality has no such hypotheses.",
+      "explanation": "Positive mass makes normalization meaningful; nonnegativity invokes the existing exact first-column contract and fixes the signed zero-width phase ambiguity. These are not premises of the upstream stability result."
+    }
+  ],
+  "graph_contribution": {
+    "baseline": "QuantumBlockEncoding.RealAmplitudePreparation (table circuit and first column), PrimitiveCircuit and exact UCRY block semantics; ordinary gate-sequence perturbation is a different error model.",
+    "classes": [
+      "add-node",
+      "bridge"
+    ],
+    "node_ids": [
+      "declaration:QuantumBlockEncoding.LatticeRotationTree.rotationTree",
+      "declaration:QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le",
+      "declaration:QuantumBlockEncoding.LatticeRotationTree.tableAngles",
+      "declaration:QuantumBlockEncoding.LatticeRotationTree.rotationTree_tableAngles",
+      "declaration:QuantumBlockEncoding.LatticeRotationTree.normalized_target_error_sq_le",
+      "family:conditional-mass-preparation"
+    ],
+    "views": [
+      "source-construction",
+      "lean-graph",
+      "compressed-quantum-spine",
+      "functor-hypergraph"
+    ],
+    "preserved_contract": "Bound per logical conditional RY angle at each prefix, then compare all amplitudes of the zero-input first column; no basis relabelling, free phase, postselection or garbage.",
+    "remaining_boundary": "No running time, finite-bit synthesis, loading, Gaussian, lattice endpoint, Hermite resource theorem, or unconditional SP→BE transport."
+  },
+  "formalizer": "ASPBE formalization ca037a48ee4b0256b85c0c374930e405826b8c03; production integration agent-task:root",
+  "residual_boundary": "The precision budget is about supplied logical angles before decomposition, not arbitrary physical gate perturbations or the cost of computing them. The local table route remains exponential. No upstream-machine equivalence, benchmark score or whole-paper claim.",
+  "decoder_evidence": "reviews/publication/lattice-rotation-tree/decoder-evidence.json",
+  "reviewer_evidence": "reviews/publication/lattice-rotation-tree/reviewer-evidence.json",
+  "statement_seal": "experiments/anthropic-lattices/rotation-tree/statement-seal.json",
+  "source_proof_coverage": "reviews/publication/lattice-rotation-tree/reviewer-source-first.md",
+  "proof_digestion": {
+    "existing": [
+      "real-amplitude table first-column correctness",
+      "exact uniformly controlled RY compilation",
+      "wire spectator lift",
+      "finite sum and trigonometric bounds"
+    ],
+    "bookkeeping": [
+      "split last bit and prove all entries real",
+      "normalization and bounded signed cross terms",
+      "zero extension outside the tree and exact equality of circuit lists"
+    ],
+    "new_reusable": [
+      "first-column uniform tree-angle perturbation bound",
+      "consumer for normalized nonnegative table preparation"
+    ],
+    "new_topology": "Use conservation across both child branches to spend one squared-error budget per depth level; only then connect to table preparation."
+  },
+  "purification": {
+    "status": "PENDING_POST_MERGE",
+    "reader_default": "Depth controls precision, not gate count.",
+    "remaining": "Check final compiled graph/lesson/expanded source and perform independent exposition and duplicate-audit after integration."
+  }
+}

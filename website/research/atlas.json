@@ -16,6 +16,32 @@
   ],
   "families":[
     {
+      "id": "family:conditional-mass-preparation",
+      "label": "Conditional masses and robust rotation trees",
+      "domains": ["concept:probability", "concept:state-preparation", "concept:complexity"],
+      "tags": ["Anthropic", "lattices", "Grover-Rudolph", "CDF", "conditional mass", "angle error", "tree depth"],
+      "question": "How accurate must the logical angles be, and who computes them?",
+      "formula": "\\sum_x |\\psi_\\theta(x)-\\psi_\\varphi(x)|^2 \\le n\\delta^2/4",
+      "mechanism": "The low wires control a rotation on the next wire. Pair sibling errors before summing: each level shares one unit of squared amplitude among all its branches. Precision therefore depends on the number of levels, even when enumerating the tree is expensive.",
+      "assumptions": ["Same low-bit-first contexts and physical wire labels in both circuits", "Uniform delta bounds the standard RY logical conditional angles in radians before exact UCRY decomposition", "For efficient loading: a charged polynomial-time conditional-mass/CDF supplier, controlled output bit length, zero-mass rules, reversible evaluation and clean workspace", "Finite-angle synthesis, source truncation, postselection and amplification keep separate error/cost budgets"],
+      "proof_steps": ["Lift the existing circuit and use its exact controlled RY compiler. Each real amplitude splits into cosine and sine children at half the logical angle.","Pair both children and bound their cross term by the sum of the two parent squares; this works even for negative amplitudes.","Each parent column has squared mass one, so a level adds at most delta²/4 to the squared distance.","For a nonnegative table with positive squared norm, identify the ideal tree with the existing gate list to compare an approximate tree with the normalized target."],
+      "lean_refs": ["QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le","QuantumBlockEncoding.LatticeRotationTree.rotationTree_tableAngles","QuantumBlockEncoding.LatticeRotationTree.normalized_target_error_sq_le"],
+      "source_ids": ["anthropic-lattices-2026"],
+      "boundary": "These declarations compare actual first columns on the all-zero input. They do not bound error for arbitrary inputs or independent rounding of the emitted gates. The table still uses 2^n - 1 RY gates. A shorter implementation must replace the enumeration.",
+      "technical_card": {
+        "id": "tl-conditional-mass-preparation",
+        "source_ids": ["anthropic-lattices-2026"],
+        "statement": "Supplier obligation: compute conditional RY angles for every low-bit prefix coherently and with clean workspace. For n > 0, target vector distance epsilon permits uniform logical-angle error 2 epsilon / sqrt(n) in the exact tree. This precision allocation does not supply those angles.",
+        "lean_decl": [],
+        "lean_status": "obligation",
+        "used_by": ["spw-conditional-mass"],
+        "dependencies": ["family:matrix-contract", "family:state-action", "family:charged-access"],
+        "next_action": "Choose a structured mass representation. Prove its low-prefix sums or a bit-order bridge and handle zero-parent branches. Cost the reversible evaluation, controlled rotation and uncomputation. Use the linked tree declarations only for the ideal-state comparison.",
+        "tags": ["conditional mass", "tree-depth error", "half-angle", "source adaptation"],
+        "failure_modes": ["Omitting the standard RY factor of one half, hence the squared-error factor of one quarter.", "Treating logical predecomposition angle error as arbitrary postdecomposition physical gate error.", "Treating polynomial evaluation of individual weights as polynomial computation of all conditional sums.", "Using input-dependent global phases as a phase-clean coherent family.", "Turning external Solution imports or Challenge placeholders into local proof memory."]
+      }
+    },
+    {
       "id": "family:reachable-branch-recovery",
       "label": "Recoverable history on reachable states",
       "domains": [
@@ -94,6 +120,21 @@
     {"id":"family:structured-verification","label":"Structure-aware preparation and verification","domains":["concept:verification","concept:state-preparation","concept:tensor-networks"],"tags":["fidelity","witness","shadow","measurement","hardware","noise"],"question":"Can the preparation structure supply a cheap experimental witness?","formula":"F(\\rho,|\\psi\\rangle)=\\langle\\psi|\\rho|\\psi\\rangle","mechanism":"Keep kernel-checked ideal-circuit equality separate from noisy-hardware fidelity estimation. A structural witness needs an explicit measurement and sample-complexity theorem.","assumptions":["Measurement access and noise model stated","IID or non-IID assumptions explicit","Confidence level, sample count and target description cost charged"],"proof_steps":["State the ideal target and the observed channel separately.","Derive an observable or witness for the chosen state class.","Bound estimation error and confidence under the measurement assumptions."],"lean_refs":[],"source_ids":["butterworth-2026-candidate"],"boundary":"The candidate hardware paper is not primary-verified here; no reported numerical performance is used as a proved bound."}
   ],
   "hyperedges":[
+    {
+      "id": "transport:conditional-mass-state",
+      "label": "Conditional masses + robust rotations + charged compilation",
+      "tails": ["family:conditional-mass-preparation", "family:matrix-contract", "family:charged-access"],
+      "heads": ["family:state-action"],
+      "formula": "\\{\\mathrm{mass/CDF\\ program},\\mathrm{angle\\ budget},\\mathrm{clean\\ compiler}\\}\\Longrightarrow \\mathrm{approximate\\ SP}",
+      "mechanism": "A supplier must evaluate masses on the same prefixes as the tree. The tree bound converts uniform logical-angle precision into state error. An actual reversible rotation and uncomputation circuit must then establish its own cost and synthesis error.",
+      "hypothesis_map": "Nonnegative additive masses, nonzero root mass, fixed prefix/bit/phase conventions, uniform supplier runtime and output bit length, explicit zero branches, clean reversible evaluation and finite-angle synthesis.",
+      "conclusion_map": "A structured, approximate prepared state with a matched resource and error contract, not a generic efficient arbitrary-data loader.",
+      "failure_boundary": "The ideal tree error theorem alone is insufficient. Exponential prefix-sum evaluation, undefined zero branches, uncontrolled phase or missing physical synthesis can each invalidate an efficiency claim.",
+      "source_ids": ["anthropic-lattices-2026"],
+      "lean_refs": [],
+      "status": "proposal",
+      "review": "The angle-error ingredient has a bounded source/semantic review. The combined transport, its efficient mass supplier and its finite-bit resource bound remain proposals."
+    },
     {"id":"transport:walsh-loader","label":"Walsh phases + interference + nonzero branch","tails":["family:walsh-diagonal-phase","family:diagonal-postselection","family:state-action","family:charged-access"],"heads":["concept:state-preparation"],"formula":"-i(I-e^{-i\\tau F_S})|+^n\\rangle/2\\approx\\tau F_S|+^n\\rangle/2","mechanism":"Combine a controlled diagonal phase supplier with ancilla interference, postselection and a normalized-error theorem.","hypothesis_map":"Real function, source bit order, supplied coefficients, retained zero mode, explicit input and inverse access, small-angle/truncation bounds and nonzero accepted branch.","conclusion_map":"An approximate amplitude state with a declared infidelity and success-dependent total cost, not an unconditional n-independent loader.","failure_boundary":"Constant-term removal changes the controlled circuit; small filling fraction or poor sparsity can remove the advantage.","source_ids":["zylberman-debbasch-2024-walsh","pellini-ferrari-dacrema-2025-comment"],"lean_refs":[],"status":"proposal","review":"Source-planning edge; independent conceptual review pending; no local transport theorem"},
     {"id":"transport:diagonal-filter-state","label":"Diagonal block + prepared input + success contract","tails":["family:diagonal-postselection","family:state-action","family:charged-access"],"heads":["concept:state-preparation"],"formula":"|\\psi\\rangle\\longmapsto D|\\psi\\rangle/\\|D\\psi\\|,\\quad p=\\|D\\psi\\|^2/\\alpha^2","mechanism":"Specialize the existing BE-to-SP consumer to a diagonal filter; retain input preparation and successful-branch normalization as AND inputs.","hypothesis_map":"Literal source dilation, bounded diagonal, known success sector, nonzero output, charged inverse/control and matched error metric.","conclusion_map":"A conditional state and model-specific space–depth–accuracy/resource comparison.","failure_boundary":"Neither a diagonal function description nor a compiled nearby fixed-size example certifies a scalable supplier; this is not SP-to-BE inclusion.","source_ids":["zylberman-et-al-2025-diagonal","lin-wiebe-2026-qasc"],"lean_refs":[],"status":"proposal","review":"Source-planning edge; independent conceptual review pending; no local transport theorem"},
     {"id":"transport:hermite-compression","label":"Exact function structure to bounded memory","tails":["family:hermite-bernstein","family:matrix-contract"],"heads":["family:bounded-memory"],"formula":"\\{\\text{degree and subdivision},\\text{bit/branch contract}\\}\\Longrightarrow R\\le2k+6","mechanism":"Keep local polynomial updates and branch routing together; neither alone proves the sampled source.","hypothesis_map":"Endpoint jets, grid coordinate, boundary ownership and bit order agree.","conclusion_map":"The finite core contraction equals the literal sampled Hermite function.","failure_boundary":"A degree statement alone does not account for an arbitrary number of pieces.","source_ids":["holmes-matsuura-2020"],"lean_refs":["QuantumBlockEncoding.HermiteFiniteChain.sourceChain_contract"],"status":"curated-transport","review":"independent conceptual review pending; local Lean roots have their own build evidence"},

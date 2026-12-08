@@ -1,4 +1,5 @@
 import QuantumBlockEncoding.Automation
+import QuantumBlockEncoding.LatticeRotationTree
 import QuantumBlockEncoding.AutomationTrace
 import QuantumBlockEncoding.BandedSparseAccess
 import QuantumBlockEncoding.BandedSparseAccessPrimitive

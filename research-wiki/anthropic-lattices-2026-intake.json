@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "external-lean-intake",
+  "upstream": {
+    "repository": "anthropics/formal-math",
+    "commit": "487d55985d80f85f6b749248c513ec43eae38336",
+    "scope": "lattices/",
+    "lean_toolchain": "leanprover/lean4:v4.34.1",
+    "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "license": "Apache-2.0",
+    "floating_main_allowed": false,
+    "inventory": "research-wiki/external-lean-libraries/anthropic-lattices/source-manifest.json",
+    "license_file": "research-wiki/external-lean-libraries/anthropic-lattices/LICENSE",
+    "notice_file": "research-wiki/external-lean-libraries/anthropic-lattices/NOTICE",
+    "verification": "Source inventoried only; upstream Lean, Comparator and nanoda have not been run locally. Challenge placeholders are not proof assets."
+  },
+  "local_boundary": {
+    "baseline_commit": "b5373332e9cdc8e1b4cfe997ccd8966d95fcaed5",
+    "baseline_toolchain": "leanprover/lean4:v4.29.1",
+    "adapter_toolchain_target": "leanprover/lean4:v4.33.0",
+    "direct_package_dependency_allowed": false,
+    "main_433_merge": "c9f132c40f6f534b77ff1488980bff3269d89d46",
+    "reason": "The baseline fields record the first intake, before main migrated in PR #86. The merged project uses 4.33.0. No upstream 4.34 dependency is imported; experimental receipts bind their actual provider. Production admission requires separate publication and integration checks."
+  },
+  "clusters": [
+    {
+      "id": "anthropic-conditional-mass-preparation",
+      "class": "adapter-backed",
+      "paths": ["lattices/proof/QL/Quantum/Built/Prepare/Grover.lean", "lattices/proof/QL/Ket/Method/Prepare.lean"],
+      "source_anchors": ["QL.sum_amps_sub_sq_le", "QL.ByBits.prodRev_lower_mulVec", "QL.QStg.bisection"],
+      "reuse": ["QuantumBlockEncoding.RealAmplitudePreparation", "QuantumBlockEncoding.UniformlyControlledRy", "QuantumBlockEncoding.PrimitiveRyPerturbation", "QuantumBlockEncoding.PrimitiveCircuitPerturbation"],
+      "candidate": "QuantumBlockEncoding/LatticeRotationTree.lean",
+      "curriculum": ["part-i-state-preparation:conditional-mass", "part-iv-quantum-scientific-computing:reversible-processing"],
+      "boundary": "The tree-depth first-column error bound is distinct from postdecomposition physical-gate error. Polynomial preparation additionally needs a charged conditional-mass/CDF algorithm, bit-length bounds, reversible evaluation and finite-angle synthesis."
+    },
+    {
+      "id": "anthropic-lattice-gaussian-preparation",
+      "class": "source-route",
+      "paths": ["lattices/proof/QLStatement/P01/Lemmas/States/PartOne.lean", "lattices/proof/QLStatement/P01/Lemmas/States/Circuits.lean", "lattices/proof/QL/Named/StateCircuits.lean"],
+      "source_anchors": ["QL.SuperpositionCircuit", "QL.Iso.GaussianCircuit", "QL.Iso.gaussianCircuit_named"],
+      "boundary": "Gaussian/Gram/smoothing promises are essential. A separate input-dependent existential phase does not supply a phase-clean coherent PREPARE family for LCU. Neither source theorem closes the Hermite finite-bit resource root."
+    },
+    {
+      "id": "anthropic-fixed-point-amplification",
+      "class": "source-route",
+      "paths": ["lattices/proof/QL/Quantum/Built/Prepare/Fixed.lean"],
+      "source_anchors": ["QL.Ket.weight_fixedOp"],
+      "boundary": "An exact cubic failure-probability recurrence is not its circuit compiler, phase-synthesis, inverse-access or resource certificate. Needs an adapter to existing projection/clean-register semantics."
+    },
+    {
+      "id": "anthropic-word-ram-and-compiler",
+      "class": "source-route",
+      "paths": ["lattices/CryptoDefs/Foundations.lean", "lattices/proof/Crypto/Circuit", "lattices/proof/QL/Quantum/Built/Prepare/Angle.lean"],
+      "source_anchors": ["Crypto.wordBits", "Crypto.Op.eval", "QL.ByBits.good_rotReg"],
+      "boundary": "The quantum word RAM has fixed 64-bit words, natural addresses and no quantum-addressed memory. Machine steps, circuit gates, oracle calls, numeric precision and stored data costs must not be identified without proved simulations/refinements. Upstream native metaprograms are not imported or executed."
+    },
+    {
+      "id": "anthropic-lattice-algorithm-endpoints",
+      "class": "benchmark-only",
+      "paths": ["lattices/PaperDefs/P01.lean", "lattices/PaperDefs/P01", "lattices/PaperDefs/P02.lean", "lattices/PaperDefs/P03.lean", "lattices/PaperDefs/P04.lean"],
+      "boundary": "Source-route and future public-training candidates, not local certificates or protected QA test items. No new held-out status, gold reference, benchmark split, scoring rule or practical cryptanalytic performance is asserted."
+    }
+  ],
+  "policy": "Reuse compatible local and Mathlib nodes first; only source-specific bridges need new nodes. The canonical source, mechanism and research-route status remains in website/research/{sources,atlas,state-preparation-wiki}.json. This intake is provenance and scope, not a second progress ledger."
+}

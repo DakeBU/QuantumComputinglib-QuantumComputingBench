@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "kind": "independent-bounded-semantic-source-review-receipt",
+  "reviewer_identity": "agent-task:lattices-reuse-audit",
+  "observed_date": "2026-12-01",
+  "verdict": "ACCEPT",
+  "verdict_scope": "Exact experimental rotation-tree module, its existing table-preparation consumer, and the bounded source mechanism at Grover.lean:46-72 and 169-176 only",
+  "blocking_concerns": [],
+  "nonblocking_notes": [
+    {
+      "path": "experiments/anthropic-lattices/rotation-tree/RotationTree.lean",
+      "line": 155,
+      "kind": "documentation-clarification",
+      "finding": "The comment's 'zero only at unused levels' can be misread as excluding legitimate zero split angles at used levels.",
+      "suggested_wording": "zero-extended at unused levels outside the requested width",
+      "mathematical_or_signature_repair_required": false
+    }
+  ],
+  "inputs": {
+    "module": {
+      "path": "experiments/anthropic-lattices/rotation-tree/RotationTree.lean",
+      "sha256": "8d0c7fe6bd19551522169aa3b4ba0124d3f180db36df38bd5d4aa72a8181104c",
+      "bytes": 9969,
+      "start_and_end_hash_matches": true,
+      "entire_module_read": true,
+      "explicit_declarations_reviewed": 14
+    },
+    "formal_packet": {
+      "path": "experiments/anthropic-lattices/rotation-tree/blind-context.md",
+      "sha256": "113aa72a1ae6be5a937787da27c91bc1a582a7fb03a6ae4e0c8fd5689dc83145",
+      "bytes": 5134,
+      "start_and_end_hash_matches": true
+    },
+    "decoder": {
+      "identity": "agent-task:rotation-context-decoder",
+      "path": "lattices-20261201-blind-decoder/rotation-context-decoder.md",
+      "sha256": "0b69b97abb9f824f91f70c548f2fe57fa2119432b876b6bea48f4a33e2ea2ec8",
+      "bytes": 15529,
+      "start_and_end_hash_matches": true,
+      "material_reconstruction_mismatch_found": false
+    },
+    "source": {
+      "repository": "https://github.com/anthropics/formal-math",
+      "commit": "487d55985d80f85f6b749248c513ec43eae38336",
+      "path": "lattices/proof/QL/Quantum/Built/Prepare/Grover.lean",
+      "raw_checkout_sha256": "ccb9b95cf3757c45ed8a983bd8da452b86d1507be22b4fbcdd7fd5807701f7a1",
+      "raw_checkout_bytes": 21898,
+      "git_blob": "6f39057d8b9a9766d530d0cc08aa64f32e19e0f4",
+      "git_blob_content_sha256": "dfa21d8cc7736dfbe9df6acedd85ba38dfcd5fd466d8cd23f2f20617dcea8cf4",
+      "git_blob_bytes": 21532,
+      "transport_receipt": "SOURCE_TRANSPORT.json",
+      "transport_receipt_sha256": "6a735ccb1462ccd884d5a70cff9b5acdfe0944d55fc61898c3c2da1e231ef2a4",
+      "bounded_review_regions": [
+        { "start": 46, "end": 72 },
+        { "start": 169, "end": 176 }
+      ],
+      "necessary_dependency_context_read": [
+        { "start": 28, "end": 43 }
+      ],
+      "whole_file_or_paper_coverage_claim": false,
+      "background_carrier_context_raw_hashes": {
+        "lattices/PaperDetails/Common/Qubits.lean": "65ba98f0e374af4ae0fb5f260e89943645f3a7322e4d621d970538bfcfac82d6",
+        "lattices/proof/QLStatement/Base/Registers/Qubits.lean": "98891b5279e603270b531f2d83220c8efcfd56681286f4d7976925967d6a6cc7"
+      }
+    },
+    "actual_433_ambient_context": {
+      "provider_head": "806cbb515e179de7301992aae2820a5b7b4f20c4",
+      "whole_checkout_clean_claim": false,
+      "lean_toolchain": "leanprover/lean4:v4.33.0",
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "critical_files_read_sha256": {
+        "QuantumBlockEncoding/RealAmplitudePreparation.lean": "3c1c145a5262b85159bcead1997ec87875184ac06dfe4da8a6595ae063e434f7",
+        "QuantumBlockEncoding/UniformlyControlledRy.lean": "78d1aed9bb4068bcee138b665bd93a389463bbb591108837758a6d80752a1cf1",
+        "QuantumBlockEncoding/PrimitiveCircuit.lean": "d5019ef58ce1ce65664d2a40979cdd652ca691c94743532c59dfe18cf2036d4c",
+        "QuantumBlockEncoding/PrimitiveSemantics.lean": "a68955f9dbe0e951c2751fcd14c535c28da7c8bcac75787b0005808b951f28de",
+        "QuantumBlockEncoding/Robin/ComplexLCU.lean": "aa51d33a6ca788b17879e1d88030b525f4f035c97d74588636ccf25f8c04b843",
+        ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean": "9143f8826f1cb9389a57b00324034630d05f9d66bf394fe6031da0257b38fafa",
+        "lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+        "lake-manifest.json": "510171e8214a2ac5e00f16c1bf92ad474d2de42c4cd2dc2b3d411272f7b58763"
+      },
+      "complete_provider_closure_independently_revalidated": false
+    },
+    "existing_execution_evidence": {
+      "reviewer_executed": false,
+      "use": "Reported compilation, displayed signatures/axioms, and context only; not a substitute for semantic review or a reviewer replay",
+      "files_sha256": {
+        "reports/external-intake/anthropic-lattices/focused-attempt02/result.json": "a977cce102613f0836ee08259d09ccafbb776de9b47d875f17b47be9302ee647",
+        "reports/external-intake/anthropic-lattices/focused-attempt02/transcript.log": "7d0dd6cb6ffca95945504469cc25041c4acda603dcf8bc691aeae0ffe53009a1",
+        "experiments/anthropic-lattices/rotation-tree/Tests.lean": "f6ce6251b879b445fb34ed7de9b48a0e0c3468182fa057cbb1542240c5df8ced"
+      },
+      "reported_status": "FOCUSED_PASS",
+      "reported_admission": "EXPERIMENTAL_NOT_PRODUCTION",
+      "reported_lean_version": "4.33.0",
+      "reported_root_axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  },
+  "review_checks": {
+    "all_public_and_private_module_declarations_read": true,
+    "excess_public_binder_detected": false,
+    "actual_emitted_list_bridge_inspected": true,
+    "existing_table_consumer_bridge_inspected": true,
+    "half_angle_factor_checked": true,
+    "signed_intermediate_amplitudes_checked": true,
+    "zero_width_and_negative_delta_checked": true,
+    "zero_total_mass_and_zero_subtree_boundaries_checked": true,
+    "signed_zero_width_target_counterexample_checked_analytically": true,
+    "phase_and_all_output_sectors_checked": true,
+    "logical_before_decomposition_error_locus_checked": true,
+    "ancilla_wire_order_and_cost_boundary_checked": true,
+    "bounded_source_proof_coverage_independently_mapped": true,
+    "new_foundational_state_or_evaluator_api_detected": false,
+    "new_ql_lean_import_or_checked_dependency_claim": false,
+    "material_decoder_disagreement_detected": false
+  },
+  "independence": {
+    "source_aware_reviewer": true,
+    "source_blind_decoder_claim": false,
+    "prior_reuse_audit_disclosed": true,
+    "parent_expected_verdict_consulted": false,
+    "other_source_agent_proposed_review_consulted": false,
+    "semantic_judgment_basis": "Exact formal module, raw pinned bounded source, actual 4.33 ambient definitions, and separately authored decoder reconstruction"
+  },
+  "outputs": [
+    {
+      "path": "ROTATION_TREE_SEMANTIC_REVIEW.md",
+      "sha256": "865c871230c46a3fc87a02c171b16705f9bf02a941f571586607afacb3c5a676",
+      "bytes": 15282
+    }
+  ],
+  "unchanged_boundaries": {
+    "production_or_main_admission": "NOT_GRANTED",
+    "whole_paper_or_whole_upstream_admission": "NOT_GRANTED",
+    "full_repository_gate_claim": "NOT_RUN_BY_REVIEWER",
+    "lean_433_main_migration_certification": "NOT_PERFORMED",
+    "source_or_git_edits": "NONE",
+    "additional_mathematical_intake": "NONE"
+  }
+}

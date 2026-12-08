@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "state": "STATEMENT_SEALED",
+  "version": 1,
+  "source_commit": "487d55985d80f85f6b749248c513ec43eae38336",
+  "source_path": "lattices/proof/QL/Quantum/Built/Prepare/Grover.lean",
+  "source_anchor": "QL.sum_amps_sub_sq_le; supporting QL.sum_amps_sq and QL.ByBits.prodRev_lower_mulVec",
+  "local_target": "Lean 4.33.0; experimental actual PrimitiveCircuit adapter, not a production declaration",
+  "signature": "theorem firstColumn_error_sq_le {n : ℕ} {θ φ : (b : ℕ) → PrimitiveBasis b → ExactAngle} {δ : ℝ} (near : ∀ b < n, ∀ x, |(θ b x).eval - (φ b x).eval| ≤ δ) : (∑ x : PrimitiveBasis n, ‖evalPrimitiveCircuit (rotationTree n θ) x (fun _ => 0) - evalPrimitiveCircuit (rotationTree n φ) x (fun _ => 0)‖ ^ 2) ≤ (n : ℝ) * δ ^ 2 / 4",
+  "binder_audit": [
+    {"binder": "n", "class": "TYPING", "meaning": "number of qubits; all natural widths including zero"},
+    {"binder": "θ, φ", "class": "TYPING", "meaning": "two tables of exact logical conditional RY angles on the SAME lower-wire contexts at each level"},
+    {"binder": "δ", "class": "TYPING", "meaning": "uniform logical-angle difference bound, in radians"},
+    {"binder": "near", "class": "SOURCE", "meaning": "the explicit angle-closeness premise of the upstream robustness lemma, rescaled to standardRyMatrix's half-angle convention"}
+  ],
+  "definition_audit": {"rotationTree": "literal composition of existing liftGate and exact compileUniformlyControlledRy, low wires first and new highest wire last; no new gate, state or register API"},
+  "semantics": {"scalar": "complex matrix, real RY angles", "basis": "existing PrimitiveBasis n, no endian conversion", "initial": "all-zero computational basis state", "phase": "literal state difference, not equality up to phase", "ancilla": "existing ancilla-free RY/CX circuit only", "error": "squared Euclidean vector error of complete first columns, not infidelity or whole-operator norm", "cost": "no computational complexity certificate; bound concerns logical conditional angles BEFORE multiplexor decomposition"},
+  "boundary": ["No free or polynomial-time angle/marginal supplier", "No arbitrary postdecomposition physical gate rounding guarantee", "No Gaussian-tail, lattice-algorithm, postselection or fixed-point-amplification certificate", "No normalized target reconstruction or finite-bit synthesis theorem", "Not a Hermite polynomial-resource root closure"],
+  "admission": "Requires exact-signature/axiom checks, real existing-dependency compilation, distinct source-blind decoder and independent semantic/source review; production and reader admission remain separate."
+}

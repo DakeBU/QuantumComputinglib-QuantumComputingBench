@@ -20,9 +20,86 @@ class ResearchCatalogTests(unittest.TestCase):
     def test_catalog(self):
         atlas.validate_catalog(self.catalog)
 
+    def test_full_lesson_links_bind_the_two_reader_entries(self):
+        from website.scripts import build_site as site
+        record = atlas.read_json(atlas.DATA / "publications.json")["records"]
+        row = next(r for r in record if r["module"] == "QuantumBlockEncoding/LatticeRotationTree.lean")
+        declarations = {name: {"source": row["module"]} for name in row["declarations"]}
+        context = {"publishedRef": True, "commit": "a" * 40, "repository": "fixture/reader"}
+        family = next(f for f in self.catalog["atlas"]["families"] if f["id"] == "family:conditional-mass-preparation")
+        route = next(r for r in self.catalog["wiki"]["routes"] if r["id"] == "spw-conditional-mass")
+        def link(item=family, rows=None, decls=None, ctx=None):
+            return atlas.rotation_lesson_link(item, rows if rows is not None else [row],
+                                              decls if decls is not None else declarations,
+                                              ctx if ctx is not None else context)
+        with patch.object(site, "path_is_clean", return_value=True), patch.object(site, "path_exists_at_head", return_value=True):
+            for item in (route, family):
+                self.assertIn(f'href="https://github.com/fixture/reader/blob/{"a"*40}/docs/lessons/lattice-rotation-tree.md"', link(item))
+            self.assertEqual(link({**family, "id": "family:another"}), "")
+            self.assertEqual(link(ctx={**context, "publishedRef": False}), "")
+        with patch.object(site, "path_exists_at_head", return_value=False):
+            with self.assertRaisesRegex(ValueError, "published commit"):
+                link()
+        with patch.object(atlas.Path, "is_file", return_value=False):
+            with self.assertRaisesRegex(ValueError, "must agree"):
+                link()
+        for kwargs in ({"item": {**family, "source_ids": []}}, {"item": {**family, "lean_refs": []}},
+                       {"decls": {}}, {"rows": []}, {"rows": [row, row]},
+                       {"rows": [{**row, "module": "QuantumBlockEncoding/Other.lean"}]},
+                       {"rows": [{**row, "source_id": "another-source"}]},
+                       {"rows": [{**row, "declarations": []}]},
+                       {"rows": [{**row, "lesson_path": "../outside.md"}]},
+                       {"rows": [{**row, "lesson_path": "https://example.invalid/lesson"}]},
+                       {"ctx": {**context, "commit": "main"}}):
+            with self.subTest(case=kwargs.keys()), self.assertRaises(ValueError):
+                link(**kwargs)
+
+    def test_assembled_lesson_links_reject_missing_duplicate_or_wrong_target(self):
+        sha = "a" * 40
+        base = f"https://github.com/test/reader/blob/{sha}/"
+        anchor = '<a data-rotation-tree-lesson href="' + base + 'docs/lessons/lattice-rotation-tree.md">Lesson</a>'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "site-metadata.json").write_text(json.dumps({"publishedRef": True, "commit": sha}))
+            (root / "library").mkdir()
+            (root / "library/declarations.json").write_text(json.dumps({"declarations": [{
+                "fullName": "QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le",
+                "sourceUrl": base + "QuantumBlockEncoding/LatticeRotationTree.lean#L144",
+            }]}))
+            paths = [root / route / "index.html" for route in
+                     ("mathematical-methods/conditional-mass-preparation", "state-preparation-wiki/spw-conditional-mass")]
+            for path in paths:
+                path.parent.mkdir(parents=True)
+                path.write_text(anchor)
+            atlas.check_rotation_lesson_pages(root)
+            for broken in ("", anchor + anchor, anchor.replace(sha, "main"), anchor.replace("github.com", "example.net")):
+                paths[1].write_text(broken)
+                with self.assertRaisesRegex(ValueError, "authored lesson link"):
+                    atlas.check_rotation_lesson_pages(root)
+
+    def test_lattice_precision_substrate_is_pinned_without_promoting_supplier(self):
+        packet = atlas.context_packet(self.catalog, route_id="spw-conditional-mass")
+        family = next(f for f in packet["families"] if f["id"] == "family:conditional-mass-preparation")
+        expected = ["QuantumBlockEncoding.LatticeRotationTree." + name for name in
+                    ("firstColumn_error_sq_le", "rotationTree_tableAngles", "normalized_target_error_sq_le")]
+        self.assertEqual(family["lean_refs"], expected)
+        self.assertEqual(packet["routes"][0]["lean_refs"], expected)
+        self.assertEqual(family["technical_card"]["lean_status"], "obligation")
+        self.assertEqual(family["technical_card"]["lean_decl"], [])
+        self.assertIn("/4", family["formula"])
+        source = next(s for s in packet["sources"] if s["id"] == "anthropic-lattices-2026")
+        self.assertIn("487d55985d80f85f6b749248c513ec43eae38336", source["url"])
+        self.assertNotIn("/main/", source["url"])
+        self.assertIn("No upstream replay", source["formal_status"])
+        edge = next(e for e in packet["hyperedges"] if e["id"] == "transport:conditional-mass-state")
+        self.assertEqual(edge["status"], "proposal")
+        self.assertEqual(edge["lean_refs"], [])
+        self.assertEqual(edge["tails"], ["family:conditional-mass-preparation", "family:matrix-contract", "family:charged-access"])
+        self.assertIn("physical synthesis", edge["failure_boundary"])
+
     def test_every_requested_research_direction_has_acceptance_steps(self):
         routes = {item["id"]: item for item in self.catalog["wiki"]["routes"]}
-        self.assertEqual(set(routes), {"spw-structured", "spw-envelope", "spw-no-qram", "spw-controlled", "spw-ground", "spw-gibbs", "spw-fault-tolerant", "spw-verification", "spw-cvdv", "spw-walsh", "spw-diagonal", "spw-uncompute"})
+        self.assertEqual(set(routes), {"spw-structured", "spw-envelope", "spw-no-qram", "spw-controlled", "spw-ground", "spw-gibbs", "spw-fault-tolerant", "spw-verification", "spw-cvdv", "spw-walsh", "spw-diagonal", "spw-uncompute", "spw-conditional-mass"})
         self.assertTrue(all(len(r["steps"]) >= 3 for r in routes.values()))
 
     def test_cannot_promote_conceptual_functor(self):

@@ -17,6 +17,16 @@ that specify it, not to relicense this project, references or other materials.
   whitespace-only modification. Keep both with redistributed runtime assets.
 - This project's MIT license does not replace MathJax's license.
 
+## Anthropic lattices adaptation
+
+The proof adaptation in `QuantumBlockEncoding/LatticeRotationTree.lean`
+uses the angle-error mechanism from `anthropics/formal-math`, `lattices/`,
+commit `487d55985d80f85f6b749248c513ec43eae38336`.
+Copyright 2026 Anthropic, PBC; Apache-2.0. The exact upstream LICENSE and NOTICE
+are retained under `research-wiki/external-lean-libraries/anthropic-lattices/`.
+The adapted Lean file prominently records its modifications. This does not
+relicense unrelated project-authored work or assert local proof admission.
+
 ## References and dependencies
 
 The existing project notices, [attribution](../docs/attribution.md) and pinned
