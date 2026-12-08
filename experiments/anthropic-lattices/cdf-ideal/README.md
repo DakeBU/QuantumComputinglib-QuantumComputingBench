@@ -1,5 +1,16 @@
 # What would count as preparing a CDF-defined state?
 
+**Status: ideal first column proved locally on Lean 4.33.0.** [IdealColumn.lean](IdealColumn.lean) proves the sealed proposition for all widths. A [separate caller](RootGate.lean) uses the original type verbatim; a [fresh-module replay](focused-result.json) checks the actual compiler providers, exact source hashes, and axioms. This is experimental evidence, not publication or admission of an efficient CDF supplier.
+
+To rerun the symbolic proof and its regressions from the repository root:
+
+```sh
+python -B experiments/anthropic-lattices/cdf-ideal/test_replay.py
+python -B experiments/anthropic-lattices/cdf-ideal/replay.py
+```
+
+The optional `--provider` uses an already installed project checkout with identical Lean proof inputs. All four Lean files are required. The failure controls remove each file in turn, alter the seal, and insert an unproved proposition in disposable copies.
+
 Let $F$ be a nondecreasing rational cumulative weight and $g$ the number of public wires. The required circuit must give sample $j$ amplitude
 
 $$
@@ -7,6 +18,8 @@ $$
 $$
 
 The denominator must be positive; individual increments and entire subtrees may vanish. There is no assumption that the starting offset is zero or that the total is one. [Contract.lean](Contract.lean) defines the literal angles and emitted circuit. Its `#check` freezes the **question**. It does not prove the equation. See the [statement and binder seal](statement-seal.json), [operand-layout check](../cdf-prefix-layout/README.md) and [independent source audit](../cdf-prefix-layout/source-map-independent-review.md). The upstream [ideal first-column theorem](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/proof/QL/Quantum/Built/Prepare/Grover.lean#L346-L354) is separate from numerical approximation or staging.
+
+**What the proof does.** At layer $b$, the invariant is that each chronological prefix has amplitude $\sqrt{P/T}$, where $P$ is the weight of its contiguous window of length $2^{g-b}$ and $T=F(2^g)-F(0)>0$. The one empty prefix starts with amplitude one. If the child weights are $L,R$, endpoint subtraction gives $P=L+R$. For $P>0$, put $u=\arcsin\sqrt{R/P}$. Multiplying the parent amplitude by $\cos u$ or $\sin u$ yields $\sqrt{L/T}$ or $\sqrt{R/T}$. For $P=0$, both children have weight zero, so the same **weighted** identities hold without cancelling by zero. The proof uses the compiled controlled-rotation matrix entries at each layer. Finally it reindexes the actual instructions, restoring the public sample index, with the input column still zero. At width zero there is one sample and the empty circuit has amplitude one.
 
 **Finite regression.** [ContractTests.lean](ContractTests.lean) applies the actual angle definitions to $F(0),\ldots,F(4)=(5,5,5,6,9)$, constant thereafter. It checks monotonicity and positive total, the first split with masses $0,4$, the empty-parent angle, and the occupied right-prefix angle. It also checks that a constant CDF cannot satisfy the positive-total premise for any width. This is exact rational/symbolic testing, not Qiskit execution or a uniform circuit proof.
 
