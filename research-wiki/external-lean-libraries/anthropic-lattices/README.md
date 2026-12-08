@@ -41,8 +41,10 @@ elaborated theorem dependencies or successful kernel replay. `Challenge/`
 contains comparison statements with placeholders; `Solution/` imports proof
 roots. Neither is admitted as a local certificate merely by being indexed.
 
-Upstream pins Lean 4.34.1. The intake baseline main pins 4.29.1; isolated local
-adapters target 4.33.0 and must name their actual dependency context. No
+Upstream pins Lean 4.34.1. The original intake used a 4.29.1 baseline.
+The [project migration](https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/commit/c9f132c40f6f534b77ff1488980bff3269d89d46)
+put Lean and Mathlib 4.33.0 on `main`. Local adapter receipts still have to
+identify the dependency revision they actually checked. No
 upstream package, native tactic, compiler executable or large build is run
 by the inventory tool. Upstream's [departures](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/docs/departures.md)
 separate machine-step bounds, printed algorithms, cited subroutines and
@@ -53,6 +55,18 @@ cluster scope; canonical human/agent status stays in the existing source,
 mechanism and Wiki records. The [rotation-tree candidate](../../../QuantumBlockEncoding/LatticeRotationTree.lean)
 must pass its own compilation, statement, axiom, independent review and
 integration gates before a solid local Lean Graph edge is warranted.
+
+**Where to resume the CDF route.** The [experimental ideal first-column
+proof](../../../experiments/anthropic-lattices/cdf-ideal/README.md) uses the
+existing wire-renaming semantics to put contiguous dyadic prefixes on the
+correct physical wires. For monotone rational cumulative weights of positive
+total increment it prepares the nonnegative square roots of the normalized
+increments, including zero-mass windows. Its [gate-count audit](../../../experiments/anthropic-lattices/cdf-ideal/counts-contract.md)
+also shows why this is a reference construction, not an efficient supplier:
+the list contains exactly `2^g - 1` RY gates and `2(2^g - 1 - g)` CNOTs
+on `g` wires. A short, clean, finite-precision circuit is still missing.
+This experimental evidence is not a new protected QA item or a production
+Lean Graph declaration. The upstream word-RAM model does not fill the gap.
 
 ## Reproduce the source inventory
 

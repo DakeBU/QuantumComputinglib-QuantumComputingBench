@@ -27,8 +27,9 @@
       "id": "anthropic-conditional-mass-preparation",
       "class": "adapter-backed",
       "paths": ["lattices/proof/QL/Quantum/Built/Prepare/Grover.lean", "lattices/proof/QL/Ket/Method/Prepare.lean"],
-      "source_anchors": ["QL.sum_amps_sub_sq_le", "QL.ByBits.prodRev_lower_mulVec", "QL.QStg.bisection"],
-      "reuse": ["QuantumBlockEncoding.RealAmplitudePreparation", "QuantumBlockEncoding.UniformlyControlledRy", "QuantumBlockEncoding.PrimitiveRyPerturbation", "QuantumBlockEncoding.PrimitiveCircuitPerturbation"],
+      "source_anchors": ["QL.sum_amps_sub_sq_le", "QL.ByBits.prodRev_lower_mulVec", "QL.ideal_bisection_mulVec", "QL.QStg.bisection"],
+      "reuse": ["QuantumBlockEncoding.RealAmplitudePreparation", "QuantumBlockEncoding.UniformlyControlledRy", "QuantumBlockEncoding.PrimitiveRyPerturbation", "QuantumBlockEncoding.PrimitiveCircuitPerturbation", "QuantumBlockEncoding.TensorTrainWord", "QuantumBlockEncoding.PrimitiveWireRename"],
+      "experimental_reference": "experiments/anthropic-lattices/cdf-ideal/README.md",
       "candidate": "QuantumBlockEncoding/LatticeRotationTree.lean",
       "curriculum": ["part-i-state-preparation:conditional-mass", "part-iv-quantum-scientific-computing:reversible-processing"],
       "boundary": "The tree-depth first-column error bound is distinct from postdecomposition physical-gate error. Polynomial preparation additionally needs a charged conditional-mass/CDF algorithm, bit-length bounds, reversible evaluation and finite-angle synthesis."
@@ -52,7 +53,7 @@
       "class": "adapter-backed",
       "paths": ["lattices/CryptoDefs/Foundations.lean", "lattices/proof/Crypto/Circuit", "lattices/proof/QL/Quantum/Built/Prepare/Angle.lean"],
       "source_anchors": ["Crypto.wordBits", "Crypto.Op.eval", "QL.ByBits.good_rotReg"],
-      "boundary": "The quantum word RAM has fixed 64-bit words, natural addresses and no quantum-addressed memory. Machine steps, circuit gates, oracle calls, numeric precision and stored data costs must not be identified without proved simulations/refinements. Upstream native metaprograms are not imported or executed."
+      "boundary": "The quantum word RAM has fixed 64-bit words, natural addresses and no quantum-addressed memory. This classification identifies a need for an adapter, not an existing local proof that good_rotReg refines a finite gate list. Machine steps, circuit gates, oracle calls, numeric precision and stored data costs must not be identified without proved simulations/refinements. Upstream native metaprograms are not imported or executed."
     },
     {
       "id": "anthropic-lattice-algorithm-endpoints",
