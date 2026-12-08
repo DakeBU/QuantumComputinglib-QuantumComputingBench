@@ -1,0 +1,74 @@
+{
+  "schema_version": "qcb.independent_runtime_input_review_receipt.v1",
+  "reviewer_identity": "agent-task:runtime-inputs-review",
+  "date": "2026-12-01",
+  "verdict": "REJECT",
+  "scope": "Exact frozen input001 Python/input integrity only; no reference, semantic, QA, main or whole-runtime admission",
+  "authoring_head_before_after": "890aa4c256dad2f605970db9814801758ad942b9",
+  "runtime_source_commit": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+  "source_catalog_hash": "5269b9f2521e3bf14db293fea34895f6e44a387c2479c164407b4d16dd9a2247",
+  "preparation002_digest": "9a8adf5128f43574ff202d4c7bf8279f36616b045827f2d89370d3d10d3f7a82",
+  "input_bundle_digest": "497a3542d32b81b262381b4d80e01a69cdc6da378d32371b036c29ca06255a80",
+  "historical_projection_digest": "4914dbb124d47364de2363d6c5c7cfa1a17d537d8533888216cf87661fc35576",
+  "inputs_sha256_raw_equals_lf": {
+    "benchmarks/quantumcomputingbench/src/qcb_runtime_inputs.py": "5e22c8dfbe8c9bbf4804fb9ccb034e8e810d94c760b3d39adccf5592b373256b",
+    "benchmarks/quantumcomputingbench/scripts/runtime_inputs.py": "74c3fecd64b2378aa9a358c967f3a3e7ba8774ebb3fac091b9643e6df1d12958",
+    "benchmarks/quantumcomputingbench/tests/test_runtime_inputs.py": "e4162f193c0498e7ad378967657c9cf6c0c5f356f601596a1e4f4af33a31e659",
+    "benchmarks/quantumcomputingbench/manifests/runtime-lean433-v1/inputs/reference-inputs.json": "284a37a6b0cddc17e84913a1f3c441718e47a4bed6b1cfd83c171cf2375a59b3",
+    "benchmarks/quantumcomputingbench/manifests/runtime-lean433-v1/inputs/historical-projection.json": "c6b97ff4b5b7173469e9c83eadb9e8d7715a5671003a9cd4baa15d403815e73c",
+    "benchmarks/quantumcomputingbench/reports/learning-validity-v1/reference-checks.json": "43dc86a23ca208517be891f6e12838facd4c85fb4d4db96725f7ff32ea740e01"
+  },
+  "input_source_computed_lf_git_blobs": {
+    "benchmarks/quantumcomputingbench/src/qcb_runtime_inputs.py": "7fe6cf808f21e01b8f47196aab6180173f0c0600",
+    "benchmarks/quantumcomputingbench/scripts/runtime_inputs.py": "134975e5b9aa0f074b957979c959a39736b66e40",
+    "benchmarks/quantumcomputingbench/tests/test_runtime_inputs.py": "75921ccf2df25a03a0ea2e678baaeaa83743e7e5"
+  },
+  "outputs_sha256_raw": {
+    "REJECT-001.md": "b12b41a1971c16ed92ff977117e3490d2783e67d0f900e29c710e54193d9869b",
+    "observations-001.json": "62081b9f63863e548859c12228866e0495ddb30d39af9e6610f6f5f1a9e349a5",
+    "review_checks.py": "9e63c78bc089b4a19713de832616b1c395ac5fac4c59285d28abfb9b3f190f2d"
+  },
+  "findings": [
+    {
+      "id": "INPUT001-RECORDED-HISTORICAL-LEARNING-BINDING",
+      "classification": "IMPLEMENTATION_FAILED",
+      "blocking_for_this_input_review": true,
+      "source_path": "benchmarks/quantumcomputingbench/src/qcb_runtime_inputs.py",
+      "source_lines": [224, 388, 396, 471, 482, 496],
+      "verified": "Changed historical constructor plus its self-consistent resealed candidate returns all16 True-target tasks through the real recorded accessor; all16 original-task hashes differ from actual sealed historical rows. Pipeline/catalog/preparation/projection pins are unchanged; input digest changes.",
+      "changed_candidate_digest": "0c028b5d8710d6323e1a3ce19e61cf0f852ea715b8a75383be1edc2664aa9beb",
+      "negative_controls": "JSON-only and helper-only changes reject. Existing source-only protected-artifact comparator and live preparation reject the combined helper drift.",
+      "boundary": "No claim of live-validator bypass, arbitrary Python containment, proof acceptance, wrong content in the actual frozen bundle, or historical source falsehood."
+    }
+  ],
+  "checks": {
+    "unit_tests_passed": 15,
+    "guarded_recorded_cli_exit": 0,
+    "untouched_live_cli_exit": 0,
+    "forbidden_lake_or_out_open_attempts_in_guarded_work": 0,
+    "guarded_open_count": 6296,
+    "actual_pairs_validated": 45,
+    "actual_pairs_only_library_revision_changed": true,
+    "actual_learning_original_hashes_equal_actual_sealed_reference_rows": 16,
+    "historical_items_checked": 198,
+    "source_inventory_rows_bound": 2610,
+    "redactions": 1,
+    "original_projection_digest_differences": 1,
+    "relative_metadata_fields_retained": 11,
+    "native_literal_snippets": 7,
+    "native_views": 3,
+    "warmups": 3,
+    "protected_artifacts_unchanged": 1267,
+    "protected_artifact_map_digest_before_after": "484bcc02fbc6967b12407478769fd9f15e1616d4f926c7127bff3d90e7b8bca9",
+    "explicit_input_control_files_unchanged": 16,
+    "private_original_export_import_rerun": false,
+    "Lean_executed": false,
+    "reference_execution_performed": false,
+    "author_files_written": false,
+    "Git_writes": false
+  },
+  "admitted": false,
+  "current_benchmark_pass": false,
+  "preparation002_review_status_changed": false,
+  "QA_or_main_status_changed": false
+}

@@ -29,10 +29,10 @@ def source_list_matches(locator, originals):
         for i, original in enumerate(originals))
 
 
-def run(root, output, channel=None):
+def run(root, output, channel=None, *, provider=None):
     from playwright.sync_api import sync_playwright
     root, output = root.resolve(), output.resolve()
-    check_site(root)
+    check_site(root, provider=provider)
     output.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((root / "data/quantumcomputingbench/reader.json").read_text(encoding="utf-8"))
     catalog = json.loads((root / "data/quantumcomputingbench/cores.json").read_text(encoding="utf-8"))
@@ -139,13 +139,16 @@ def run(root, output, channel=None):
             # Every core, not merely one flattering sample: folded defaults and layout.
             # Optional course deep-links open only the selected panel, with all inputs.
             from website.scripts.quantumcomputingbench import course_reader
-            plan, views, _ = course_reader()
+            plan, views, _ = course_reader(provider)
             for width in (390, 1280):
                 page.set_viewport_size({"width": width, "height": 900})
                 for entry in plan["entries"]:
                     route = HUB + "cores/" + entry["core_id"] + "/index.html#course"
                     page.goto(base + route, wait_until="networkidle")
                     settle_math(page)
+                    if provider is not None and (page.locator('[data-qcb-evidence-epochs]').count() != 1
+                            or not page.locator('[data-qcb-evidence-epochs]').is_visible()):
+                        failures.append('missing or hidden evidence epoch disclosure: ' + route)
                     panel = page.locator('#course')
                     if panel.get_attribute('open') is None:
                         failures.append('course deep-link did not open: ' + route)
@@ -312,7 +315,7 @@ def run(root, output, channel=None):
                     failures.append('expanded assessment study contract overflow')
                 page.screenshot(path=str(output / 'assessment-study-contracts-mobile.png'))
             ecosystem_checks = check_ecosystem(page, base, root, manifest, output)
-            workbook_checks = check_workbook(page, base, root, manifest, output)
+            workbook_checks = check_workbook(page, base, root, manifest, output, provider=provider)
             hierarchy_checks = check_hierarchy(page, base, root, manifest, output)
             browser.close()
         if not failures:
@@ -349,5 +352,7 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("_out/qcb-browser"))
     parser.add_argument("--browser-channel", choices=("chrome", "msedge"))
+    parser.add_argument("--qa-version", choices=("qcb-current-lean433-v1",))
     args = parser.parse_args()
-    run(args.root, args.output, args.browser_channel)
+    from website.scripts.qcb_current_reader import load_provider
+    run(args.root, args.output, args.browser_channel, provider=load_provider(args.qa_version))

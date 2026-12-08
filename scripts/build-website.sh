@@ -56,17 +56,8 @@ python3 -m unittest \
   website.scripts.test_deployed_research \
   website.scripts.test_site_contracts \
   website.scripts.test_sidebar_navigation \
-  website.scripts.test_quantumcomputingbench \
-  website.scripts.test_qcb_diagnostics \
-  website.scripts.test_qcb_math \
-  website.scripts.test_qcb_expert \
-  website.scripts.test_qcb_publication_contract \
-  website.scripts.test_qcb_hierarchy \
-  website.scripts.test_qcb_lean_reader \
-  website.scripts.test_qcb_linear_circuit_reader \
-  website.scripts.test_qcb_circuit_basics_reader \
-  website.scripts.test_qcb_assessment_reader \
-  website.scripts.test_qcb_nonlean_workbook \
+  website.scripts.test_qcb_current_reader \
+  website.scripts.test_qcb_contract_lanes \
   website.scripts.test_teaching_enrichment \
   website.scripts.test_casebook_enrichment \
   website.scripts.test_casebook_polish
@@ -91,7 +82,7 @@ python3 website/scripts/repair_taxonomy_links.py --root _out/site
 # graph lens cannot be overwritten by a later generic renderer.
 python3 website/scripts/enrich_hermite_insight.py --root _out/site
 python3 website/scripts/research_atlas.py publish --root _out/site
-python3 website/scripts/quantumcomputingbench.py publish --root _out/site
+python3 website/scripts/quantumcomputingbench.py publish --root _out/site --qa-version qcb-current-lean433-v1
 
 rm -rf _site
 mkdir -p _site/blueprint
@@ -101,13 +92,13 @@ touch _site/.nojekyll
 
 python3 website/scripts/check_site.py --root _site --require-blueprint
 python3 website/scripts/research_atlas.py check-site --root _site
-python3 website/scripts/quantumcomputingbench.py check-site --root _site
+python3 website/scripts/quantumcomputingbench.py check-site --root _site --qa-version qcb-current-lean433-v1
 if [[ "${CI:-}" == "true" ]]; then
   python3 -m pip install --quiet playwright
   python3 -m playwright install --with-deps chromium
   python3 website/scripts/test_research_browser.py --root _site --require-blueprint
   python3 website/scripts/test_math_browser.py --root _site --report _out/research-browser/math-browser-report.json
-  python3 website/scripts/test_quantumcomputingbench_browser.py --root _site
+  python3 website/scripts/test_quantumcomputingbench_browser.py --root _site --qa-version qcb-current-lean433-v1
   cp _out/qcb-browser/browser-report.json _site/data/quantumcomputingbench/browser-report.json
   cp _out/research-browser/browser-report.json _site/data/research/browser-report.json
 fi

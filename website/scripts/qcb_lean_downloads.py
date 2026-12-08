@@ -22,7 +22,11 @@ def payloads():
     return qualification, artifacts
 
 
-def expected_downloads():
+def expected_downloads(*, provider=None):
+    if provider is not None:
+        from website.scripts.qcb_current_reader import checked_identity
+        checked_identity(provider)
+        return provider.lean_downloads()
     qualification, artifacts = payloads()
     root = Path(__file__).resolve().parents[2]
     sources = ('website/scripts/qcb_lean_downloads.py',
@@ -45,18 +49,18 @@ def expected_downloads():
     return {**artifacts, 'manifest.json': manifest}
 
 
-def write_downloads(folder):
+def write_downloads(folder, *, provider=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    records = expected_downloads()
+    records = expected_downloads(provider=provider)
     for name, value in records.items():
         (folder / name).write_bytes(encoded(value))
     return records['manifest.json']
 
 
-def check_downloads(folder, summary):
+def check_downloads(folder, summary, *, provider=None):
     folder = Path(folder)
-    records = expected_downloads()
+    records = expected_downloads(provider=provider)
     if summary != records['manifest.json'] or {p.name for p in folder.iterdir()} != set(records):
         raise ValueError('Lean course downloads have stale identities or unexpected files')
     for name, value in records.items():

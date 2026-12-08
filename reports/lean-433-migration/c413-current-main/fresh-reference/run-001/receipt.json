@@ -1,0 +1,985 @@
+{
+  "schema_version": "qcb.fresh_context_fixed_reference_diagnostic.v1",
+  "execution_class": "trusted_local_fixed_reference_diagnostic",
+  "status": "running",
+  "isolated": false,
+  "benchmark_admitted": false,
+  "source_alignment_reviewed_current_context": false,
+  "historical_reviews_relabelled": false,
+  "model_performance_measured": false,
+  "new_cores": 0,
+  "new_canonical_formal_admissions": 0,
+  "source_commit": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+  "proof_inputs_sha256": "88a2b07ab6ca13e7c19c4e84ef80660f724d20d438ca7b27770298c5c5cf305e",
+  "script_hashes": {
+    "sha256_bytes": "00a771f6d54f1fe082cddd806ba4b4018cc449730ccf204a045b71ef7a86401c",
+    "sha256_lf": "00a771f6d54f1fe082cddd806ba4b4018cc449730ccf204a045b71ef7a86401c"
+  },
+  "inputs": {
+    "benchmarks/quantumcomputingbench/src/qcb_lean.py": {
+      "sha256_bytes": "b308225d40e283ae324b85da5e1940da47185c70d9230f140acab3e63d9849ae",
+      "sha256_lf": "b308225d40e283ae324b85da5e1940da47185c70d9230f140acab3e63d9849ae"
+    },
+    "benchmarks/quantumcomputingbench/src/qcb_nl.py": {
+      "sha256_bytes": "c64dacd423a66a8d14924ac086d371b4697c090bcca0270286c9443540bb89be",
+      "sha256_lf": "c64dacd423a66a8d14924ac086d371b4697c090bcca0270286c9443540bb89be"
+    },
+    "website/scripts/proof_inputs.py": {
+      "sha256_bytes": "b137f015d1708fd8fde7bcdc1cc8d883fc724cea42d5d77e11172cf6db619e46",
+      "sha256_lf": "0ef8a962a47973009d8c092a32beaa19ed0333c4af4d1a2ba4eb72cae8d30f0a"
+    },
+    "benchmarks/quantumcomputingbench/scripts/check_references.py": {
+      "sha256_bytes": "0f6cba2b6efed8c3d76e94cf8110fbcb68710ae8e1db3ad2064962a74fff3853",
+      "sha256_lf": "0f6cba2b6efed8c3d76e94cf8110fbcb68710ae8e1db3ad2064962a74fff3853"
+    },
+    "benchmarks/quantumcomputingbench/scripts/native_views.py": {
+      "sha256_bytes": "17c378ce51d746bf422794613b41a84bb1d1cc213c293e0bfed966edd1815f71",
+      "sha256_lf": "17c378ce51d746bf422794613b41a84bb1d1cc213c293e0bfed966edd1815f71"
+    },
+    "benchmarks/quantumcomputingbench/src/qcb_formal_views.py": {
+      "sha256_bytes": "e6a26408cd19aa932352d00dbe4d3afed3d28966d58c31591af6a4fdb872706a",
+      "sha256_lf": "e6a26408cd19aa932352d00dbe4d3afed3d28966d58c31591af6a4fdb872706a"
+    },
+    "benchmarks/quantumcomputingbench/data/authored/repairs-v3.json": {
+      "sha256_bytes": "bbb2648902cf349216a2b310f0d4ab3c0abe53aa8582f58a195d1342d8d16949",
+      "sha256_lf": "bbb2648902cf349216a2b310f0d4ab3c0abe53aa8582f58a195d1342d8d16949"
+    },
+    "benchmarks/quantumcomputingbench/tracks/lean/views/native-v1.json": {
+      "sha256_bytes": "6f38cf996a0363c045bb34a7752ec547849b257ad4140054bd00fd76c4e1e2b8",
+      "sha256_lf": "6f38cf996a0363c045bb34a7752ec547849b257ad4140054bd00fd76c4e1e2b8"
+    },
+    "benchmarks/quantumcomputingbench/lean/ReferenceChecks.lean": {
+      "sha256_bytes": "f19ece54ef98dda8137ae02fde07c79e3a9642132cda5500e11c120aa466dc0c",
+      "sha256_lf": "f19ece54ef98dda8137ae02fde07c79e3a9642132cda5500e11c120aa466dc0c"
+    }
+  },
+  "repository_gate_path": "_out/lean433/lean-gate.json",
+  "repository_gate_hashes": {
+    "sha256_bytes": "1d65c5914f0f48b027a7b8776fae241d58455cd47931cbbabc40f6b22693aaca",
+    "sha256_lf": "1d65c5914f0f48b027a7b8776fae241d58455cd47931cbbabc40f6b22693aaca"
+  },
+  "repository_gate": {
+    "schemaVersion": 1,
+    "passed": true,
+    "proofInputsSha256": "88a2b07ab6ca13e7c19c4e84ef80660f724d20d438ca7b27770298c5c5cf305e",
+    "commit": "32a5cc29db08839cd2429e0d60ad3a386c4223d7",
+    "leanVersion": "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+    "commands": [
+      "lake build",
+      "lake build Tests"
+    ],
+    "additionalCommand": "lake build <every compiledModules entry, batches of 40>",
+    "compiledModules": [
+      "ABEISTests.AdjacentGivens",
+      "ABEISTests.Basic",
+      "ABEISTests.ConstructiveHermitePreparation",
+      "ABEISTests.ConstructiveIsometryCompletion",
+      "ABEISTests.ConstructiveTensorTrain",
+      "ABEISTests.ConstructiveThinLQ",
+      "ABEISTests.GHLHamiltonian",
+      "ABEISTests.GrayGivensCompiler",
+      "ABEISTests.Hermite",
+      "ABEISTests.HermiteBernstein",
+      "ABEISTests.HermiteBinaryCutoff",
+      "ABEISTests.HermiteBoundaryInjection",
+      "ABEISTests.HermiteExplicitBond",
+      "ABEISTests.HermiteFiniteChain",
+      "ABEISTests.HermiteFiniteNorm",
+      "ABEISTests.HermitePolynomial",
+      "ABEISTests.HermitePolynomialPreparation",
+      "ABEISTests.HermitePolynomialResources",
+      "ABEISTests.HermiteSmoothness",
+      "ABEISTests.HermiteStructure",
+      "ABEISTests.MatrixProductChain",
+      "ABEISTests.PrimitiveCircuitPerturbation",
+      "ABEISTests.PrimitiveDepthBound",
+      "ABEISTests.PrimitiveRyPerturbation",
+      "ABEISTests.PrimitiveWireRename",
+      "ABEISTests.QBenchIntegration",
+      "ABEISTests.RealAmplitudePreparation",
+      "ABEISTests.RealIsometryCompletion",
+      "ABEISTests.SelectedRyPlane",
+      "ABEISTests.SelectedRyTrace",
+      "ABEISTests.SequentialBond",
+      "ABEISTests.SequentialPrimitiveAssembly",
+      "ABEISTests.StoredBernstein",
+      "ABEISTests.StoredBinaryCoordinates",
+      "ABEISTests.StoredDyadicSpans",
+      "ABEISTests.StoredGivens",
+      "ABEISTests.StoredHermiteBoundaries",
+      "ABEISTests.StoredHermiteChildGeometry",
+      "ABEISTests.StoredHermiteCoefficients",
+      "ABEISTests.StoredHermiteGeometry",
+      "ABEISTests.StoredHermiteKernelTable",
+      "ABEISTests.StoredHermiteRawCost",
+      "ABEISTests.StoredHermiteRawSource",
+      "ABEISTests.StoredHermiteSharedTables",
+      "ABEISTests.StoredHermiteSourceCache",
+      "ABEISTests.StoredHermiteStageFields",
+      "ABEISTests.StoredHermiteStageInput",
+      "ABEISTests.StoredIsometryCompletion",
+      "ABEISTests.StoredMatrixProductChain",
+      "ABEISTests.StoredRectangularGivens",
+      "ABEISTests.StoredSelectedRyTrace",
+      "ABEISTests.StoredTensorTrain",
+      "ABEISTests.StoredTensorTrainNorm",
+      "ABEISTests.StoredThinLQ",
+      "ABEISTests.TensorTrainCanonical",
+      "ABEISTests.TensorTrainLocalCompiler",
+      "ABEISTests.TensorTrainNormEnvironment",
+      "ABEISTests.TensorTrainPrimitivePreparation",
+      "ABEISTests.TensorTrainSchedule",
+      "ABEISTests.ThinLQ",
+      "QuantumBlockEncoding.AdjacentGivens",
+      "QuantumBlockEncoding.Automation",
+      "QuantumBlockEncoding.AutomationTrace",
+      "QuantumBlockEncoding.BandedSparseAccess",
+      "QuantumBlockEncoding.BandedSparseAccessPrimitive",
+      "QuantumBlockEncoding.BlockEncoding",
+      "QuantumBlockEncoding.BlockEncodingClassics",
+      "QuantumBlockEncoding.Circuit",
+      "QuantumBlockEncoding.CircuitSemantics",
+      "QuantumBlockEncoding.ColdStartTransferE1",
+      "QuantumBlockEncoding.ConcreteSemantics",
+      "QuantumBlockEncoding.ConstructiveHermitePreparation",
+      "QuantumBlockEncoding.ConstructiveIsometryCompletion",
+      "QuantumBlockEncoding.ConstructiveIsometryLocal",
+      "QuantumBlockEncoding.ConstructiveTensorTrain",
+      "QuantumBlockEncoding.ConstructiveTensorTrainCompiler",
+      "QuantumBlockEncoding.ConstructiveThinLQ",
+      "QuantumBlockEncoding.Core",
+      "QuantumBlockEncoding.CubicAmplitudePrimitive",
+      "QuantumBlockEncoding.CubicStatePreparation",
+      "QuantumBlockEncoding.Examples.RobinHeat",
+      "QuantumBlockEncoding.GHL2025",
+      "QuantumBlockEncoding.GHLHamiltonian",
+      "QuantumBlockEncoding.GrayBasis",
+      "QuantumBlockEncoding.GrayGivensCompiler",
+      "QuantumBlockEncoding.HermiteBernstein",
+      "QuantumBlockEncoding.HermiteBinaryCutoff",
+      "QuantumBlockEncoding.HermiteBoundaryInjection",
+      "QuantumBlockEncoding.HermiteCutRank",
+      "QuantumBlockEncoding.HermiteExplicitBond",
+      "QuantumBlockEncoding.HermiteFiniteChain",
+      "QuantumBlockEncoding.HermiteFiniteNorm",
+      "QuantumBlockEncoding.HermiteIntervalMass",
+      "QuantumBlockEncoding.HermitePolynomial",
+      "QuantumBlockEncoding.HermitePolynomialPreparation",
+      "QuantumBlockEncoding.HermitePolynomialResources",
+      "QuantumBlockEncoding.HermiteSampleStructure",
+      "QuantumBlockEncoding.HermiteSmoothness",
+      "QuantumBlockEncoding.HermiteStatePreparation",
+      "QuantumBlockEncoding.HermiteTransferCores",
+      "QuantumBlockEncoding.Literature",
+      "QuantumBlockEncoding.MainCase",
+      "QuantumBlockEncoding.MatrixProductChain",
+      "QuantumBlockEncoding.ModularAdder3",
+      "QuantumBlockEncoding.OpenProblems",
+      "QuantumBlockEncoding.OpenProblemsAudit",
+      "QuantumBlockEncoding.OptimalControl",
+      "QuantumBlockEncoding.Papers.GHL2025",
+      "QuantumBlockEncoding.PrimitiveBasisLE",
+      "QuantumBlockEncoding.PrimitiveCircuit",
+      "QuantumBlockEncoding.PrimitiveCircuitPerturbation",
+      "QuantumBlockEncoding.PrimitiveDepthBound",
+      "QuantumBlockEncoding.PrimitiveMacros",
+      "QuantumBlockEncoding.PrimitiveRefinement",
+      "QuantumBlockEncoding.PrimitiveRyPerturbation",
+      "QuantumBlockEncoding.PrimitiveSemantics",
+      "QuantumBlockEncoding.PrimitiveWireRename",
+      "QuantumBlockEncoding.PromiseGateOptimization",
+      "QuantumBlockEncoding.RealAmplitudePreparation",
+      "QuantumBlockEncoding.RealIsometryCompletion",
+      "QuantumBlockEncoding.RectangularGivens",
+      "QuantumBlockEncoding.Resources",
+      "QuantumBlockEncoding.ReversibleClassical",
+      "QuantumBlockEncoding.Robin.ComplexLCU",
+      "QuantumBlockEncoding.Robin.ComplexLCUProjection",
+      "QuantumBlockEncoding.Robin.EvolvedCandidates",
+      "QuantumBlockEncoding.Robin.Figure4Loaders",
+      "QuantumBlockEncoding.Robin.Figure4MiddlePrimitive",
+      "QuantumBlockEncoding.Robin.Figure4PreparePrimitive",
+      "QuantumBlockEncoding.Robin.Figure4Primitive",
+      "QuantumBlockEncoding.Robin.Figure4SourceData",
+      "QuantumBlockEncoding.Robin.Figure4T3",
+      "QuantumBlockEncoding.Robin.FixedN3Data",
+      "QuantumBlockEncoding.Robin.Hadamard8BlockEncoding",
+      "QuantumBlockEncoding.Robin.Hadamard8Verified",
+      "QuantumBlockEncoding.Robin.PaperSevenAmplitudePrimitive",
+      "QuantumBlockEncoding.Robin.PaperSevenLogicalUnitary",
+      "QuantumBlockEncoding.Robin.PaperSevenPrepare",
+      "QuantumBlockEncoding.Robin.PaperSevenPreparePrimitive",
+      "QuantumBlockEncoding.Robin.PaperSevenPrimitive",
+      "QuantumBlockEncoding.Robin.PaperSevenT3",
+      "QuantumBlockEncoding.Robin.ResourceComparison",
+      "QuantumBlockEncoding.Robin.SixSlotOptimal",
+      "QuantumBlockEncoding.Robin.SourceBaseline",
+      "QuantumBlockEncoding.Robin.SourceSevenSparseData",
+      "QuantumBlockEncoding.Robin.SymmetryFourSlot",
+      "QuantumBlockEncoding.Robin.SymmetryFourSlotBlockEncoding",
+      "QuantumBlockEncoding.Robin.SymmetryFourSlotLogicalUnitary",
+      "QuantumBlockEncoding.Robin.SymmetryFourSlotPrimitive",
+      "QuantumBlockEncoding.Robin.SymmetryXorFourSlotLogicalUnitary",
+      "QuantumBlockEncoding.Robin.SymmetryXorFourSlotPrimitive",
+      "QuantumBlockEncoding.Robin.SystemConjugation",
+      "QuantumBlockEncoding.Robin.T3ResourceComparison",
+      "QuantumBlockEncoding.Robin.WeightedPermutation",
+      "QuantumBlockEncoding.RobinEvolution",
+      "QuantumBlockEncoding.RobinMatrix",
+      "QuantumBlockEncoding.SelectedRyPlane",
+      "QuantumBlockEncoding.SelectedRyTrace",
+      "QuantumBlockEncoding.SemanticFidelityEvidence",
+      "QuantumBlockEncoding.SequentialBondPreparation",
+      "QuantumBlockEncoding.SequentialPrimitiveAssembly",
+      "QuantumBlockEncoding.StatePreparation",
+      "QuantumBlockEncoding.StatePreparationBellRoute",
+      "QuantumBlockEncoding.StatePreparationBenchmarks",
+      "QuantumBlockEncoding.StatePreparationBenchmarksCoreFixed",
+      "QuantumBlockEncoding.StatePreparationPaperEntryCertificates",
+      "QuantumBlockEncoding.StatePreparationPaperRoutes",
+      "QuantumBlockEncoding.StatePreparationPaperRoutesCompact",
+      "QuantumBlockEncoding.StatePreparationPrimitiveRoutes",
+      "QuantumBlockEncoding.StoredBernstein",
+      "QuantumBlockEncoding.StoredBinaryCoordinates",
+      "QuantumBlockEncoding.StoredDyadicSpans",
+      "QuantumBlockEncoding.StoredGivens",
+      "QuantumBlockEncoding.StoredHermiteBoundaries",
+      "QuantumBlockEncoding.StoredHermiteChildGeometry",
+      "QuantumBlockEncoding.StoredHermiteCoefficients",
+      "QuantumBlockEncoding.StoredHermiteGeometry",
+      "QuantumBlockEncoding.StoredHermiteKernelTable",
+      "QuantumBlockEncoding.StoredHermiteRawCost",
+      "QuantumBlockEncoding.StoredHermiteRawSource",
+      "QuantumBlockEncoding.StoredHermiteSharedTables",
+      "QuantumBlockEncoding.StoredHermiteSourceCache",
+      "QuantumBlockEncoding.StoredHermiteStageFields",
+      "QuantumBlockEncoding.StoredHermiteStageInput",
+      "QuantumBlockEncoding.StoredIsometryCompletion",
+      "QuantumBlockEncoding.StoredMatrixProductChain",
+      "QuantumBlockEncoding.StoredRectangularGivens",
+      "QuantumBlockEncoding.StoredSelectedRyTrace",
+      "QuantumBlockEncoding.StoredTensorTrain",
+      "QuantumBlockEncoding.StoredTensorTrainNorm",
+      "QuantumBlockEncoding.StoredThinLQ",
+      "QuantumBlockEncoding.TeachingRouteClosures",
+      "QuantumBlockEncoding.TechnicalLemmas",
+      "QuantumBlockEncoding.TensorTrainCanonical",
+      "QuantumBlockEncoding.TensorTrainLocalCompiler",
+      "QuantumBlockEncoding.TensorTrainNormEnvironment",
+      "QuantumBlockEncoding.TensorTrainPrimitivePreparation",
+      "QuantumBlockEncoding.TensorTrainSchedule",
+      "QuantumBlockEncoding.TensorTrainWord",
+      "QuantumBlockEncoding.TextbookStatePreparation",
+      "QuantumBlockEncoding.ThinLQ",
+      "QuantumBlockEncoding.UniformlyControlledRy"
+    ],
+    "completedAtUtc": "2026-12-01T08:20:16.503759+00:00"
+  },
+  "runtime_binary_hashes": {
+    "sha256_bytes": "dd86e9b24990b1da425ea4af910f016e4db8f9a25c9ddad27bc6bee3690e677f",
+    "sha256_lf": "4a728c905cbe69be10e00e1cdf68581c99cf21d717264b06479c69d5b3571eae"
+  },
+  "provider_search_roots": [
+    "<observation>\\providers",
+    "<repository>\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\aesop\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\batteries\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\illuminate\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\importGraph\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\LeanSearchClient\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\MD4Lean\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\plausible\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\proofwidgets\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\Qq\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\subverso\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\verso\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\verso-slides\\.lake\\build\\lib\\lean",
+    "<repository>\\.lake\\packages\\VersoBlueprint\\.lake\\build\\lib\\lean",
+    "<lean-runtime>\\lib\\lean"
+  ],
+  "historical_native_source_bindings": [
+    {
+      "path": "QuantumBlockEncoding/RealAmplitudePreparation.lean",
+      "historical_sha256_lf": "a6ded7e65a7e42d5724529befb48eefc9505814136206dd96248fb59b3c45efa",
+      "sha256_bytes": "3c1c145a5262b85159bcead1997ec87875184ac06dfe4da8a6595ae063e434f7",
+      "sha256_lf": "3c1c145a5262b85159bcead1997ec87875184ac06dfe4da8a6595ae063e434f7",
+      "historical_binding_matches_current": false
+    },
+    {
+      "path": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+      "historical_sha256_lf": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+      "sha256_bytes": "a68955f9dbe0e951c2751fcd14c535c28da7c8bcac75787b0005808b951f28de",
+      "sha256_lf": "a68955f9dbe0e951c2751fcd14c535c28da7c8bcac75787b0005808b951f28de",
+      "historical_binding_matches_current": false
+    },
+    {
+      "path": "QuantumBlockEncoding/AdjacentGivens.lean",
+      "historical_sha256_lf": "a43c3b4f543738cb317be01fa664fd466bfa28e21c33d10c7a90e74037a58d9c",
+      "sha256_bytes": "a43c3b4f543738cb317be01fa664fd466bfa28e21c33d10c7a90e74037a58d9c",
+      "sha256_lf": "a43c3b4f543738cb317be01fa664fd466bfa28e21c33d10c7a90e74037a58d9c",
+      "historical_binding_matches_current": true
+    },
+    {
+      "path": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+      "historical_sha256_lf": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+      "sha256_bytes": "0b51ec0335aaf6248f40b3f8dcf6014172c231b9ae512bf5bb09d84ebf66f808",
+      "sha256_lf": "0b51ec0335aaf6248f40b3f8dcf6014172c231b9ae512bf5bb09d84ebf66f808",
+      "historical_binding_matches_current": false
+    }
+  ],
+  "providers": [
+    {
+      "module": "QuantumBlockEncoding.PrimitiveSemantics",
+      "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+      "source_hashes": {
+        "sha256_bytes": "a68955f9dbe0e951c2751fcd14c535c28da7c8bcac75787b0005808b951f28de",
+        "sha256_lf": "a68955f9dbe0e951c2751fcd14c535c28da7c8bcac75787b0005808b951f28de"
+      },
+      "compile_run": "provider-PrimitiveSemantics",
+      "compiled": false,
+      "provider": "providers/QuantumBlockEncoding/PrimitiveSemantics.olean"
+    },
+    {
+      "module": "QuantumBlockEncoding.RealAmplitudePreparation",
+      "source": "QuantumBlockEncoding/RealAmplitudePreparation.lean",
+      "source_hashes": {
+        "sha256_bytes": "3c1c145a5262b85159bcead1997ec87875184ac06dfe4da8a6595ae063e434f7",
+        "sha256_lf": "3c1c145a5262b85159bcead1997ec87875184ac06dfe4da8a6595ae063e434f7"
+      },
+      "compile_run": "provider-RealAmplitudePreparation",
+      "compiled": false,
+      "provider": "providers/QuantumBlockEncoding/RealAmplitudePreparation.olean"
+    },
+    {
+      "module": "QuantumBlockEncoding.AdjacentGivens",
+      "source": "QuantumBlockEncoding/AdjacentGivens.lean",
+      "source_hashes": {
+        "sha256_bytes": "a43c3b4f543738cb317be01fa664fd466bfa28e21c33d10c7a90e74037a58d9c",
+        "sha256_lf": "a43c3b4f543738cb317be01fa664fd466bfa28e21c33d10c7a90e74037a58d9c"
+      },
+      "compile_run": "provider-AdjacentGivens",
+      "compiled": false,
+      "provider": "providers/QuantumBlockEncoding/AdjacentGivens.olean"
+    },
+    {
+      "module": "QuantumBlockEncoding.TensorTrainCanonical",
+      "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+      "source_hashes": {
+        "sha256_bytes": "0b51ec0335aaf6248f40b3f8dcf6014172c231b9ae512bf5bb09d84ebf66f808",
+        "sha256_lf": "0b51ec0335aaf6248f40b3f8dcf6014172c231b9ae512bf5bb09d84ebf66f808"
+      },
+      "compile_run": "provider-TensorTrainCanonical",
+      "compiled": false,
+      "provider": "providers/QuantumBlockEncoding/TensorTrainCanonical.olean"
+    },
+    {
+      "module": "QuantumBlockEncoding.BlockEncoding",
+      "source": "QuantumBlockEncoding/BlockEncoding.lean",
+      "source_hashes": {
+        "sha256_bytes": "fe06f75a29822e28ccdbfedfb0b0e87f90872620fae7aed359085fad8fae64b4",
+        "sha256_lf": "fe06f75a29822e28ccdbfedfb0b0e87f90872620fae7aed359085fad8fae64b4"
+      },
+      "compile_run": "provider-BlockEncoding",
+      "compiled": false,
+      "provider": "providers/QuantumBlockEncoding/BlockEncoding.olean"
+    }
+  ],
+  "runs": [
+    {
+      "label": "provider-PrimitiveSemantics",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "-R",
+        "<repository>",
+        "-o",
+        "<observation>\\providers\\QuantumBlockEncoding\\PrimitiveSemantics.olean",
+        "<repository>\\QuantumBlockEncoding\\PrimitiveSemantics.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.157,
+      "free_bytes_before": 15481122816,
+      "timed_out": false,
+      "log": "logs/provider-PrimitiveSemantics.log",
+      "sha256_bytes": "3e06bd4700ca2c890645e0ed868fe6c370a538a34cb167ef876a8f14420e7bd8",
+      "sha256_lf": "3e06bd4700ca2c890645e0ed868fe6c370a538a34cb167ef876a8f14420e7bd8"
+    },
+    {
+      "label": "provider-RealAmplitudePreparation",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "-R",
+        "<repository>",
+        "-o",
+        "<observation>\\providers\\QuantumBlockEncoding\\RealAmplitudePreparation.olean",
+        "<repository>\\QuantumBlockEncoding\\RealAmplitudePreparation.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.203,
+      "free_bytes_before": 15258353664,
+      "timed_out": false,
+      "log": "logs/provider-RealAmplitudePreparation.log",
+      "sha256_bytes": "ce584529ff1d4806c93bd27630bd2f406ae6f16d2c499cb7190709f17ee66f3a",
+      "sha256_lf": "ce584529ff1d4806c93bd27630bd2f406ae6f16d2c499cb7190709f17ee66f3a"
+    },
+    {
+      "label": "provider-AdjacentGivens",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "-R",
+        "<repository>",
+        "-o",
+        "<observation>\\providers\\QuantumBlockEncoding\\AdjacentGivens.olean",
+        "<repository>\\QuantumBlockEncoding\\AdjacentGivens.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.172,
+      "free_bytes_before": 15047344128,
+      "timed_out": false,
+      "log": "logs/provider-AdjacentGivens.log",
+      "sha256_bytes": "11d64a729f6f97b7aa797a4207731e04113aa0fed5b79293588bf173a8a41617",
+      "sha256_lf": "11d64a729f6f97b7aa797a4207731e04113aa0fed5b79293588bf173a8a41617"
+    },
+    {
+      "label": "provider-TensorTrainCanonical",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "-R",
+        "<repository>",
+        "-o",
+        "<observation>\\providers\\QuantumBlockEncoding\\TensorTrainCanonical.olean",
+        "<repository>\\QuantumBlockEncoding\\TensorTrainCanonical.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.265,
+      "free_bytes_before": 15064625152,
+      "timed_out": false,
+      "log": "logs/provider-TensorTrainCanonical.log",
+      "sha256_bytes": "eb91fc998bc47cf84d0a3dfa2f48ea2274ddfe2e2170e9b37fd517da795117f8",
+      "sha256_lf": "eb91fc998bc47cf84d0a3dfa2f48ea2274ddfe2e2170e9b37fd517da795117f8"
+    },
+    {
+      "label": "provider-BlockEncoding",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "-R",
+        "<repository>",
+        "-o",
+        "<observation>\\providers\\QuantumBlockEncoding\\BlockEncoding.olean",
+        "<repository>\\QuantumBlockEncoding\\BlockEncoding.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.282,
+      "free_bytes_before": 14323294208,
+      "timed_out": false,
+      "log": "logs/provider-BlockEncoding.log",
+      "sha256_bytes": "6ddf705d75075f075c330ae5415e3487e9c2ef4b38ee1fe48e6152bf6b50ffc5",
+      "sha256_lf": "6ddf705d75075f075c330ae5415e3487e9c2ef4b38ee1fe48e6152bf6b50ffc5"
+    },
+    {
+      "label": "legacy-fixed-pack",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "-R",
+        "<observation>\\harnesses",
+        "-o",
+        "<observation>\\providers\\ReferenceChecks.olean",
+        "<observation>\\harnesses\\ReferenceChecks.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 5.296,
+      "free_bytes_before": 14226571264,
+      "timed_out": false,
+      "log": "logs/legacy-fixed-pack.log",
+      "sha256_bytes": "ed08bdd401144c8afdfb7a86e762201686deb1cdba2f4771fde77cf1e4fc99dd",
+      "sha256_lf": "ed08bdd401144c8afdfb7a86e762201686deb1cdba2f4771fde77cf1e4fc99dd"
+    },
+    {
+      "label": "view-0-providers",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "--deps",
+        "<observation>\\harnesses\\View0.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.078,
+      "free_bytes_before": 14089433088,
+      "timed_out": false,
+      "log": "logs/view-0-providers.log",
+      "sha256_bytes": "a8f42e8cd986d68099ad86585b5c08c7510e490ad78083194ff01c8ef64b86f7",
+      "sha256_lf": "a8f42e8cd986d68099ad86585b5c08c7510e490ad78083194ff01c8ef64b86f7"
+    },
+    {
+      "label": "view-0-positive",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View0.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.656,
+      "free_bytes_before": 14090485760,
+      "timed_out": false,
+      "log": "logs/view-0-positive.log",
+      "sha256_bytes": "9073c99e1d3c7abb93a67b864d428df6e7c2bec79a5c1acb97e150a194b54b2a",
+      "sha256_lf": "9073c99e1d3c7abb93a67b864d428df6e7c2bec79a5c1acb97e150a194b54b2a"
+    },
+    {
+      "label": "view-0-sorry",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View0_sorry.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.438,
+      "free_bytes_before": 14171369472,
+      "timed_out": false,
+      "log": "logs/view-0-sorry.log",
+      "sha256_bytes": "4ed311f42fb4548d01af124627de2ca44b5f51567e7c601e7062a18c48874137",
+      "sha256_lf": "4ed311f42fb4548d01af124627de2ca44b5f51567e7c601e7062a18c48874137"
+    },
+    {
+      "label": "view-0-wrong_type",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View0_wrong_type.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.359,
+      "free_bytes_before": 14247763968,
+      "timed_out": false,
+      "log": "logs/view-0-wrong_type.log",
+      "sha256_bytes": "ecaab8595132b618deb69165f338f52195b13084147e3dbbdef759b96416eb28",
+      "sha256_lf": "ecaab8595132b618deb69165f338f52195b13084147e3dbbdef759b96416eb28"
+    },
+    {
+      "label": "view-1-providers",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "--deps",
+        "<observation>\\harnesses\\View1.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.062,
+      "free_bytes_before": 14222262272,
+      "timed_out": false,
+      "log": "logs/view-1-providers.log",
+      "sha256_bytes": "b05af00965347eea9a7de4f605e734fcc2d9fd7852bba876a151495960e45d0a",
+      "sha256_lf": "b05af00965347eea9a7de4f605e734fcc2d9fd7852bba876a151495960e45d0a"
+    },
+    {
+      "label": "view-1-positive",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View1.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 5.625,
+      "free_bytes_before": 14289440768,
+      "timed_out": false,
+      "log": "logs/view-1-positive.log",
+      "sha256_bytes": "6d7ed363d1d193b0a2ae8f6c903137f62fc6dacb956cc67952d8a9735bf021cd",
+      "sha256_lf": "6d7ed363d1d193b0a2ae8f6c903137f62fc6dacb956cc67952d8a9735bf021cd"
+    },
+    {
+      "label": "view-1-sorry",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View1_sorry.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.328,
+      "free_bytes_before": 14183534592,
+      "timed_out": false,
+      "log": "logs/view-1-sorry.log",
+      "sha256_bytes": "d2c2ebf9a87f3397032c674bcdfd78b6531b195a1f1109893d23103aa40810a9",
+      "sha256_lf": "d2c2ebf9a87f3397032c674bcdfd78b6531b195a1f1109893d23103aa40810a9"
+    },
+    {
+      "label": "view-1-wrong_type",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View1_wrong_type.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.813,
+      "free_bytes_before": 15383056384,
+      "timed_out": false,
+      "log": "logs/view-1-wrong_type.log",
+      "sha256_bytes": "42951e7d656185959f0e2cd2bfcf2f4923afff5c8639a46205f93bade355a6fc",
+      "sha256_lf": "42951e7d656185959f0e2cd2bfcf2f4923afff5c8639a46205f93bade355a6fc"
+    },
+    {
+      "label": "view-2-providers",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "--deps",
+        "<observation>\\harnesses\\View2.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.094,
+      "free_bytes_before": 15414476800,
+      "timed_out": false,
+      "log": "logs/view-2-providers.log",
+      "sha256_bytes": "aa5041dac73c7bccf4cf811e949a812caccb265ee095011a649dad0cd2be0f2b",
+      "sha256_lf": "aa5041dac73c7bccf4cf811e949a812caccb265ee095011a649dad0cd2be0f2b"
+    },
+    {
+      "label": "view-2-positive",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View2.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.609,
+      "free_bytes_before": 15422640128,
+      "timed_out": false,
+      "log": "logs/view-2-positive.log",
+      "sha256_bytes": "df444059154b16d66f337c0eee41af5feb759d026ee050ba6575e07b6b08e58f",
+      "sha256_lf": "df444059154b16d66f337c0eee41af5feb759d026ee050ba6575e07b6b08e58f"
+    },
+    {
+      "label": "view-2-sorry",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View2_sorry.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.313,
+      "free_bytes_before": 15574933504,
+      "timed_out": false,
+      "log": "logs/view-2-sorry.log",
+      "sha256_bytes": "d5ec3cc29b7603384358e549a2912821521da68bb3126e964932023c69e9cf0d",
+      "sha256_lf": "d5ec3cc29b7603384358e549a2912821521da68bb3126e964932023c69e9cf0d"
+    },
+    {
+      "label": "view-2-wrong_type",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "<observation>\\harnesses\\View2_wrong_type.lean"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.39,
+      "free_bytes_before": 15576100864,
+      "timed_out": false,
+      "log": "logs/view-2-wrong_type.log",
+      "sha256_bytes": "3d216e25880f478868fd191cfb7f0c154ef4e70eee0263cce4f8f79398e21fda",
+      "sha256_lf": "3d216e25880f478868fd191cfb7f0c154ef4e70eee0263cce4f8f79398e21fda"
+    },
+    {
+      "label": "view-3-providers",
+      "command": [
+        "<lean-runtime>\\bin\\lean.exe",
+        "-M2048",
+        "-j1",
+        "--deps",
+        "<observation>\\harnesses\\View3.lean"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.094,
+      "free_bytes_before": 15632154624,
+      "timed_out": false,
+      "log": "logs/view-3-providers.log",
+      "sha256_bytes": "488f40b57ef68e886c9199d35ce5839f374437dc90d966893ccd071e2725d7cc",
+      "sha256_lf": "488f40b57ef68e886c9199d35ce5839f374437dc90d966893ccd071e2725d7cc"
+    }
+  ],
+  "views": [
+    {
+      "id": "lean-standardRyMatrix-zero-corrected-v3",
+      "group": "legacy_warmup_formal",
+      "formal_context": {
+        "imports": [
+          "QuantumBlockEncoding.PrimitiveSemantics"
+        ],
+        "target": "QuantumBlockEncoding.standardRyMatrix 0 = 1"
+      },
+      "reference_proof": "by exact QuantumBlockEncoding.standardRyMatrix_zero",
+      "proof_sha256": "c1115fa53236c73661f2de1ca1416e5d3ecaec2d4ffdde810ff825976ae15ff2",
+      "formal_context_sha256_canonical": "702356e7e6c88f45c375fe6c6cc97c03ab63875c7655b14978406ebba92301ef",
+      "harness": "harnesses/View0.lean",
+      "harness_hashes": {
+        "sha256_bytes": "a9d3e4da23f0442ee20f0efa9e7fd910e7a1871fed9f09f16d99b738f4961e51",
+        "sha256_lf": "a9d3e4da23f0442ee20f0efa9e7fd910e7a1871fed9f09f16d99b738f4961e51"
+      },
+      "root": "qcbCandidate_6d8d3b8d74302264",
+      "positive_run": "view-0-positive",
+      "diagnostic_evaluator_outcome": {
+        "status": "rejected",
+        "reason": "unproven"
+      },
+      "type_audits": [],
+      "provider_audit_run": "view-0-providers",
+      "direct_imports": {
+        "QuantumBlockEncoding.PrimitiveSemantics": {
+          "expected": "<observation>/providers/QuantumBlockEncoding/PrimitiveSemantics.olean",
+          "own_provider_selected": true,
+          "hashes": null
+        }
+      },
+      "positive_diagnostic_passed": false,
+      "canonical_admitted": false,
+      "negative_controls": {
+        "sorry": {
+          "proof": "by sorry",
+          "proof_sha256": "0df1dbd6d94d802b213dac2d93c51066ff3142e2ff684825d4924c9c330e69da",
+          "harness_hashes": {
+            "sha256_bytes": "7e63e356d0772ae04aaca3b847de6fddbac85b60bfd105ebd0a9aa6fb523ac27",
+            "sha256_lf": "7e63e356d0772ae04aaca3b847de6fddbac85b60bfd105ebd0a9aa6fb523ac27"
+          },
+          "run": "view-0-sorry",
+          "outcome": {
+            "status": "rejected",
+            "reason": "unproven"
+          },
+          "expected_rejection_observed": false
+        },
+        "wrong_type": {
+          "proof": "by exact True.intro",
+          "proof_sha256": "e59be2f99ae700cd1b5b08e1d846749e4780e1ad0154cdc8dfcaa629ba3425e6",
+          "harness_hashes": {
+            "sha256_bytes": "2de2fc0d24d77a300ee0fddd2be1f88e9d6b401bb0d3f3e468ecc7c81670d2d8",
+            "sha256_lf": "2de2fc0d24d77a300ee0fddd2be1f88e9d6b401bb0d3f3e468ecc7c81670d2d8"
+          },
+          "run": "view-0-wrong_type",
+          "outcome": {
+            "status": "rejected",
+            "reason": "unproven"
+          },
+          "expected_rejection_observed": true
+        }
+      }
+    },
+    {
+      "id": "lean-flipBit-involutive-corrected-v3",
+      "group": "legacy_warmup_formal",
+      "formal_context": {
+        "imports": [
+          "QuantumBlockEncoding.PrimitiveSemantics"
+        ],
+        "target": "∀ bit : Fin 2, QuantumBlockEncoding.flipBit (QuantumBlockEncoding.flipBit bit) = bit"
+      },
+      "reference_proof": "by exact QuantumBlockEncoding.flipBit_flipBit",
+      "proof_sha256": "dbf7e7c1c7433e7b47c336ef38777c03332b3ddedf0459c72310aefed973f854",
+      "formal_context_sha256_canonical": "bdc4c152e5b7052833db2b0b407dad976cc9226e9ec2ae0b48bbf0512b578627",
+      "harness": "harnesses/View1.lean",
+      "harness_hashes": {
+        "sha256_bytes": "6d9dd366f7d388a38f7f0baaae704eaf635d5cc288b5de67f8749af16c772786",
+        "sha256_lf": "6d9dd366f7d388a38f7f0baaae704eaf635d5cc288b5de67f8749af16c772786"
+      },
+      "root": "qcbCandidate_12a1c98f82b1ca4c",
+      "positive_run": "view-1-positive",
+      "diagnostic_evaluator_outcome": {
+        "status": "rejected",
+        "reason": "unproven"
+      },
+      "type_audits": [],
+      "provider_audit_run": "view-1-providers",
+      "direct_imports": {
+        "QuantumBlockEncoding.PrimitiveSemantics": {
+          "expected": "<observation>/providers/QuantumBlockEncoding/PrimitiveSemantics.olean",
+          "own_provider_selected": true,
+          "hashes": null
+        }
+      },
+      "positive_diagnostic_passed": false,
+      "canonical_admitted": false,
+      "negative_controls": {
+        "sorry": {
+          "proof": "by sorry",
+          "proof_sha256": "0df1dbd6d94d802b213dac2d93c51066ff3142e2ff684825d4924c9c330e69da",
+          "harness_hashes": {
+            "sha256_bytes": "7abe000760b3cc6ef8e79fee231babbf62250745375d3623fc3a439fdbf06263",
+            "sha256_lf": "7abe000760b3cc6ef8e79fee231babbf62250745375d3623fc3a439fdbf06263"
+          },
+          "run": "view-1-sorry",
+          "outcome": {
+            "status": "rejected",
+            "reason": "unproven"
+          },
+          "expected_rejection_observed": false
+        },
+        "wrong_type": {
+          "proof": "by exact True.intro",
+          "proof_sha256": "e59be2f99ae700cd1b5b08e1d846749e4780e1ad0154cdc8dfcaa629ba3425e6",
+          "harness_hashes": {
+            "sha256_bytes": "cc682a9a1cd0402dc79b94e3ef83dcd54486a9c70df485ec3580a4f37bde00c8",
+            "sha256_lf": "cc682a9a1cd0402dc79b94e3ef83dcd54486a9c70df485ec3580a4f37bde00c8"
+          },
+          "run": "view-1-wrong_type",
+          "outcome": {
+            "status": "rejected",
+            "reason": "unproven"
+          },
+          "expected_rejection_observed": true
+        }
+      }
+    },
+    {
+      "id": "lean-planeMatrix-det-applicability-corrected-v3",
+      "group": "legacy_warmup_formal",
+      "formal_context": {
+        "imports": [
+          "QuantumBlockEncoding.AdjacentGivens"
+        ],
+        "target": "∀ {N : ℕ} (i j : Fin N), i ≠ j → ∀ theta : ℝ, (QuantumBlockEncoding.AdjacentGivens.planeMatrix i j theta).det = 1"
+      },
+      "reference_proof": "by exact QuantumBlockEncoding.AdjacentGivens.planeMatrix_det",
+      "proof_sha256": "1ec64c141525581f1401c77841f7cbc4303d3198127fa214971627159f47e1e0",
+      "formal_context_sha256_canonical": "5107eeed8c2899128c2c41e505332c233ca32b516937df127314b517a83f861c",
+      "harness": "harnesses/View2.lean",
+      "harness_hashes": {
+        "sha256_bytes": "29aecf2dc96e374dcb0ecefba932fbab3ab725464b12fc0d7d3f421304b66bf9",
+        "sha256_lf": "29aecf2dc96e374dcb0ecefba932fbab3ab725464b12fc0d7d3f421304b66bf9"
+      },
+      "root": "qcbCandidate_24438033dfc591ba",
+      "positive_run": "view-2-positive",
+      "diagnostic_evaluator_outcome": {
+        "status": "rejected",
+        "reason": "unproven"
+      },
+      "type_audits": [],
+      "provider_audit_run": "view-2-providers",
+      "direct_imports": {
+        "QuantumBlockEncoding.AdjacentGivens": {
+          "expected": "<observation>/providers/QuantumBlockEncoding/AdjacentGivens.olean",
+          "own_provider_selected": true,
+          "hashes": null
+        }
+      },
+      "positive_diagnostic_passed": false,
+      "canonical_admitted": false,
+      "negative_controls": {
+        "sorry": {
+          "proof": "by sorry",
+          "proof_sha256": "0df1dbd6d94d802b213dac2d93c51066ff3142e2ff684825d4924c9c330e69da",
+          "harness_hashes": {
+            "sha256_bytes": "b96a82096330d2c67c92b95c6c539361bffddaff132c3943f3dcb1139db98033",
+            "sha256_lf": "b96a82096330d2c67c92b95c6c539361bffddaff132c3943f3dcb1139db98033"
+          },
+          "run": "view-2-sorry",
+          "outcome": {
+            "status": "rejected",
+            "reason": "unproven"
+          },
+          "expected_rejection_observed": false
+        },
+        "wrong_type": {
+          "proof": "by exact True.intro",
+          "proof_sha256": "e59be2f99ae700cd1b5b08e1d846749e4780e1ad0154cdc8dfcaa629ba3425e6",
+          "harness_hashes": {
+            "sha256_bytes": "bc1146e3c74cb09877f9fdcd7b0e3c84c31a984991bbc13c1069f5c1e8e9ba83",
+            "sha256_lf": "bc1146e3c74cb09877f9fdcd7b0e3c84c31a984991bbc13c1069f5c1e8e9ba83"
+          },
+          "run": "view-2-wrong_type",
+          "outcome": {
+            "status": "rejected",
+            "reason": "unproven"
+          },
+          "expected_rejection_observed": true
+        }
+      }
+    }
+  ],
+  "failures": [
+    {
+      "label": "provider-PrimitiveSemantics",
+      "failure_class": "IMPLEMENTATION_FAILED"
+    },
+    {
+      "label": "provider-RealAmplitudePreparation",
+      "failure_class": "IMPLEMENTATION_FAILED"
+    },
+    {
+      "label": "provider-AdjacentGivens",
+      "failure_class": "IMPLEMENTATION_FAILED"
+    },
+    {
+      "label": "provider-TensorTrainCanonical",
+      "failure_class": "IMPLEMENTATION_FAILED"
+    },
+    {
+      "label": "provider-BlockEncoding",
+      "failure_class": "IMPLEMENTATION_FAILED"
+    }
+  ],
+  "limits": {
+    "lean_memory_mib": 2048,
+    "lean_threads": 1,
+    "wall_seconds": 300,
+    "minimum_free_bytes_before_launch": 8589934592
+  },
+  "limitations": [
+    "Fresh own-source direct providers; transitive library/runtime/native artifacts are inherited, not clean-rebuilt.",
+    "Diagnostic new-context compilation is not an admitted migration/reference or isolated benchmark result.",
+    "No frozen question, core, split, scoring, policy, loader, production source or historical receipt is changed.",
+    "Exact full formal types and transitive axioms do not establish current natural-language/source equivalence.",
+    "No course-v7, scientific root, physical resource, PURIFIED or model-performance claim."
+  ],
+  "frozen_loader_observation": {
+    "rejected": true,
+    "reason": "Frozen v3 input differs: QuantumBlockEncoding/ConcreteSemantics.lean"
+  },
+  "fixed_pack": {
+    "source_hashes": {
+      "sha256_bytes": "f19ece54ef98dda8137ae02fde07c79e3a9642132cda5500e11c120aa466dc0c",
+      "sha256_lf": "f19ece54ef98dda8137ae02fde07c79e3a9642132cda5500e11c120aa466dc0c"
+    },
+    "run": "legacy-fixed-pack",
+    "axioms": {},
+    "expected_roots": [
+      "QuantumComputingBench.ReferenceChecks.addressBoundary",
+      "QuantumComputingBench.ReferenceChecks.addressWidth",
+      "QuantumComputingBench.ReferenceChecks.disjointDemandNotMax",
+      "QuantumComputingBench.ReferenceChecks.flipInvolution",
+      "QuantumComputingBench.ReferenceChecks.halfAngle",
+      "QuantumComputingBench.ReferenceChecks.oracleAbstractGate",
+      "QuantumComputingBench.ReferenceChecks.oracleResourceTuple",
+      "QuantumComputingBench.ReferenceChecks.planeDet",
+      "QuantumComputingBench.ReferenceChecks.resourceWitness",
+      "QuantumComputingBench.ReferenceChecks.ryZero",
+      "QuantumComputingBench.ReferenceChecks.sparseHasZero",
+      "QuantumComputingBench.ReferenceChecks.sparseNonnegative",
+      "QuantumComputingBench.ReferenceChecks.sparseNotStrictlyPositive",
+      "QuantumComputingBench.ReferenceChecks.sparsePositiveMass",
+      "QuantumComputingBench.ReferenceChecks.sparsePrepared",
+      "QuantumComputingBench.ReferenceChecks.zeroSplit"
+    ],
+    "passed": false
+  }
+}
