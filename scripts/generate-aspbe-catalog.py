@@ -22,6 +22,7 @@ STATE_PREP_MODULES = {
     "HermiteSmoothness.lean",
     "RealAmplitudePreparation.lean",
     "HermiteStatePreparation.lean",
+    "LatticeRotationTree.lean",
     "StatePreparationBenchmarksCoreFixed.lean",
     "StatePreparationPrimitiveRoutes.lean",
     "StatePreparationBellRoute.lean",

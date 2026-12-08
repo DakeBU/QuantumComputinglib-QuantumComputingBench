@@ -98,9 +98,21 @@ The optional curriculum placement was withdrawn; the source/atlas/Wiki
 candidate still requires an explicit versioned source association, not a hash
 waiver. Main adopted 4.33.0 in merge `c9f132c4` (PR #86). Ordinary
 production/reader/QA gates remain separate. The canonical source,
-mechanism and Wiki records continue to label the route an obligation until
-actual admission. No declarations are inserted into the generated production
-Lean graph by this experimental package.
+mechanism and Wiki records link the three precision results, but label the
+**costed mass supplier** an obligation. A qualified Lean module contributes
+declaration ownership and imports to the generated catalog; this is not an
+elaborated dependency certificate for the proposed conditional-mass transport.
+
+The first qualified-path replay [stopped at the provider check](../../reports/external-intake/anthropic-lattices/qualified-layout-attempt01/result.json):
+an isolated output directory masked the real provider under the common module
+prefix. The driver now builds the real Lake targets, checks both import paths,
+re-elaborates the exact source and exercises the test consumer. The
+[second replay](../../reports/external-intake/anthropic-lattices/qualified-layout-attempt02/result.json)
+passed, with a nonempty working-tree status recorded during LF materialization.
+A [fresh third replay](../../reports/external-intake/anthropic-lattices/qualified-layout-attempt03/result.json)
+found the proof-input tree clean and checked the same first-column and consumer
+statements. No prior result has been rewritten. Use the original checkout for
+the historical unqualified module identity.
 
 ## Attribution
 

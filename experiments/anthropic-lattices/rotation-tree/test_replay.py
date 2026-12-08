@@ -27,6 +27,11 @@ class ReplayTests(unittest.TestCase):
     def test_plain_ordinary_axioms(self):
         self.assertEqual(len(replay.check_axioms(observations("propext, Classical.choice, Quot.sound"))), 3)
 
+    def test_specific_package_precedes_broader_directory(self):
+        roots = [("fixture", "<repository>"), ("fixture/cache/mathlib", "<pkg>/mathlib")]
+        self.assertEqual(replay.public_text("fixture/cache/mathlib/Mathlib/X.olean", roots),
+                         "<pkg>/mathlib/Mathlib/X.olean")
+
     def test_actual_universe_annotated_format(self):
         result = replay.check_axioms(observations("propext,\n Classical.choice.{u},\n Quot.sound.{u}"))
         self.assertTrue(all(set(a) == replay.ALLOWED_AXIOMS for a in result.values()))

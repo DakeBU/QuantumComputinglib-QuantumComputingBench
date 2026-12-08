@@ -20,10 +20,13 @@ class ResearchCatalogTests(unittest.TestCase):
     def test_catalog(self):
         atlas.validate_catalog(self.catalog)
 
-    def test_lattice_intake_is_pinned_and_not_promoted(self):
+    def test_lattice_precision_substrate_is_pinned_without_promoting_supplier(self):
         packet = atlas.context_packet(self.catalog, route_id="spw-conditional-mass")
         family = next(f for f in packet["families"] if f["id"] == "family:conditional-mass-preparation")
-        self.assertEqual(family["lean_refs"], [])
+        expected = ["QuantumBlockEncoding.LatticeRotationTree." + name for name in
+                    ("firstColumn_error_sq_le", "rotationTree_tableAngles", "normalized_target_error_sq_le")]
+        self.assertEqual(family["lean_refs"], expected)
+        self.assertEqual(packet["routes"][0]["lean_refs"], expected)
         self.assertEqual(family["technical_card"]["lean_status"], "obligation")
         self.assertEqual(family["technical_card"]["lean_decl"], [])
         self.assertIn("/4", family["formula"])

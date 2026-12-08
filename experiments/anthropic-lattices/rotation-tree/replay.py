@@ -73,6 +73,11 @@ def main() -> int:
     packages = deps / ".lake" / "packages"
     replacements = [(str(ROOT), "<repository>"), (str(deps), "<dependency-checkout>"),
                     (str(packages.resolve()), "<dependency-checkout>/.lake/packages")]
+    # A checkout can also have an ordinary packages/ with individual package links.
+    # Lean can print the resolved dependency path rather than the link spelling.
+    if packages.is_dir():
+        replacements.extend((str(p.resolve()), "<dependency-checkout>/.lake/packages/" + p.name)
+                            for p in packages.iterdir() if p.is_dir() and p != p.resolve())
     logs, commands = [], []
     report = {"schema_version": 2, "status": "RUNNING", "admission": "FOCUSED_ONLY",
               "scope": "actual circuit tree precision and existing table-preparation consumer only",

@@ -11874,6 +11874,80 @@ Source: [QuantumBlockEncoding/HermiteTransferCores.lean:82](../../../../library/
 Source: [QuantumBlockEncoding/HermiteTransferCores.lean:88](../../../../library/modules/hermitetransfercores/#decl-quantumblockencoding-hermitetransfercores-source-transfer-dimension). A commit-pinned external link is added by the publication build when the source exists at the published ref.
 :::
 
+# QuantumBlockEncoding/LatticeRotationTree.lean
+
+5 explicit public declarations, in source order.
+
+:::definition "QuantumBlockEncoding.LatticeRotationTree.rotationTree" (lean := "QuantumBlockEncoding.LatticeRotationTree.rotationTree")
+*Plain-English reading.* This definition gives the library's named construction or computation for “rotation tree”. Same chronological, low-bit-first tree as the existing table preparation, but its exact logical conditional angles are supplied explicitly.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Same chronological, low-bit-first tree as the existing table preparation, but its exact logical conditional angles are supplied explicitly.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/LatticeRotationTree.lean:25](../../../../library/modules/latticerotationtree/#decl-quantumblockencoding-latticerotationtree-rotationtree). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le" (lean := "QuantumBlockEncoding.LatticeRotationTree.firstColumn_error_sq_le")
+*Plain-English reading.* Lean checks the proposition indexed as “first column error sq le”; the hypotheses and conclusion in the code panel fix its exact scope. Squared Euclidean error of the ACTUAL compiled first columns.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Squared Euclidean error of the ACTUAL compiled first columns. The input bound is on logical conditional RY angles, before exact UCRY decomposition; this is not an arbitrary physical-gate rounding or whole-operator bound.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/LatticeRotationTree.lean:147](../../../../library/modules/latticerotationtree/#decl-quantumblockencoding-latticerotationtree-firstcolumn-error-sq-le). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.LatticeRotationTree.tableAngles" (lean := "QuantumBlockEncoding.LatticeRotationTree.tableAngles")
+*Plain-English reading.* This definition gives the library's named construction or computation for “table angles”. The existing table preparer's split angles, with zero only at unused levels outside the requested width.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* The existing table preparer's split angles, with zero only at unused levels outside the requested width. No table evaluation cost is asserted.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/LatticeRotationTree.lean:157](../../../../library/modules/latticerotationtree/#decl-quantumblockencoding-latticerotationtree-tableangles). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.LatticeRotationTree.rotationTree_tableAngles" (lean := "QuantumBlockEncoding.LatticeRotationTree.rotationTree_tableAngles")
+*Plain-English reading.* Lean checks the proposition indexed as “rotation tree table angles”; the hypotheses and conclusion in the code panel fix its exact scope. A real existing consumer: this is precisely the original table circuit, not an unrelated recurrence with a similar name.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* A real existing consumer: this is precisely the original table circuit, not an unrelated recurrence with a similar name. Its exponential gate count is unchanged.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/LatticeRotationTree.lean:177](../../../../library/modules/latticerotationtree/#decl-quantumblockencoding-latticerotationtree-rotationtree-tableangles). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.LatticeRotationTree.normalized_target_error_sq_le" (lean := "QuantumBlockEncoding.LatticeRotationTree.normalized_target_error_sq_le")
+*Plain-English reading.* Lean checks the proposition indexed as “normalized target error sq le”; the hypotheses and conclusion in the code panel fix its exact scope. Conditional logical-angle approximation of the actual normalized target in the existing real-amplitude preparer.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Conditional logical-angle approximation of the actual normalized target in the existing real-amplitude preparer. This preserves the existing mass and nonnegative-table premises; no polynomial-time mass or angle supplier is added.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/LatticeRotationTree.lean:197](../../../../library/modules/latticerotationtree/#decl-quantumblockencoding-latticerotationtree-normalized-target-error-sq-le). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
 # QuantumBlockEncoding/RealAmplitudePreparation.lean
 
 41 explicit public declarations, in source order.

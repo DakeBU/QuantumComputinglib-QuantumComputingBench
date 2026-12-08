@@ -10,6 +10,8 @@ DOWNLOADS = {
     "Apache-2.0.txt": "LICENSES/Apache-2.0.txt",
     "NOTICE.md": "NOTICE.md",
     "Third-party-notices.md": "LICENSES/THIRD-PARTY-NOTICES.md",
+    "Anthropic-lattices-LICENSE.txt": "research-wiki/external-lean-libraries/anthropic-lattices/LICENSE",
+    "Anthropic-lattices-NOTICE.txt": "research-wiki/external-lean-libraries/anthropic-lattices/NOTICE",
     "MathJax-LICENSE.txt": "website/static/vendor/mathjax@3.2.2/LICENSE",
 }
 

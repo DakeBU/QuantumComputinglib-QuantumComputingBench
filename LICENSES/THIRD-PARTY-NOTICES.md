@@ -19,7 +19,7 @@ that specify it, not to relicense this project, references or other materials.
 
 ## Anthropic lattices adaptation
 
-The isolated proof adaptation in `experiments/anthropic-lattices/rotation-tree/`
+The proof adaptation in `QuantumBlockEncoding/LatticeRotationTree.lean`
 uses the angle-error mechanism from `anthropics/formal-math`, `lattices/`,
 commit `487d55985d80f85f6b749248c513ec43eae38336`.
 Copyright 2026 Anthropic, PBC; Apache-2.0. The exact upstream LICENSE and NOTICE
