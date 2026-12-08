@@ -33,6 +33,12 @@ do not make arbitrary amplitude tables efficient. An upstream Gaussian
 statement with `for every input, there exists a unit phase` is not yet a
 phase-clean coherent family supplier for PREPARE–SELECT.
 
+In particular, A.11 fixes the target phase with an extra smoothing error;
+Lemma 34.2 removes that term but allows a different phase on each input.
+The [source-first comparison](../../../reviews/external-intake/anthropic-lattices/deferred-routes-01.md)
+links the two definitions and their named proofs, and distinguishes them
+from fixed-point amplification, the word RAM and the paper endpoints.
+
 ## Evidence and toolchain boundaries
 
 The [source manifest](source-manifest.json) is generated from exact Git blobs.
