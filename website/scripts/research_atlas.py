@@ -31,7 +31,8 @@ FILES = {"sources": "sources.json", "atlas": "atlas.json", "wiki": "state-prepar
 VIEWS = (("Mathematical methods", "mathematical-methods/"),
          ("Functor Hypergraph", "functor-hypergraph/"),
          ("StatePreparationWiki", "state-preparation-wiki/"),
-         ("Current Progress", "progress/"))
+         ("Current Progress", "progress/"),
+         ("Research frontiers", "frontiers/"))
 ID = re.compile(r"[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$|[a-z][a-z0-9-]*$")
 SOURCE_STATES = {"primary-metadata-checked", "primary-text-checked", "primary-source-unavailable"}
 TECHNICAL_STATES = {"paper-cited", "classic-unformalized", "contract-only", "obligation", "formalized"}
@@ -651,13 +652,15 @@ def publish(root: Path) -> dict[str, Any]:
     graph_page = root / "lean-graph/index.html"
     text = graph_page.read_text(encoding="utf-8")
     text = re.sub(r"<!-- research-lens:start -->.*?<!-- research-lens:end -->", "", text, flags=re.S)
-    lens = '<!-- research-lens:start --><section class="ra-section" id="mathematical-structure-lens"><p class="eyebrow">Three views, one set of Lean identities</p><h2>From dependencies to mathematical ideas</h2><div class="ra-grid">' + "".join(f'<article class="ra-card"><h3><a href="../{route}index.html">{esc(title)}</a></h3><p>' + desc + '</p></article>' for (title, route), desc in zip(VIEWS, ("Search reusable mechanisms by structural assumptions.", "Inspect typed AND transports and hypothesis/failure maps.", "Freeze research targets and compare bounds in the same model.", "See exact textbook residuals and the next acceptance target."))) + '</div><p class="ra-warning">The graph below still records generated module imports and declaration ownership, not elaborated theorem dependencies. The new atlas is a curated lens, not a replacement proof graph.</p></section><!-- research-lens:end -->'
+    lens = '<!-- research-lens:start --><section class="ra-section" id="mathematical-structure-lens"><p class="eyebrow">Multiple views, one set of Lean identities</p><h2>From dependencies to mathematical ideas</h2><div class="ra-grid">' + "".join(f'<article class="ra-card"><h3><a href="../{route}index.html">{esc(title)}</a></h3><p>' + desc + '</p></article>' for (title, route), desc in zip(VIEWS, ("Search reusable mechanisms by structural assumptions.", "Inspect typed AND transports and hypothesis/failure maps.", "Freeze research targets and compare bounds in the same model.", "See exact textbook residuals and the next acceptance target.", "Compare fixed-model costs, open questions and planned chapters."))) + '</div><p class="ra-warning">The graph below still records generated module imports and declaration ownership, not elaborated theorem dependencies. The new atlas is a curated lens, not a replacement proof graph.</p></section><!-- research-lens:end -->'
     text = text.replace('<main id="main-content">', '<main id="main-content">' + lens, 1)
     if "research-atlas.css" not in text:
         text = text.replace('</head>', '<link rel="stylesheet" href="../static/research-atlas.css"></head>', 1)
     if "research-focus.js" not in text:
         text = text.replace("</body>", '<script src="../static/research-focus.js" defer></script></body>', 1)
     graph_page.write_text(text, encoding="utf-8")
+    from website.scripts import quantum_frontier
+    additions.append(quantum_frontier.publish(root, displayed_catalog, declarations, graph_ids, report, context))
     patch_navigation(root)
     for name, value in (("progress.json", progress), ("contributions.json", {"schema_version": 1, "contributions": deltas})):
         (data_dir / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -728,11 +731,13 @@ def check_rotation_lesson_pages(root: Path) -> None:
 
 
 def check_published(root: Path) -> None:
+    from website.scripts import quantum_frontier
     catalog = load_catalog()
     expected = public_catalog(catalog)
     for name, filename in FILES.items():
         if read_json(root / "data/research" / filename) != expected[name]:
             raise ValueError("published research catalog differs from its declared display projection: " + filename)
+    quantum_frontier.check(root, expected)
     for _, route in VIEWS:
         path = root / route / "index.html"
         if not path.is_file() or not all(marker in path.read_text(encoding="utf-8") for marker in ('class="site-sidebar"', 'data-taxonomy-nav="papers"', 'data-taxonomy-nav="example-cases"')):

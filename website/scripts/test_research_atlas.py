@@ -483,6 +483,77 @@ class PublicCatalogProjectionTests(unittest.TestCase):
                     atlas.check_published(root)
 
 
+class QuantumFrontierTests(unittest.TestCase):
+    def setUp(self):
+        from website.scripts import quantum_frontier as q
+        self.q = q
+        self.catalog = atlas.public_catalog(atlas.load_catalog())
+        self.parts = q.load(q.WEB / "curriculum-parts.json")["parts"]
+        self.cases = [
+            dict(slug=key, shortTitle="Example", status="certified", kind=kind, problem="Example",
+                 summary="Result", limitations="Limits", semanticTier="Exact", contract="Contract",
+                 leanAnchors=["Example.proof"], evolution=dict(stages=[
+                     dict(name="Unscored", score=None), dict(name="A", score=[10, 9, 2, 1]),
+                     dict(name="B", score=[5, 5, 3, 0])]))
+            for key, kind in [(q.ROBIN, "operatorBlockEncoding"), (q.HERMITE, "statePreparation")]]
+        refs = {name for r in self.catalog["wiki"]["routes"] for name in r["lean_refs"]}
+        refs.update(name
+                    for f in self.catalog["atlas"]["families"] if "reference_example" in f
+                    for name in f["reference_example"]["declarations"])
+        self.names = refs | {"Example.proof"}
+        self.graph = {"declaration:" + name for name in self.names}
+
+    def project(self):
+        return self.q.project(self.cases, self.catalog, self.parts, "abc", self.names, self.graph)
+
+    def test_stage_selection_and_distinct_evidence(self):
+        data = self.project()
+        items = {r["id"]: r for r in data["records"]}
+        self.assertEqual([s["name"] for s in data["comparison"]["stages"]], ["A", "B"])
+        self.assertIn("width:50.000%", self.q.comparison(data))
+        self.assertEqual(items["qsc-block-encoding"]["status"], "Partial route")
+        self.assertTrue(items["qsc-block-encoding"]["path"].endswith("#qsc-block-encoding"))
+        self.assertEqual(items[self.q.CDF]["kind"], "question")
+        self.assertIn("QuantumBlockEncoding.LatticeCDF.ideal_firstColumn", items[self.q.CDF]["lean"])
+        self.assertNotIn("lowerStatus", items[self.q.HERMITE])
+
+    def test_fail_closed_on_unbound_graph_and_mixed_models(self):
+        self.graph.remove("declaration:Example.proof")
+        with self.assertRaisesRegex(ValueError, "Unresolved frontier"):
+            self.project()
+        self.graph.add("declaration:Example.proof")
+        self.catalog["wiki"]["routes"][0]["lower_bound"]["comparison_key"] = "different"
+        with self.assertRaisesRegex(ValueError, "comparison key"):
+            self.project()
+
+    def test_fail_closed_on_duplicate_or_unscored_comparison(self):
+        self.cases.append(self.cases[0])
+        with self.assertRaisesRegex(ValueError, "identity"):
+            self.project()
+        self.cases.pop()
+        self.cases[0]["evolution"]["stages"].pop()
+        with self.assertRaisesRegex(ValueError, "resource tuples"):
+            self.project()
+
+    def test_only_the_correct_declaration_is_expanded(self):
+        q = self.q
+        note = "Unused levels default to zero; used levels take the split angle, which may also be zero."
+        decl = {q.ANGLE: dict(source="QuantumBlockEncoding/LatticeRotationTree.lean", fullName=q.ANGLE,
+                              plainEnglish="Short.", technicalNote=note)}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "library/modules/latticerotationtree/index.html"
+            path.parent.mkdir(parents=True)
+            article = f'<article class="module-declaration" id="{q.site.declaration_anchor(q.ANGLE)}">'
+            path.write_text("<p>Short.</p>" + article + "<p>Short.</p></article>", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                q.complete_angle_note(root, decl, check=True)
+            q.complete_angle_note(root, decl)
+            q.complete_angle_note(root, decl)
+            q.complete_angle_note(root, decl, check=True)
+            self.assertEqual(path.read_text(encoding="utf-8"), "<p>Short.</p>" + article + f"<p>{note}</p></article>")
+
+
 class PublicationBindingTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
