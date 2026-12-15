@@ -8544,3 +8544,5 @@ block-encoding formalization lifecycle.
 | 2026-10-19 14:47:23 | qbe.py trial-log | `runs\trials.jsonl` | trial | Logged c398-reviewed-observer-parser-checkpoint-20261019 |
 | 2026-10-23 12:02:41 | qbe.py trial-log | `runs\trials.jsonl` | trial | Logged measurement-c401-20261023 |
 | 2026-10-23 13:20:03 | qbe.py trial-log | `runs\trials.jsonl` | trial | Logged QBE-LIB-MEASUREMENT-C409-20261023 |
+| 2026-12-16 00:09:48 | qbe.py init | `QBE.md` | init | Initialized QBE workflow files |
+| 2026-12-16 00:09:48 | qbe.py trial-log | `runs\trials.jsonl` | trial | Logged cdf-one-bit-v1-923a4142 |

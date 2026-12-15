@@ -88,3 +88,23 @@ in the proof. Full library/website admission is separate.
 The neutral labels Q17 and B0 replace the local experiment and comparator
 names. A future production module needs a new binding and reviews; this
 experiment does not change the official graph, curriculum status or QA split.
+
+## Recorded handoff
+
+Trial `cdf-one-bit-v1-923a4142`, code `923a4142889c565d7db6629649ab4c9c4fdc5e98`:
+the focused Lean 4.33.0 replay passed. All four roots reported only
+`propext`, `Classical.choice` and `Quot.sound`; the fresh trace matched
+[the finite screen](Screen.md), including the four negative controls.
+The nonzero-input scope probe also passed. These are not a library-wide
+gate. The original column and gate list are retained as comparator.
+
+Direction: replace full prefix control with the previous wire, under the
+specific law above. One independent finite-screen worker tested export and
+phase, distinct from the symbolic work. Three different audit roles covered
+topology, blind decoding and source-first comparison. Process memory:
+`QBE-PM-LOW-TOKEN-CONTROL-PLANE`, `QBE-PM-VERIFIER-SEMANTIC-LEVEL`,
+`QBE-PM-DENSE-CHECK-SMALL-INSTANCE`, `QBE-NK-QISKIT-ENV-PREFLIGHT`.
+Failure class for the stated target: NONE. An unrestricted unitary substitution
+is not supported. No competing fast route, performance ablation or per-worker
+token counts. Next: production binding and reader review, then a separate
+costed finite-alphabet refinement. Purification pending.
