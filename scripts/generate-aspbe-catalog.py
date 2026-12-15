@@ -24,6 +24,7 @@ STATE_PREP_MODULES = {
     "HermiteStatePreparation.lean",
     "LatticeRotationTree.lean",
     "LatticeCDF.lean",
+    "OneBitSupplier.lean",
     "StatePreparationBenchmarksCoreFixed.lean",
     "StatePreparationPrimitiveRoutes.lean",
     "StatePreparationBellRoute.lean",

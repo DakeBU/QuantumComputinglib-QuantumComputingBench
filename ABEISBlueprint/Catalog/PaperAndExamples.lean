@@ -12022,6 +12022,150 @@ Source: [QuantumBlockEncoding/LatticeRotationTree.lean:177](../../../../library/
 Source: [QuantumBlockEncoding/LatticeRotationTree.lean:197](../../../../library/modules/latticerotationtree/#decl-quantumblockencoding-latticerotationtree-normalized-target-error-sq-le). A commit-pinned external link is added by the publication build when the source exists at the published ref.
 :::
 
+# QuantumBlockEncoding/OneBitSupplier.lean
+
+10 explicit public declarations, in source order.
+
+:::definition "QuantumBlockEncoding.OneBitSupplier.window" (lean := "QuantumBlockEncoding.OneBitSupplier.window")
+*Plain-English reading.* This definition gives the library's named construction or computation for “window”. Integer endpoints of prefix r with denominator 2^b, including empty intervals.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Integer endpoints of prefix r with denominator 2^b, including empty intervals.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:21](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-window). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.OneBitSupplier.cdf" (lean := "QuantumBlockEncoding.OneBitSupplier.cdf")
+*Plain-English reading.* This definition gives the library's named construction or computation for “cdf”. Mass strictly before index r; the function stays at one beyond the last word.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Mass strictly before index r; the function stays at one beyond the last word.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:30](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-cdf). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.OneBitSupplier.stage" (lean := "QuantumBlockEncoding.OneBitSupplier.stage")
+*Plain-English reading.* This definition gives the library's named construction or computation for “stage”. On a fresh zero bit, split evenly after zero and write zero after one.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* On a fresh zero bit, split evenly after zero and write zero after one. The first bit splits evenly.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:33](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-stage). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.OneBitSupplier.chronological" (lean := "QuantumBlockEncoding.OneBitSupplier.chronological")
+*Plain-English reading.* This definition gives the library's named construction or computation for “chronological”. Build the primitive list in time order, before assigning public wire numbers.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Build the primitive list in time order, before assigning public wire numbers.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:41](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-chronological). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.OneBitSupplier.circuit" (lean := "QuantumBlockEncoding.OneBitSupplier.circuit")
+*Plain-English reading.* This definition gives the library's named construction or computation for “circuit”. Emit the first bit on the highest wire and use only adjacent controls.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Emit the first bit on the highest wire and use only adjacent controls. Wire relabeling adds no gates.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:46](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-circuit). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.OneBitSupplier.window_ok" (lean := "QuantumBlockEncoding.OneBitSupplier.window_ok")
+*Plain-English reading.* Lean checks the proposition indexed as “window ok”; the hypotheses and conclusion in the code panel fix its exact scope. Endpoints fit in g+1 bits and each right endpoint is the next left endpoint.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Endpoints fit in g+1 bits and each right endpoint is the next left endpoint.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:62](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-window-ok). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.OneBitSupplier.cdf_ok" (lean := "QuantumBlockEncoding.OneBitSupplier.cdf_ok")
+*Plain-English reading.* Lean checks the proposition indexed as “cdf ok”; the hypotheses and conclusion in the code panel fix its exact scope. The integer rule yields a nondecreasing rational cumulative weight with total mass one.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* The integer rule yields a nondecreasing rational cumulative weight with total mass one.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:91](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-cdf-ok). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.OneBitSupplier.child_law" (lean := "QuantumBlockEncoding.OneBitSupplier.child_law")
+*Plain-English reading.* Lean checks the proposition indexed as “child law”; the hypotheses and conclusion in the code panel fix its exact scope. Normalized weights transform without dividing by the parent.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Normalized weights transform without dividing by the parent. The zero-mass case therefore requires no positivity assumption.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:100](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-child-law). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.OneBitSupplier.resources" (lean := "QuantumBlockEncoding.OneBitSupplier.resources")
+*Plain-English reading.* Lean checks the proposition indexed as “resources”; the hypotheses and conclusion in the code panel fix its exact scope. Count all logical RY and CX gates and bound scheduled depth, including the empty circuit at width zero.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Count all logical RY and CX gates and bound scheduled depth, including the empty circuit at width zero.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:139](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-resources). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.OneBitSupplier.column" (lean := "QuantumBlockEncoding.OneBitSupplier.column")
+*Plain-English reading.* Lean checks the proposition indexed as “column”; the hypotheses and conclusion in the code panel fix its exact scope. On zero input the complex amplitudes are the nonnegative square roots of the masses.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* On zero input the complex amplitudes are the nonnegative square roots of the masses. They match the full CDF reference on this input only.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/OneBitSupplier.lean:239](../../../../library/modules/onebitsupplier/#decl-quantumblockencoding-onebitsupplier-column). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
 # QuantumBlockEncoding/RealAmplitudePreparation.lean
 
 41 explicit public declarations, in source order.
