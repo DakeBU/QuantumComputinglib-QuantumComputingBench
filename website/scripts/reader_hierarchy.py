@@ -54,12 +54,16 @@ DEMO = r'''<section class="content-section home-demo" id="see-it-in-action">
   </div>
 </section>'''
 CURATED_NEWS = r'''<section class="content-section" id="news">
-  <div class="section-heading"><h2>News</h2></div>
+  <div class="section-heading"><h2>News</h2>
+    <p><time datetime="2026-12-15">15 Dec 2026</time> · New in Quantum research frontiers:
+    <a href="frontiers/index.html#spw-conditional-mass">Why does this exact CDF circuit use exponentially many gates?</a>
+    Explore the Lean proof, the circuit replay and the open question.</p>
+  </div>
   <ol class="milestone-list">
-    <li><time datetime="2026-12-15">15 Dec 2026</time><p><a href="frontiers/index.html">Quantum research frontiers</a> connects circuit comparisons and open questions to their Lean statements, test cases and next steps.</p></li>
     <li><time datetime="2026-11-24">24 Nov 2026</time><p><a href="quantumcomputingbench/run/course-v7/index.html">Lean course v7</a> adds circuit-foundation tasks, reaching 29 shared cores with separate train references and task specifications.</p></li>
     <li><time datetime="2026-10-21">21 Oct 2026</time><p><a href="https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/tree/main/benchmarks/quantumcomputingbench">QuantumComputingBench starts</a>, a graph-grounded benchmark for specialized mathematical models.</p></li>
     <li><time datetime="2026-09-10">10 Sep 2026</time><p><a href="example-cases/hermite-smooth-state-preparation/index.html">Smooth-state preparation</a>: a linear logical gate bound for fixed degree under exact-real assumptions; finite-bit compilation remains open.</p></li>
+    <li><time datetime="2026-08-14">14 Aug 2026</time><p><a href="case-studies/robin/index.html">Robin block encoding</a>: an audited branch reduces \(T^{\dagger 3}\) gates from 49 to 30 and CNOTs from 52 to 32 under the same register contract.</p></li>
   </ol>
   <p><a href="https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/blob/main/PROJECT_GUIDE.md">Full project history and technical guide</a></p>
 </section>'''
