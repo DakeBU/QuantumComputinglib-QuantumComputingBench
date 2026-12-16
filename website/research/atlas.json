@@ -18,6 +18,10 @@
     {
       "id": "family:conditional-mass-preparation",
       "label": "Conditional masses and robust rotation trees",
+      "reference_example": {
+        "label": "Worked example: prepare a state from cumulative weights and count its gates",
+        "declarations": ["QuantumBlockEncoding.LatticeCDF.ideal_firstColumn", "QuantumBlockEncoding.LatticeCDF.reference_gate_counts"]
+      },
       "domains": ["concept:probability", "concept:state-preparation", "concept:complexity"],
       "tags": ["Anthropic", "lattices", "Grover-Rudolph", "CDF", "conditional mass", "angle error", "tree depth"],
       "question": "How accurate must the logical angles be, and who computes them?",
@@ -31,12 +35,12 @@
       "technical_card": {
         "id": "tl-conditional-mass-preparation",
         "source_ids": ["anthropic-lattices-2026"],
-        "statement": "Supplier obligation: compute conditional RY angles for every low-bit prefix coherently and with clean workspace. For n > 0, target vector distance epsilon permits uniform logical-angle error 2 epsilon / sqrt(n) in the exact tree. This precision allocation does not supply those angles.",
+        "statement": "Open supplier: compute the conditional RY angle coherently for every logical prefix and return the workspace to zero. The native tree appends low wires first; the CDF circuit reverses their placement, so each contiguous window is addressed by the most significant public bits. For n > 0 a uniform logical-angle error of at most 2 epsilon / sqrt(n) suffices for vector distance epsilon. This bound does not compute the angles.",
         "lean_decl": [],
         "lean_status": "obligation",
         "used_by": ["spw-conditional-mass"],
         "dependencies": ["family:matrix-contract", "family:state-action", "family:charged-access"],
-        "next_action": "Choose a structured mass representation. Prove its low-prefix sums or a bit-order bridge and handle zero-parent branches. Cost the reversible evaluation, controlled rotation and uncomputation. Use the linked tree declarations only for the ideal-state comparison.",
+        "next_action": "Use QuantumBlockEncoding.LatticeCDF.ideal_firstColumn for the normalized target and QuantumBlockEncoding.LatticeCDF.reference_gate_counts for the enumerating baseline (2^g - 1 RY gates). Replay the two signed three-wire examples with experiments/anthropic-lattices/cdf-ideal/executable/check_reviewed_qasm3.py on the corrected source; experiments/anthropic-lattices/cdf-ideal/executable/check_qasm3.py is for the earlier frozen source. Then replace enumeration for a structured family and charge reversible child-mass evaluation, finite-precision rotation and uncomputation. A finite replay does not close this obligation.",
         "tags": ["conditional mass", "tree-depth error", "half-angle", "source adaptation"],
         "failure_modes": ["Omitting the standard RY factor of one half, hence the squared-error factor of one quarter.", "Treating logical predecomposition angle error as arbitrary postdecomposition physical gate error.", "Treating polynomial evaluation of individual weights as polynomial computation of all conditional sums.", "Using input-dependent global phases as a phase-clean coherent family.", "Turning external Solution imports or Challenge placeholders into local proof memory."]
       }

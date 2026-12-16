@@ -10,6 +10,7 @@ QuantumComputinglib explains quantum constructions, formalizes their mathematics
 
 | | What you will find |
 | --- | --- |
+| [Quantum research frontiers](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/frontiers/) | Compare circuit costs under a fixed contract, inspect Lean evidence, and download open research tasks. The [machine-readable index](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/data/research/frontiers.json) identifies its source commit. |
 | [Lean libs & textbooks](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/library/) | Search declarations, or [read the mathematics](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/learning/). |
 | [Lean Graph](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/lean-graph/) | Inspect library structure and formal proof dependencies where verified. |
 | [Functor Hypergraph](https://dakebu.github.io/QuantumComputinglib-QuantumComputingBench/functor-hypergraph/) | See how mathematical mechanisms can be combined, with their required assumptions. |

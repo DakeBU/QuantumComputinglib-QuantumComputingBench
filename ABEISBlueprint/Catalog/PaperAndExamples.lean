@@ -11874,6 +11874,80 @@ Source: [QuantumBlockEncoding/HermiteTransferCores.lean:82](../../../../library/
 Source: [QuantumBlockEncoding/HermiteTransferCores.lean:88](../../../../library/modules/hermitetransfercores/#decl-quantumblockencoding-hermitetransfercores-source-transfer-dimension). A commit-pinned external link is added by the publication build when the source exists at the published ref.
 :::
 
+# QuantumBlockEncoding/LatticeCDF.lean
+
+5 explicit public declarations, in source order.
+
+:::definition "QuantumBlockEncoding.LatticeCDF.intervalMass" (lean := "QuantumBlockEncoding.LatticeCDF.intervalMass")
+*Plain-English reading.* This definition gives the library's named construction or computation for “interval mass”. Weight in window number 'r' of length '2^d', by subtracting endpoints.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Weight in window number 'r' of length '2^d', by subtracting endpoints.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/LatticeCDF.lean:21](../../../../library/modules/latticecdf/#decl-quantumblockencoding-latticecdf-intervalmass). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.LatticeCDF.angles" (lean := "QuantumBlockEncoding.LatticeCDF.angles")
+*Plain-English reading.* This definition gives the library's named construction or computation for “angles”. Logical standard-RY angle at a chronological prefix; only layers below the width are used.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Logical standard-RY angle at a chronological prefix; only layers below the width are used.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/LatticeCDF.lean:25](../../../../library/modules/latticecdf/#decl-quantumblockencoding-latticecdf-angles). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::definition "QuantumBlockEncoding.LatticeCDF.circuit" (lean := "QuantumBlockEncoding.LatticeCDF.circuit")
+*Plain-English reading.* This definition gives the library's named construction or computation for “circuit”. The actual primitive list with the highest public wire decided first.
+
+*Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* The actual primitive list with the highest public wire decided first.
+
+*Declaration kind.* def.
+
+Source: [QuantumBlockEncoding/LatticeCDF.lean:32](../../../../library/modules/latticecdf/#decl-quantumblockencoding-latticecdf-circuit). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.LatticeCDF.ideal_firstColumn" (lean := "QuantumBlockEncoding.LatticeCDF.ideal_firstColumn")
+*Plain-English reading.* Lean checks the proposition indexed as “ideal first column”; the hypotheses and conclusion in the code panel fix its exact scope. Exact all-zero-input column of the placed ideal CDF circuit.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* Exact all-zero-input column of the placed ideal CDF circuit.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/LatticeCDF.lean:121](../../../../library/modules/latticecdf/#decl-quantumblockencoding-latticecdf-ideal-firstcolumn). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
+:::theorem "QuantumBlockEncoding.LatticeCDF.reference_gate_counts" (lean := "QuantumBlockEncoding.LatticeCDF.reference_gate_counts")
+*Plain-English reading.* Lean checks the proposition indexed as “reference gate counts”; the hypotheses and conclusion in the code panel fix its exact scope. The freely placed reference emitter retains its full RY/CX list.
+
+*Formal status.* Compiled theorem in the default ASPBE import surface; the displayed Lean signature is the authoritative claim.
+
+*Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
+
+*Technical source note.* The freely placed reference emitter retains its full RY/CX list.
+
+*Declaration kind.* theorem.
+
+Source: [QuantumBlockEncoding/LatticeCDF.lean:146](../../../../library/modules/latticecdf/#decl-quantumblockencoding-latticecdf-reference-gate-counts). A commit-pinned external link is added by the publication build when the source exists at the published ref.
+:::
+
 # QuantumBlockEncoding/LatticeRotationTree.lean
 
 5 explicit public declarations, in source order.
@@ -11907,13 +11981,13 @@ Source: [QuantumBlockEncoding/LatticeRotationTree.lean:147](../../../../library/
 :::
 
 :::definition "QuantumBlockEncoding.LatticeRotationTree.tableAngles" (lean := "QuantumBlockEncoding.LatticeRotationTree.tableAngles")
-*Plain-English reading.* This definition gives the library's named construction or computation for “table angles”. The existing table preparer's split angles, with zero only at unused levels outside the requested width.
+*Plain-English reading.* This definition gives the library's named construction or computation for “table angles”. The existing table preparer's split angles.
 
 *Formal status.* Compiled declaration in the default ASPBE import surface; its kind and displayed Lean type determine how it may be used.
 
 *Why it is in this chapter.* Paper-facing backend models, source-specific Hermite constructions, and concrete State Preparation / Robin example artifacts.
 
-*Technical source note.* The existing table preparer's split angles, with zero only at unused levels outside the requested width. No table evaluation cost is asserted.
+*Technical source note.* The existing table preparer's split angles. Unused levels default to zero; used levels take the split angle, which may also be zero. No table evaluation cost is asserted.
 
 *Declaration kind.* def.
 

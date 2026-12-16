@@ -34,6 +34,11 @@ GRAPH_LINKS = '''<div class="home-graph-links" data-home-entry-grid aria-label="
   <a href="quantumcomputingbench/index.html" data-home-entry="bench"><strong>QuantumComputingBench</strong>
     <span>Practice, train and evaluate quantum mathematics, Lean and graph reasoning.</span></a>
 </div>'''
+FRONTIER = '''<a class="qf-home" href="frontiers/index.html">
+  <span class="qf-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span><strong>Quantum research frontiers</strong>
+  <span>Compare circuit costs, inspect proof limits and find an open problem.</span></span>
+  <b aria-hidden="true">→</b></a>'''
 HERO_ACTIONS = '''<div class="hero-actions home-quick-links">
   <a href="library/index.html">Search Lean declarations</a>
   <a href="learning/index.html#start-here">New to quantum computing?</a>
@@ -49,7 +54,11 @@ DEMO = r'''<section class="content-section home-demo" id="see-it-in-action">
   </div>
 </section>'''
 CURATED_NEWS = r'''<section class="content-section" id="news">
-  <div class="section-heading"><h2>News</h2></div>
+  <div class="section-heading"><h2>News</h2>
+    <p><time datetime="2026-12-15">15 Dec 2026</time> · New in Quantum research frontiers:
+    <a href="frontiers/index.html#spw-conditional-mass">Why does this exact CDF circuit use exponentially many gates?</a>
+    Explore the Lean proof, the circuit replay and the open question.</p>
+  </div>
   <ol class="milestone-list">
     <li><time datetime="2026-11-24">24 Nov 2026</time><p><a href="quantumcomputingbench/run/course-v7/index.html">Lean course v7</a> adds circuit-foundation tasks, reaching 29 shared cores with separate train references and task specifications.</p></li>
     <li><time datetime="2026-10-21">21 Oct 2026</time><p><a href="https://github.com/DakeBU/QuantumComputinglib-QuantumComputingBench/tree/main/benchmarks/quantumcomputingbench">QuantumComputingBench starts</a>, a graph-grounded benchmark for specialized mathematical models.</p></li>
@@ -192,7 +201,7 @@ def _home_hero(text: str) -> str:
     hero = spans.one(lambda n: n.has_class("home-hero"))
     return _edit(text, [(node.start, node.end, "") for node in folded] + [
         (eyebrow.start, eyebrow.end, '<p class="eyebrow">Open quantum mathematics · Lean · AI evaluation</p>'),
-        (lede.start, lede.end, '<p class="lede">Learn quantum mathematics, inspect checked proofs, and test how well AI understands them.</p>\n' + GRAPH_LINKS),
+        (lede.start, lede.end, '<p class="lede">Learn quantum mathematics, inspect checked proofs, and test how well AI understands them.</p>\n' + GRAPH_LINKS + FRONTIER),
         (actions.start, actions.end, HERO_ACTIONS),
         (hero.close_start, hero.close_start, scope),
     ])
@@ -268,6 +277,7 @@ def transform_page(text: str, current: str) -> str:
     body = _home(original) if current == "index.html" else _learning(original)
     text = text[:main.open_end] + '<div class="reader-entry" ' + MARKER + '>' + body + '</div>' + text[main.close_start:]
     if current == "index.html":
+        text = text.replace("</head>", '<link rel="stylesheet" href="static/quantum-frontier.css">\n</head>', 1)
         spans = Spans(text)
         toc = spans.one(lambda n: n.has_class("toc"))
         text = _edit(text, [(toc.start, toc.end, "")])

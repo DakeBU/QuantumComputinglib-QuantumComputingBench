@@ -116,6 +116,14 @@ the historical unqualified module identity.
 
 ## Attribution
 
+**Next supplier obligation.** The [CDF layout diagnostic](cdf-prefix-layout/README.md)
+tests why contiguous high-bit intervals cannot be fed directly to low-wire
+prefixes, and instantiates the existing operand-renaming and gate-count
+theorems. It is a checked convention test, not an implementation of fast
+CDF evaluation or admission of a second production theorem.
+
+### License
+
 The adapted Lean proof retains Anthropic's Apache-2.0 copyright and prominently
 identifies its local changes. Exact upstream legal texts are retained in
 `research-wiki/external-lean-libraries/anthropic-lattices/`. Other independently

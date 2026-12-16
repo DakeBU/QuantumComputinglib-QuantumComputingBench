@@ -111,7 +111,11 @@ class BenchmarkLaunchTests(unittest.TestCase):
             {"passed": True}, {"shortCommit": "test"},
         )
         news = transform_page(page, 'index.html').split('id="news"', 1)[1].split("</ol>", 1)[0]
-        self.assertLess(news.index("2026-11-24"), news.index("2026-10-21"))
+        self.assertEqual(re.findall(r'<time datetime="([^"]+)"', news), [
+            "2026-12-15", "2026-11-24", "2026-10-21", "2026-09-10", "2026-08-14",
+        ])
+        self.assertIn('href="frontiers/index.html#spw-conditional-mass"', news)
+        self.assertIn('href="case-studies/robin/index.html"', news)
         self.assertEqual(news.count("<li>"), 4)
         self.assertIn("QuantumComputingBench starts", news)
         self.assertIn(

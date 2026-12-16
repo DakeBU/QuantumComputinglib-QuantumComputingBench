@@ -152,8 +152,8 @@ theorem firstColumn_error_sq_le {n : ℕ}
   simpa only [entry_real, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, sq_abs]
     using column_error_sq_le near
 
-/-- The existing table preparer's split angles, with zero only at unused
-levels outside the requested width. No table evaluation cost is asserted. -/
+/-- The existing table preparer's split angles. Unused levels default to zero;
+used levels take the split angle, which may also be zero. No table evaluation cost is asserted. -/
 noncomputable def tableAngles : (n : ℕ) → (PrimitiveBasis n → ℝ) →
     (b : ℕ) → PrimitiveBasis b → ExactAngle
   | 0, _ => fun _ _ => .rational 0
