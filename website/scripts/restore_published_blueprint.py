@@ -40,12 +40,14 @@ class Links(HTMLParser):
 def resource(url: str) -> bytes:
     # Public CDN/TLS interruptions are transport failures, not grounds to skip
     # version, source, size or link validation. Retry the same GET, boundedly.
+    # The Lean 4.33 declaration index and its search page each exceed 200 MB. Keep other limits.
+    limit = 240_000_000 if url in (BLUEPRINT + "xref.json", BLUEPRINT + "find/index.html") else 160_000_000
     for attempt in range(3):
         try:
             with urllib.request.urlopen(url, timeout=90) as response:
                 if not response.geturl().startswith(ORIGIN):
                     raise ValueError('publication redirect left the approved origin')
-                data = response.read(160_000_001)
+                data = response.read(limit + 1)
             break
         except OSError as error:
             if isinstance(error, urllib.error.HTTPError) and error.code not in {429, 500, 502, 503, 504}:
@@ -53,7 +55,7 @@ def resource(url: str) -> bytes:
             if attempt == 2:
                 raise
             time.sleep(attempt + 1)
-    if len(data) > 160_000_000:
+    if len(data) > limit:
         raise ValueError('oversized publication resource')
     return data
 

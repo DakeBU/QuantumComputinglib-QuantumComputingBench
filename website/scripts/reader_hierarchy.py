@@ -40,6 +40,7 @@ FRONTIER = '''<a class="qf-home" href="frontiers/index.html">
   <span>Compare circuit costs, inspect proof limits and find an open problem.</span></span>
   <b aria-hidden="true">→</b></a>'''
 HERO_ACTIONS = '''<div class="hero-actions home-quick-links">
+  <a href="quantumcomputingbench/study/proof-finder/index.html">Find a proof</a>
   <a href="library/index.html">Search Lean declarations</a>
   <a href="learning/index.html#start-here">New to quantum computing?</a>
   <a href="task-builder/index.html">Build a construction</a>

@@ -104,3 +104,45 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+(() => {
+  const input = document.querySelector('#pf-query');
+  if (input) {
+    const choices = [...document.querySelectorAll('[data-pf-query]')];
+    const count = document.querySelector('[data-pf-count]');
+    const terms = text => text.toLowerCase().split(/[^a-z0-9]+/).filter(word =>
+      word && !/^(the|a|an|is|does|how|to|do|i|can|of|in|for|it|what|which|prove)$/.test(word));
+    const search = () => {
+      const words = terms(input.value);
+      choices.forEach(choice => {
+        const haystack = terms(choice.dataset.pfQuery).join('');
+        choice.hidden = !words.every(word => haystack.includes(word));
+      });
+      const n = choices.filter(c => !c.hidden).length;
+      count.textContent = !words.length ? '' : n ? n + (n === 1 ? ' guide' : ' guides') :
+        'No matching guide. Try a shorter phrase or search the full library below.';
+    };
+    input.closest('.pf-search').hidden = false;
+    input.addEventListener('input', search);
+    search();
+  }
+  const path = document.querySelector('[data-pf-path]');
+  if (!path) return;
+  const note = document.querySelector('.pf-next');
+  const checks = [...path.querySelectorAll('[data-pf-check]')];
+  function update() {
+    const missing = checks.filter(check => !check.checked);
+    const step = missing[0]?.closest('.pf-step');
+    note.textContent = step ? (checks.length - missing.length) + ' of ' + checks.length +
+      ' reviewed. Next, ' + step.querySelector('h3 span').textContent.replace(/^\d+\. /, '').toLowerCase() +
+      '. ' + step.querySelector('[data-pf-hint]').textContent :
+      'All steps marked for this reading. Try explaining the argument and testing the boundary case below.';
+    for (const check of checks) {
+      check.hidden = false;
+      check.closest('.pf-step').classList.toggle('pf-checked', check.checked);
+    }
+  }
+  note.hidden = false;
+  path.addEventListener('change', update);
+  update();
+})();

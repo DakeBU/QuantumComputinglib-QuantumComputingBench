@@ -65,7 +65,10 @@ def reader_sources(provider=None):
 def presentation_contract():
     paths = ("website/scripts/qcb_math.py", "website/static/qcb-math.css",
              "website/scripts/qcb_expert.py", "website/static/qcb-expert.css", "website/static/qcb-expert.js",
-             "website/scripts/qcb_benchmark_center.py", "benchmarks/quantumcomputingbench/src/qcb_bench_runtime.py",
+             "website/scripts/qcb_benchmark_center.py", "website/scripts/qcb_api_results.py",
+             "website/scripts/qcb_api_evidence.py", "website/scripts/qcb_proof_finder.py",
+             "benchmarks/quantumcomputingbench/src/qcb_proof_paths.py",
+             "benchmarks/quantumcomputingbench/src/qcb_api_eval.py", "benchmarks/quantumcomputingbench/src/qcb_bench_runtime.py",
              "website/scripts/qcb_navigation.py", "website/static/quantumcomputingbench.css", "website/static/quantumcomputingbench.js",
              "website/scripts/qcb_lean_reader.py", "website/scripts/qcb_lean_qa_reader.py",
              "website/scripts/qcb_linear_circuit_reader.py", "website/scripts/qcb_circuit_basics_reader.py",
@@ -736,11 +739,20 @@ def publish(root, *, provider=None):
 
     write(HUB, "QuantumComputingBench", overview(intro, catalog, native_lean_count, len(course_plan['entries'])),
           "Graph-grounded evaluation of quantum-computing knowledge, mathematical reasoning and Lean proof skills.")
+    from website.scripts import qcb_proof_finder
+    for route, title, description, content in qcb_proof_finder.pages(live_nodes, publication_commit, course_plan):
+        write(route, title, intro(title, description) + content + '</div>', description)
     hierarchy_report = publish_navigation(write, intro, catalog, items, registry, course_plan)
     publish_course(write, intro, course_plan, course_views, course_report)
     diagnostic_report = publish_diagnostics(write, intro, diagnostic_packet, diagnostic_qualification, context["commit"], expert_index)
     expert_report = publish_expert(write, intro, expert_index)
-    benchmark_center = publish_center(write, intro, catalog, registry, context["commit"], runtime_environment, provider=provider)
+    from website.scripts.qcb_api_results import approved_runs
+    from website.scripts.qcb_api_evidence import project as api_evidence_project
+    api_runs = approved_runs(registry)
+    api_evidence = api_evidence_project(registry, expert_index)
+    write_json(data_dir / "api-evidence.json", api_evidence)
+    write_json(data_dir / "api-results.json", {"schema_version": "qcb.api_results.v1", "runs": api_runs})
+    benchmark_center = publish_center(write, intro, catalog, registry, context["commit"], runtime_environment, api_runs, api_evidence, provider=provider)
     from qcb_assessment_bank import public_status as assessment_public_status
     from qcb_assessment_v3 import public_status as assessment_v3_status
     from website.scripts.qcb_assessment_reader import publish_assessment, training_package as assessment_training_package
@@ -816,6 +828,9 @@ def publish(root, *, provider=None):
     for core in catalog["cores"]:
         title = title_of(core["topic"]) + " · Exercise " + core["core_id"].removeprefix("qcb-core-").upper()
         content = core_body(core, items[core["core_id"]], catalog, graph, live_ids, "../../../", context["commit"], expert_index, provider)
+        guide = qcb_proof_finder.core_link(core["core_id"])
+        if guide:
+            content = content.replace('</h1>', '</h1>' + guide, 1)
         extras = [e for e in workbook['entries'] if e['packet']['contribution_type'] == 'existing_core_view' and e['packet']['core_id'] == core['core_id']]
         if extras:
             more = disclosure('Additional mathematical exposition', '<ul>' + ''.join('<li><a href="../../non-lean/workbook/' + e['slot'].lower() + '/index.html">' + esc(e['packet']['title']) + '</a> · same core and split</li>' for e in extras) + '</ul>', 'supplementary')
@@ -996,6 +1011,12 @@ def check_site(root, *, provider=None):
     registry = build_registry() if provider is None else provider.registry()
     if manifest.get("runtime_registry_hash") != registry["registry_hash"]:
         raise ValueError("runtime registry is stale")
+    from website.scripts.qcb_api_results import approved_runs, render_results
+    runs = approved_runs(registry)
+    results_page = (root / HUB / "run/results/index.html").read_text(encoding="utf-8")
+    if (read_json(root / "data/quantumcomputingbench/api-results.json") != {"schema_version": "qcb.api_results.v1", "runs": runs}
+            or manifest["benchmark_center"]["published_api_runs"] != len(runs) or render_results(runs) not in results_page):
+        raise ValueError("API results page differs from inspected public records")
     verify_downloads(root / "data/quantumcomputingbench/runtime", registry)
     from website.scripts.qcb_lean_downloads import check_downloads as check_lean_downloads
     check_lean_downloads(root / 'data/quantumcomputingbench/lean-course', manifest.get('lean_course_downloads'), provider=provider)
@@ -1006,11 +1027,21 @@ def check_site(root, *, provider=None):
     live_ids = {n["id"] for n in read_json(root / "data/lean-graph.json")["nodes"]}
     source_commit = manifest["source_commit"]
     publication_commit = source_commit if re.fullmatch(r'[0-9a-f]{40}', source_commit) else None
+    from website.scripts import qcb_proof_finder
+    qcb_proof_finder.check(root, {n["id"]: n for n in read_json(root / "data/lean-graph.json")["nodes"]},
+                           publication_commit, plan)
     expected_expert = build_expert_index(catalog, items, graph, live_ids, publication_commit,
         snapshot=read_json(B / "manifests/release-v3/snapshot.json"), course_plan=plan,
         course_views=views, diagnostics=diagnostic_packet)
     if expert_index != expected_expert:
         raise ValueError("expert graph/source projection differs from the exact current registry")
+    from website.scripts.qcb_api_evidence import ROUTE as api_evidence_route, project as api_evidence_project, render_evidence
+    api_evidence = api_evidence_project(registry, expected_expert)
+    evidence_page = (root / api_evidence_route / "index.html").read_text(encoding="utf-8")
+    if (read_json(root / "data/quantumcomputingbench/api-evidence.json") != api_evidence
+            or manifest["benchmark_center"]["api_evidence_digest"] != digest(api_evidence)
+            or render_evidence(api_evidence) not in evidence_page):
+        raise ValueError("API graph evidence differs from the qualified source index")
     check_diagnostic_pages(root, diagnostic_packet, diagnostic_qualification, manifest, expert_index)
     if (manifest.get("experimental_course", {}).get("course_digest") != course_report["course_digest"]
             or manifest["experimental_course"]["distinct_shared_cores"] != course_report["distinct_shared_cores"]
