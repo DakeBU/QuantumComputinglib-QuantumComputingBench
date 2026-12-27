@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from qcb_proof_paths import ROOT, ROUTES, declaration
 
-VERSION = "qcb.proof-study.dev2"
+VERSION = "qcb.proof-study.dev3"
 ARMS = ("question", "flat", "structured")
 REQUEST = ("Decide whether this claim follows for all inputs under the stated assumptions. "
            "Return supported with a derivation, refuted with a concrete counterexample, "

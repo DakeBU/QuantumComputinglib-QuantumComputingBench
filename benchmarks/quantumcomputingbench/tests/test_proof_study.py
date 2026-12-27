@@ -1,4 +1,5 @@
 """Controls for public development exercises. No external endpoints."""
+from fractions import Fraction
 import json
 from pathlib import Path
 import sys
@@ -54,6 +55,40 @@ class ProofStudyTests(unittest.TestCase):
         yes = study.score([{**row, "decision": "supported"} for row in rows])
         for arm in yes["decision_counts"].values():
             self.assertEqual((arm["correct"], arm["both_decisions_correct"]), (3, 0))
+
+    def test_boundary_witnesses_with_exact_scaling(self):
+        # Real siblings. The two lengths agree, but an odd map would negate them.
+        def squared_length(v):
+            return sum(a * a for a in v)
+
+        self.assertEqual(squared_length((1, 0)), squared_length((-1, 0)))
+        self.assertEqual(squared_length((-1, 0)), 1)
+
+        # A factor of sqrt(2) is shared by both words, so use integer coordinates.
+        def swap(v):
+            return (v[1], v[0])
+
+        def scaled_h(v):
+            return (v[0] + v[1], v[0] - v[1])
+
+        self.assertEqual(scaled_h(swap((1, 0))), (1, -1))
+        self.assertEqual(swap(scaled_h((1, 0))), (1, 1))
+
+        # One-dimensional coefficient space. The selector is the major bit.
+        # Each scaled H contributes sqrt(2), hence the exact final division by 2.
+        def scaled_p(v):
+            return (v[0] + v[2], v[1] + v[3], v[0] - v[2], v[1] - v[3])
+
+        def run(v):
+            a, b, c, d = scaled_p(v)
+            return [Fraction(x, 2) for x in scaled_p((a, b, d, c))]
+
+        columns = [run([int(i == j) for i in range(4)]) for j in range(4)]
+        for i, u in enumerate(columns):
+            for j, v in enumerate(columns):
+                self.assertEqual(sum(a*b for a, b in zip(u, v)), int(i == j))
+        self.assertEqual(columns[0][2:], [Fraction(1, 2), Fraction(-1, 2)])
+        self.assertEqual(squared_length(columns[0][2:]), Fraction(1, 2))
 
     def test_changed_source_or_missing_node_stops_publication(self):
         r = study.ROUTES[0]

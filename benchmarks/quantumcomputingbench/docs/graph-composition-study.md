@@ -44,6 +44,13 @@ express a way to use the cards together. They omit the target and the guide.
 The structured prompts contain extra metadata, so any gain also includes
 the effect of that extra context.
 
+The regression suite also checks the three example calculations with integer
+or rational coordinates. In the LCU example the selector label is preserved
+by SELECT on basis inputs, while a superposition can become entangled with
+the system. The exact calculation gives probability 1/2 on selector one
+after unpreparing. This is a check of a finite witness. It does not certify
+the prose with Lean.
+
 ## Collect a matched API run
 
 Use a clean checkout with full history and the credentials described in the
