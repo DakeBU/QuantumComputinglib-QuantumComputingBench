@@ -722,7 +722,11 @@ def publish(root, *, provider=None):
         if companion_link:
             marker = '</h1>' if route.startswith(HUB + 'cores/') else '</div>'
             body = body.replace(marker, marker + companion_link, 1)
-        body = local_nav(route) + (evidence_notice(provider) if provider is not None else "") + body
+        notice = evidence_notice(provider) if provider is not None else ""
+        if route.startswith(HUB + "study/proof-finder/"):
+            body = local_nav(route) + body + notice
+        else:
+            body = local_nav(route) + notice + body
         site.write_page(root, route, site.page_template(
             title=title, route=route, current=route, body=body,
             coverage=report["coverage"], gate=report["leanGate"], context=context,
@@ -740,6 +744,7 @@ def publish(root, *, provider=None):
     write(HUB, "QuantumComputingBench", overview(intro, catalog, native_lean_count, len(course_plan['entries'])),
           "Graph-grounded evaluation of quantum-computing knowledge, mathematical reasoning and Lean proof skills.")
     from website.scripts import qcb_proof_finder
+    write_json(data_dir / "study-links.json", qcb_proof_finder.study_links(live_nodes, expert_index, items))
     for route, title, description, content in qcb_proof_finder.pages(live_nodes, publication_commit, course_plan):
         write(route, title, intro(title, description) + content + '</div>', description)
     hierarchy_report = publish_navigation(write, intro, catalog, items, registry, course_plan)
@@ -1028,11 +1033,14 @@ def check_site(root, *, provider=None):
     source_commit = manifest["source_commit"]
     publication_commit = source_commit if re.fullmatch(r'[0-9a-f]{40}', source_commit) else None
     from website.scripts import qcb_proof_finder
-    qcb_proof_finder.check(root, {n["id"]: n for n in read_json(root / "data/lean-graph.json")["nodes"]},
-                           publication_commit, plan)
+    proof_nodes = {n["id"]: n for n in read_json(root / "data/lean-graph.json")["nodes"]}
+    qcb_proof_finder.check(root, proof_nodes, publication_commit, plan)
     expected_expert = build_expert_index(catalog, items, graph, live_ids, publication_commit,
         snapshot=read_json(B / "manifests/release-v3/snapshot.json"), course_plan=plan,
         course_views=views, diagnostics=diagnostic_packet)
+    if (read_json(root / "data/quantumcomputingbench/study-links.json")
+            != qcb_proof_finder.study_links(proof_nodes, expected_expert, items)):
+        raise ValueError("Study links differ from the public question and declaration index")
     if expert_index != expected_expert:
         raise ValueError("expert graph/source projection differs from the exact current registry")
     from website.scripts.qcb_api_evidence import ROUTE as api_evidence_route, project as api_evidence_project, render_evidence

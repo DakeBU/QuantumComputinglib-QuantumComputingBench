@@ -31,6 +31,11 @@ def check_hierarchy(page, base, root, manifest, output):
         finder = base + HUB + "study/proof-finder/"
         page.goto(finder, wait_until="networkidle")
         field = page.locator("#pf-query")
+        field.fill("selectorLift_unitary")
+        page.wait_for_selector(".pf-result a[href*='qcb-core-be-112']")
+        field.fill("unknowntermxyz")
+        if page.locator(".pf-result:visible, .pf-choice:visible").count():
+            raise AssertionError("A nonexistent concept returned unrelated proof guides")
         field.fill("clean columns")
         if page.locator(".pf-choice:visible").count() != 1:
             raise AssertionError("A natural-language proof search lost its route")
@@ -45,6 +50,12 @@ def check_hierarchy(page, base, root, manifest, output):
             raise AssertionError("The exact Lean source is missing")
         if page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"):
             raise AssertionError("Proof guide overflow")
+        page.locator(".pf-target [data-proof-node]").click()
+        page.wait_for_selector(".lean-study-links a[href*='proof-finder/transfer/']")
+        if not page.locator(".lean-study-links a[href*='qcb-core-sp-007']").count():
+            raise AssertionError("The selected declaration lost its exercise")
+        page.locator(".lean-study-links a[href$='#source']").click()
+        page.wait_for_selector("#source[open] pre")
     page.goto(base + HUB + 'tasks/all/index.html', wait_until='networkidle')
     page.wait_for_selector('[data-qcb-task-filters]:visible')
     if page.locator('[data-task-row]:visible').count() != 15:

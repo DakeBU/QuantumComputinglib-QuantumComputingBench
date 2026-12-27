@@ -53,7 +53,14 @@ class FixtureHandler(BaseHTTPRequestHandler):
             self.send_header("Location", "/forbidden")
             self.end_headers()
             return
-        if self.path.endswith("/messages"):
+        if req["model"] == "proof-study-fixture":
+            text = json.dumps({"decision": "supported", "argument": "Fixture answer."})
+            if self.path.endswith("/messages"):
+                response = {"model": req["model"], "stop_reason": "end_turn",
+                            "content": [{"type": "text", "text": text}]}
+            else:
+                response = {"model": req["model"], "choices": [{"finish_reason": "stop", "message": {"content": text}}]}
+        elif self.path.endswith("/messages"):
             response = {"model": "fixture-snapshot", "stop_reason": "end_turn", "usage": {"input_tokens": 31, "output_tokens": 12},
                         "content": [{"type": "thinking", "thinking": "PRIVATE_THINKING"}, {"type": "text", "text": "A mathematical answer."}]}
         else:
@@ -80,6 +87,35 @@ class ApiEvalTests(unittest.TestCase):
         self.env = patch.dict(os.environ, {"QCB_API_BASE_URL": f"http://127.0.0.1:{self.server.server_port}/v1", "QCB_API_KEY": "secret-test-key"})
         self.env.start()
         self.addCleanup(self.env.stop)
+
+    @patch("qcb_api_eval.clean_commit", return_value="c" * 40)
+    def test_blind_study_transport(self, _commit):
+        from benchmarks.quantumcomputingbench.scripts import proof_study
+        for adapter in ("chat", "anthropic"):
+            model = {**profile(adapter), "model": "proof-study-fixture"}
+            folder = self.root / adapter
+            proof_study.export(folder)
+            first = proof_study.collect(folder, model, 1)
+            self.assertFalse(first["complete"])
+            with self.assertRaises(ValueError):
+                proof_study.collect(folder, {**model, "max_output_tokens": 384}, 10)
+            result = proof_study.collect(folder, model, 18)
+            self.assertEqual(result["requests_reserved_now"], 17)
+            self.assertEqual(proof_study.collect(folder, model, 18)["requests_reserved_now"], 0)
+            self.assertTrue(result["complete"])
+            self.assertNotIn("secret-test-key", json.dumps(result))
+            self.assertNotIn("Fixture answer", json.dumps(result))
+            for counts in result["decision_counts"].values():
+                self.assertEqual(counts["correct"], 3)
+                self.assertEqual(counts["both_decisions_correct"], 0)
+            for _, req, _, _ in self.server.requests[-18:]:
+                payload = json.loads(req["messages"][-1]["content"])
+                self.assertEqual(set(payload) - {"cards", "relations"}, {"assumptions", "claim"})
+                self.assertIn(len(req["messages"]), (1, 2))
+            (folder / "requests.jsonl").write_text("", encoding="utf8")
+            with self.assertRaises(ValueError):
+                proof_study.collect(folder, model, 1)
+        self.assertEqual(len(self.server.requests), 36)
 
     def test_chat_resume_and_pair_scoring(self):
         prepare(self.registry, self.root / "semantic", "semantic", profile("chat"))

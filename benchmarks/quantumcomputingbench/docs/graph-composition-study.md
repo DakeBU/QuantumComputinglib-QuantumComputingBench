@@ -44,6 +44,65 @@ express a way to use the cards together. They omit the target and the guide.
 The structured prompts contain extra metadata, so any gain also includes
 the effect of that extra context.
 
+## Collect a matched API run
+
+Use a clean checkout with full history and the credentials described in the
+[public API pilot](api-evaluation.md). Set `QCB_API_BASE_URL` and
+`QCB_API_KEY` in your own environment. Keep the key out of the profile.
+Use a separate new export folder for every model. Save this example as
+`_out/profile.json` and replace the provider and model.
+
+```json
+{
+  "provider": "PROVIDER",
+  "model": "EXACT_MODEL_ID",
+  "adapter": "chat",
+  "token_field": "max_tokens",
+  "max_output_tokens": 4096,
+  "reasoning_effort": null,
+  "timeout_seconds": 120,
+  "known_exposure": "unknown"
+}
+```
+
+The following commands use the export above. The first authorizes up to one
+paid call. Inspect it before authorizing the remaining 17. The last command
+only reads the local journal. The native Messages adapter uses
+`"adapter": "anthropic"`.
+
+```sh
+python benchmarks/quantumcomputingbench/scripts/proof_study.py collect _out/proof-demo --profile _out/profile.json --limit 1
+python benchmarks/quantumcomputingbench/scripts/proof_study.py collect _out/proof-demo --profile _out/profile.json --limit 17
+python benchmarks/quantumcomputingbench/scripts/proof_study.py report _out/proof-demo
+```
+
+Each request puts the fixed instruction in the system message and sends the
+remaining JSON fields as one user message. Each attempt is reserved before
+dispatch. A crash after reservation leaves an unknown result. Resuming
+skips it. The journal binds the endpoint, profile, packet and checkout.
+Treat the journal, operator references and returned text as private.
+The report contains decisions in aggregate and per-request status, provider
+token counts where available, and latency. Keep this public development
+diagnostic separate from the API pilot leaderboard.
+
+## Test whether a person can find a proof
+
+Assign each participant different mathematical goals with the guide or a
+flat declaration list. Counterbalance the conditions across readers. Give
+both groups the same source access and time cap. Do not show the same
+problem twice to one person. Ask readers to identify a usable declaration,
+state the assumptions, explain how the steps fit and reject the stronger
+claim. Check source links and accept alternative valid derivations.
+Record uncued success first, then time to the first useful declaration,
+incorrect turns, completion and timeouts. Report the number assigned in each
+condition and separate novice and experienced readers. These three worked
+examples can pilot the procedure. They cannot establish a general effect.
+
+[LeanExplore Bench](https://arxiv.org/abs/2612.00494) motivates multiple
+query types and acceptable declarations. [LeanSearch v2](https://arxiv.org/abs/2605.13137)
+motivates evaluating useful sets of premises. Both are preprints. Here the
+reader must also check where the quantum argument stops.
+
 ## Larger study protocol
 
 This remains a proposal. The public API pilot calibrates response

@@ -1,5 +1,9 @@
 # Run the public API pilot
 
+To test the effect of showing relations between identical declaration cards,
+use the [separate matched development study](graph-composition-study.md).
+The public pilot below measures question-only responses.
+
 The collector uses the reviewed Lean 4.33 registry. Each plan pins the Git
 revision of the clean collector checkout separately from the scientific input
 revision in the manifest. Reopen that exact checkout for collection, review

@@ -111,6 +111,10 @@ def validate_profile(profile):
 def collector_commit(registry):
     if "producer_context" not in registry:  # in-memory fixtures
         return registry["source_commit"]
+    return clean_commit()
+
+
+def clean_commit():
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=B, text=True).strip()
     if git("status", "--porcelain", "--untracked-files=normal"):
@@ -195,6 +199,13 @@ def answer_record(text, stop, track):
         answer = json.loads(fenced[1] if fenced else text)
     except ValueError:
         return "invalid_output", None
+    if track == "proof_study":
+        if (type(answer) is not dict or answer.keys() != {"decision", "argument"}
+                or answer["decision"] not in ("supported", "refuted", "abstain")
+                or not isinstance(answer["argument"], str) or len(answer["argument"]) > 32000
+                or (answer["decision"] != "abstain" and not answer["argument"].strip())):
+            return "invalid_output", None
+        return ("abstained" if answer["decision"] == "abstain" else "answered"), answer
     if (type(answer) is not dict or answer.keys() != {"decision", "explanation"}
             or answer["decision"] not in ("holds", "refuted", "abstain")
             or not isinstance(answer["explanation"], str) or not answer["explanation"].strip()):
@@ -203,7 +214,10 @@ def answer_record(text, stop, track):
 
 
 def request_answer(task, profile, url, key):
-    prompt = messages(task)
+    return send_prompt(messages(task), profile, url, key, task["track"])
+
+
+def send_prompt(prompt, profile, url, key, track):
     body = {"model": profile["model"], profile["token_field"]: profile["max_output_tokens"]}
     headers = {"Content-Type": "application/json"}
     if profile["adapter"] == "anthropic":
@@ -229,7 +243,7 @@ def request_answer(task, profile, url, key):
         response = json.loads(raw)
         value, stop, model, tokens_in, tokens_out = parse_reply(response, profile["adapter"])
         row.update(reported_model=model, input_tokens=tokens_in, output_tokens=tokens_out)
-        row["kind"], answer = answer_record(value, stop, task["track"])
+        row["kind"], answer = answer_record(value, stop, track)
         if key and (key in (row["reported_model"] or "") or answer and key in json.dumps(answer, ensure_ascii=False)):
             row.update(kind="invalid_output", reported_model=None)
             answer = None
@@ -252,7 +266,19 @@ def load_run(registry, directory):
 
 def collect(registry, directory, *, limit):
     manifest, plan, tasks = load_run(registry, directory)
-    profile = plan["profile"]
+    def submit(task, profile, url, key):
+        telemetry, answer = request_answer(task, profile, url, key)
+        response = response_template([task], manifest["run_id"])[0]
+        response.update(status=OUTCOMES[telemetry["kind"]], answer=answer)
+        return {"response": response, "telemetry": telemetry}
+
+    issued = dispatch(directory / "operator/attempts.sqlite3", plan, tasks, limit, submit)
+    return {"requests_reserved_now": issued, "suite": PILOT, "planned": len(tasks)}
+
+
+def dispatch(journal_path, plan, tasks, limit, submit):
+    """Bind a byte-stable plan and reserve each attempt durably before dispatch."""
+    profile = validate_profile(plan["profile"])
     url = endpoint(os.environ.get("QCB_API_BASE_URL", ""), profile["adapter"])
     key = os.environ.get("QCB_API_KEY", "")
     if not key and (profile["adapter"] == "anthropic" or urlsplit(url).hostname not in {"localhost", "127.0.0.1", "::1"}):
@@ -261,7 +287,6 @@ def collect(registry, directory, *, limit):
         raise ValueError("limit must be between one and the pilot task count")
     plan_hash = digest(plan)
     endpoint_binding = digest([plan_hash, url])
-    journal_path = directory / "operator/attempts.sqlite3"
     with closing(sqlite3.connect(journal_path)) as journal:
         journal.execute("CREATE TABLE IF NOT EXISTS run (id INTEGER PRIMARY KEY CHECK (id=1), binding TEXT NOT NULL, plan_hash TEXT NOT NULL, started TEXT NOT NULL)")
         journal.execute("CREATE TABLE IF NOT EXISTS attempts (task TEXT PRIMARY KEY, result TEXT)")
@@ -279,15 +304,13 @@ def collect(registry, directory, *, limit):
             if command.rowcount == 0:
                 continue
             issued += 1
-            telemetry, answer = request_answer(task, profile, url, key)
-            response = response_template([task], manifest["run_id"])[0]
-            response.update(status=OUTCOMES[telemetry["kind"]], answer=answer)
-            result = {"response": response, "telemetry": telemetry}
+            result = submit(task, profile, url, key)
+            telemetry = result["telemetry"]
             journal.execute("UPDATE attempts SET result=? WHERE task=?", (json.dumps(result, ensure_ascii=False), task["task_id"]))
             journal.commit()
             if telemetry["http_code"] in {400, 401, 403, 404, 429}:
                 break
-    return {"requests_reserved_now": issued, "suite": PILOT, "planned": len(tasks)}
+    return issued
 
 
 def evidence(registry, directory):

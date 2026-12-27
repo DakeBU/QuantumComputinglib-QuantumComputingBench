@@ -63,7 +63,9 @@ def publish_center(write, intro, catalog, registry, publication_commit, environm
     content += '<p>The smoke uses synthetic oracle, incorrect and missing responses. It checks the workflow; it is not a model score.</p><p>Next: <a href="../evaluation/index.html">prepare your first evaluation →</a></p>'
     page('quickstart/', 'First CPU check', 'Verify the task and grading pipeline before using a model service.', content)
 
+    study_guide = source_link(publication_commit, 'benchmarks/quantumcomputingbench/docs/graph-composition-study.md', 'Compare question-only, flat and structured prompts')
     content = '<p>' + api_guide + '</p><p>Start with a fixed public pilot in Python. Select an exact model ID, authorize one API request, then collect the remaining tasks with the same settings. Submit the run privately for review.</p>'
+    content += '<p>Separate public exercise · ' + study_guide + '</p>'
     if api_evidence is not None:
         content += '<p><a href="graph-evidence/index.html">Locate the pilot tasks in the Lean Graph</a></p>'
     content += '<ol class="qcb-workflow"><li><h2>Choose a capability</h2><p>Use <code>--track nonlean</code> for mathematical answers and rubric review. Use <code>--track semantic</code> for paired decisions and mathematical explanations.</p></li>'

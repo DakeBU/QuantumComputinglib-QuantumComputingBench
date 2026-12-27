@@ -36,16 +36,44 @@ def links(node):
             + '#interactive-graph">Locate in graph</a>')
 
 
+def study_links(nodes, index, items):
+    """Match published questions by exact identity. Keep the teaching overlay separate."""
+    refs, questions, guides = {}, {}, {}
+    for node_id, uses in index["reverse_index"].items():
+        node = nodes.get(node_id, {})
+        if (node.get("type") != "declaration" or node.get("status") != "Compiled"
+                or node.get("openProof") is not False or "declaration:" + node["fullName"] != node_id):
+            continue
+        for use in uses:
+            if use["kind"] != "core":
+                continue
+            key = use["id"]
+            core = index["cores"][key]
+            if (use["role"] not in ("target", "support")
+                    or node_id not in core["target_nodes" if use["role"] == "target" else "supporting_nodes"]
+                    or items[key]["split"] != core["split"]):
+                raise ValueError("Question link does not match its anchor role")
+            refs.setdefault(node_id, {})[key] = use["role"]
+            questions[key] = {"family": core["family"].replace("-", " "), "split": core["split"],
+                              "question": items[key]["question"], "topic": core["topic"].replace("_", " "),
+                              "course": key in index["supplied_courses"]}
+    for r in ROUTES:
+        for step, name in enumerate([r.theorem] + [c.name for c in r.cards]):
+            node, *_ = checked_node(r, name, nodes)
+            guides[node["id"]] = {"title": r.title, "slug": r.slug, "step": step}
+    return {"schema": "qcb.study_links.v1", "guides": guides, "questions": questions, "references": refs}
+
+
 def landing(commit):
-    content = ['<div class="pf-search" hidden><label for="pf-query">Search the three guides by concept or Lean name</label>'
+    content = ['<div class="pf-search" hidden><label for="pf-query">Search by concept, exercise ID or Lean name</label>'
                '<input id="pf-query" type="search" placeholder="Try clean columns, preserve norm or LCU">'
                '<p role="status" data-pf-count></p></div><div class="pf-choices">']
     for r in ROUTES:
-        terms = " ".join([r.title, r.module, r.theorem, r.tags, *(c.name for c in r.cards)])
+        terms = " ".join([r.title, r.core, "QuantumBlockEncoding." + r.module, r.theorem, r.tags, *(c.name for c in r.cards)])
         content.append(f'<a class="pf-choice" data-pf-query="{e(terms)}" href="{r.slug}/index.html">'
                        f'<span>{r.core.upper()} · {e(r.module.split(".")[-1])}</span>'
                        f'<strong>{e(r.title)}</strong><code>{e(r.theorem)}</code></a>')
-    return "".join(content) + ('</div><p>For other questions, <a href="../../../library/index.html">search all declarations</a> '
+    return "".join(content) + ('</div><div data-pf-related hidden></div><p><a href="../../../library/index.html">Search the full library</a> '
         'or <a href="../../../functor-hypergraph/index.html">explore combinations of techniques</a>.</p>'
         '<details class="qcb-disclosure"><summary>How to test the value of the diagram</summary>'
         '<p>Compare the same six public claims with a question alone, a flat list of facts or the same facts with their relationships. '
@@ -89,7 +117,7 @@ def pages(nodes, commit, course):
         raise ValueError("Proof guides require a pinned source commit")
     atlas = json.loads((ROOT / "website/research/atlas.json").read_text(encoding="utf-8"))
     edges = {x["id"]: x for x in atlas["hyperedges"]}
-    yield HUB, "Find a proof", "Start with a mathematical question. Follow the steps to a theorem, test its limits and read the Lean proof.", landing(commit)
+    yield HUB, "Find a proof", "Try a worked proof or find a declaration cited by a public exercise. Check the assumptions before using the result.", landing(commit)
     for r in ROUTES:
         if "qcb-core-" + r.core not in {entry["core_id"] for entry in course["entries"]}:
             raise ValueError("Proof guide lost its course exercise")
