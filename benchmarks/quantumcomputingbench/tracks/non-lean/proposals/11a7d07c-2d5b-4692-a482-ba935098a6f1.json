@@ -1,0 +1,184 @@
+{
+  "proposal_id": "11a7d07c-2d5b-4692-a482-ba935098a6f1",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:11a7d07c-2d5b-4692-a482-ba935098a6f1",
+  "package_id": "164462f7-4c96-4297-b271-de6f97d68f9b",
+  "slot": "R1",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "repeated-wire-rotation-tables",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.primitiveControlAssignment",
+    "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_eval_controlledRyBlockMatrix",
+    "declaration:QuantumBlockEncoding.controlledRyBlockMatrix",
+    "declaration:QuantumBlockEncoding.compileUniformlyControlledRy",
+    "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_cxCount",
+    "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply",
+    "declaration:QuantumBlockEncoding.standardRyMatrix",
+    "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_ryCount"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "d227d7e4c10ff5247f52595f08d2435e0b63ea6fe25bbc24e9bd8962ae0e522c",
+  "item_digest": "8734c4d2778b1a0a8bf3f75823252747a5ca716e64b04e14dcfd96384e1cc3f5",
+  "proposed_contract": {
+    "assumptions": [
+      "A target qubit has \\(k\\ge0\\) logical controls wired to \\(s\\) distinct physical control bits. For \\(k>0\\), \\(\\sigma:\\{1,\\ldots,k\\}\\to\\{1,\\ldots,s\\}\\) is onto, with repeats allowed. For \\(k=0\\) take \\(s=0\\). Set \\(D(x)_i=x_{\\sigma(i)}\\). All physical assignments \\(x\\) occur and the target is distinct from every control.",
+      "A real table \\(\\theta_b\\) on the \\(k\\)-bit strings specifies the block \\(R_y(\\theta_{D(x)})\\) on the target at fixed \\(x\\), preserving the controls.",
+      "The supplied recursive compiler on \\(c\\) controls emits \\(2^c\\) rotations and \\(2(2^c-1)\\) CX gates, including when entries coincide."
+    ],
+    "conventions": [
+      "\\(R_y(t)=\\left(\\begin{smallmatrix}\\cos(t/2)&-\\sin(t/2)\\\\ \\sin(t/2)&\\cos(t/2)\\end{smallmatrix}\\right)\\). Angles are in radians. Compare literal matrices and use the induced Euclidean operator norm."
+    ],
+    "question": "Which table entries affect the implemented unitary? Give a necessary and sufficient criterion for two tables to implement the same unitary. For a fixed physical unitary realized by some table, count the independent continuously free table entries, also accounting for discrete angular ambiguity.\n\nGive a smaller table on distinct controls for the same compiler and determine both gate savings. At \\(\\sigma=(1,2,1)\\), list all addresses consulted. Include the empty-control case. Are the reduced counts necessarily optimal?",
+    "family": "repeated-wire-rotation-tables",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.primitiveControlAssignment",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_eval_controlledRyBlockMatrix"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_cxCount",
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply",
+      "declaration:QuantumBlockEncoding.standardRyMatrix",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_ryCount"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 34,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.primitiveControlAssignment"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 259,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_eval_controlledRyBlockMatrix"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 42,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.controlledRyBlockMatrix"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 192,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.compileUniformlyControlledRy"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 386,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_cxCount"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 51,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 18,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.standardRyMatrix"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 370,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_ryCount"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Compress repeated controls without dropping signs",
+    "difficulty": "D2",
+    "difficulty_reason": "Separate reachable contexts from syntactic reads and continuous degrees of freedom from the rotation period.",
+    "steps": [
+      {
+        "source_keys": [
+          "assignment",
+          "block",
+          "entry",
+          "ry"
+        ],
+        "derivation": "Surjectivity makes \\(D\\) injective. A logical address occurs exactly when all bits in each fiber of \\(\\sigma\\) agree. Thus precisely \\(2^s\\) entries affect the physical blocks. Two tables agree as literal operators iff their differences there lie in \\(4\\pi\\mathbb Z\\), by sine and cosine of the half angle. A \\(2\\pi\\) shift gives a minus sign. A fixed realized operator leaves \\(2^k-2^s\\) entries continuously free, plus independent integer period choices on the reachable entries. At \\((1,2,1)\\) the physical addresses are \\(000,010,101,111\\). A recursive preprocessor can still read the entire table while constructing gate angles.",
+        "criterion": "Identify the reachable addresses, example, exact equivalence and both forms of freedom. Accept a separate account of the compiler reads."
+      },
+      {
+        "source_keys": [
+          "compile",
+          "eval",
+          "rycount",
+          "cxcount"
+        ],
+        "derivation": "Compile \\(\\theta'_x=\\theta_{D(x)}\\) on the distinct wires. The resulting block at every physical assignment is unchanged. The savings are \\(2^k-2^s\\) rotations and twice as many CX gates. For \\(s=k=0\\) the sole address is the empty word, there is one rotation and no CX, and there are no savings or continuous degrees of freedom. In general savings vanish for injective wiring. These counts belong to this compiler. For example, the all-zero table can be implemented by the empty circuit.",
+        "criterion": "Give the reduced table, both savings, the empty case and a justification of nonoptimality."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.primitiveControlAssignment",
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix",
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply",
+      "declaration:QuantumBlockEncoding.standardRyMatrix"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_eval_controlledRyBlockMatrix",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_ryCount",
+      "declaration:QuantumBlockEncoding.compileUniformlyControlledRy_cxCount"
+    ]
+  ],
+  "review": {
+    "question_digest": "6754b7203fdc8537cfe452847835bbb05d8b833fb9c12b12c1144bca92058a6e",
+    "author_key_digest": "a49b71bc109917f3b4a2450c4eae29c9d36573697feed138ca5d594efb261b4c",
+    "item_digest": "8734c4d2778b1a0a8bf3f75823252747a5ca716e64b04e14dcfd96384e1cc3f5",
+    "reconstruction": {
+      "Reachable addresses": "A string \\(b\\) is consulted exactly when \\(b_i=b_j\\) whenever \\(\\sigma(i)=\\sigma(j)\\). Indeed, \\(D(x)\\) has this property, and the common value on each nonempty fibre of \\(\\sigma\\) recovers a unique \\(x\\) from any such string. Thus \\(D\\) is injective and exactly \\(2^s\\) entries can affect the unitary. The others are never used.",
+      "Equality and freedom of the table": "The unitary is the orthogonal direct sum of the blocks \\(R_y(\\theta_{D(x)})\\) indexed by \\(x\\). Two rotations coincide exactly when the cosines and sines of their half-angles agree, so two tables agree as literal unitaries if and only if \\(\\theta'_{D(x)}-\\theta_{D(x)}\\in4\\pi\\mathbb Z\\) for every \\(x\\). Adding \\(2\\pi\\) negates a block. Starting from one realizing table, we may choose the \\(2^k-2^s\\) unreachable entries freely in \\(\\mathbb R\\) and add independent multiples of \\(4\\pi\\) to each of the \\(2^s\\) reachable entries. The latter choices are discrete.",
+      "Reduced compiler cost": "Use the physical controls once each in order and set \\(\\phi_x=\\theta_{D(x)}\\). The resulting block at every \\(x\\) is unchanged. The compiler emits \\(2^s\\) rotations and \\(2(2^s-1)\\) CX gates, saving \\(2^k-2^s\\) rotations and \\(2(2^k-2^s)\\) CX gates by subtraction. The table shrinks strictly when \\(s<k\\). These counts are specific to the compiler. For instance, an all-zero table implements the identity with no gates if one simplifies it.",
+      "Repeated and empty controls": "For \\(\\sigma=(1,2,1)\\), the assignments \\(00,01,10,11\\) consult \\(000,010,101,111\\), respectively. This saves four rotations and eight CX gates. When \\(k=s=0\\), the unique empty assignment consults the empty address. Its angle is fixed modulo \\(4\\pi\\), with no continuously free entries. Either table gives one rotation and no CX gates, for zero savings."
+    },
+    "source_checks": {
+      "source_relationship": "In UniformlyControlledRy.lean, primitiveControlAssignment and controlledRyBlockMatrix_apply (34–65) read each logical position from a fixed non-target context. The distinctness premise separates every control from the target and permits two controls to use the same wire. The recursive compiler (192–212), its block theorem (259–368) and the RY and CX counts (370–401) support the given semantics and counts for such tuples, including the empty tuple. The standardRyMatrix definition in PrimitiveSemantics.lean denotes the half-angle real rotation. The exact real angle constructor in PrimitiveCircuit.lean imposes no grid restriction.",
+      "additional_reasoning": "The onto wiring makes the physical address map injective, with image precisely the strings constant on each wire class. For (1,2,1) the physical blocks select 000, 010, 101 and 111. The original compiler can still use all eight logical values in its half-sums and half-differences. The output-equivalence proof requires a 4π period on each selected entry. The continuous freedom on the other entries, the separate integer shifts, the savings from restricting the table, and a counterexample to universal gate optimality are further deductions. When s=k the restriction saves nothing.",
+      "overlap": "qcb-core-la-017 (train) collapses a two-control Boolean flip on coincident wires. qcb-core-la-118 (train) identifies the two basis states in one target context. qcb-core-la-119 (dev) uses the same per-stage gate counts for an entire Gray and Givens construction. qcb-core-la-016 (test_public) treats a 2π sign. Proposal W1 (b0b720f7, train) tests a single context-independent gate. These share ingredients. None classifies all real angle tables under repeated wiring and computes the exact change in the reference compiler counts.",
+      "exposure": "R2 and R3 share the wiring convention and literal phase sensitivity. Their optimization and parity questions differ from this exact-equivalence contract. The legacy training item k-ry-half-angle-convention also exposes the angle convention. Keep R1 public test only. This bounded comparison gives no assurance of held-out independence or final admission.",
+      "inspection_scope": "The cited declarations were read from commit 86b9e677566498da04faebcf4e5ed57f177c6bb1. Their file hashes and graph identities match qcb-snapshot-ffa644f0da3031a1ce754b9a. These are source checks without a kernel run. The local overlap screen covered 198 admitted and 15 withheld records, 36 public non-Lean proposal entries, 10 proposed question replacements and 26 legacy diagnostics. I examined the closest contracts semantically. Global equivalence and split clearance remain open."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "A representative logical index for each physical wire recovers the assignment. Hence exactly 2^s blocks are selected and each selected angle has its own 4π lift. The solver's statement about unused entries concerns physical selection. The key explicitly allows the compiler to read those entries during preprocessing. For (1,2,1) the first and last bits agree, giving the four listed addresses, four saved rotations and eight saved CX gates. There is no saving at s=k, including the empty tuple. An identity table refutes universal optimality. Both criteria track these distinctions. I also checked the recursive half-sum and half-difference products numerically under all 93 onto wirings through k=4, including altered unreachable entries and period shifts."
+    },
+    "human_approval": false
+  }
+}

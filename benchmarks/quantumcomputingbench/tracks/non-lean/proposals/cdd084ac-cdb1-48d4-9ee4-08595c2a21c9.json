@@ -1,0 +1,159 @@
+{
+  "proposal_id": "cdd084ac-cdb1-48d4-9ee4-08595c2a21c9",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:cdd084ac-cdb1-48d4-9ee4-08595c2a21c9",
+  "package_id": "164462f7-4c96-4297-b271-de6f97d68f9b",
+  "slot": "Y1",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "suffix-memory-and-dilation",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.Chain",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.Word"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "bca7997397fc275c9c115f8f28023bdf591bf138952016df5ff75034aa0222f6",
+  "item_digest": "7e01474fa2632cb012747316a606baace6f0a3bcb41f42a20175ce0b55508ccd",
+  "proposed_contract": {
+    "assumptions": [
+      "A finite real binary tensor train has an incoming bond of dimension \\(l\\ge1\\), \\(n\\ge0\\) sites and terminal bond dimension \\(r\\ge1\\). For a word \\(w\\), let \\(C_w\\) be the ordered product of its selected slices, an \\(l\\times r\\) matrix. The empty product is identity with \\(l=r\\) at \\(n=0\\). The full suffix output on an incoming column \\(u\\) stacks \\(C_w^\\top u\\) over all words into \\(Tu\\in\\mathbb R^{2^n r}\\).",
+      "The small matrix \\(G=\\sum_w C_w C_w^\\top\\) is available by local right-to-left contraction from terminal identity. An orthonormal-column matrix \\(S\\in\\mathbb R^{l\\times h}\\), \\(1\\le h\\le l\\), specifies the allowed inputs \\(u=Sz\\)."
+    ],
+    "conventions": [
+      "Use Euclidean norms, exact real linear algebra and the full word and terminal label output. Set \\(K=S^\\top GS\\). No normalization or right-canonical assumption on the train is implicit."
+    ],
+    "question": "Suppose an encoder and decoder are arbitrary real linear maps \\(E:\\mathbb R^h\\to\\mathbb R^d\\), \\(F:\\mathbb R^d\\to\\mathbb R^{2^n r}\\). We want \\(FEz=TSz\\) for every \\(z\\). Determine the least nonnegative \\(d\\) using only \\(K\\), and construct an optimal pair with an isometric decoder. Characterize precisely which pairs of inputs have identical outputs.\n\nGive a one-site example where \\(G\\) is singular and nonzero but every allowed input has zero output. Discuss the empty train and explain why this compression need not preserve inner products of incoming states.",
+    "family": "suffix-memory-and-dilation",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.Chain",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.Word"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 27,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 39,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 24,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.Chain"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 19,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 20,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 29,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.Word"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Recover exactly the observable boundary directions",
+    "difficulty": "D2",
+    "difficulty_reason": "Determine the kernel and realize minimal memory even if all allowed inputs disappear.",
+    "steps": [
+      {
+        "source_keys": [
+          "contract",
+          "gram",
+          "sum"
+        ],
+        "derivation": "Put \\(A=TS\\). The full output includes every terminal coordinate, so \\(A^\\top A=K\\) by expanding the word sum. Thus \\(\\|Az\\|^2=z^\\top Kz\\), giving \\(\\ker A=\\ker K\\). Two inputs agree at the output precisely when their coordinate difference lies in this kernel. The dimension \\(d\\) of any intermediate space is at least \\(\\operatorname{rank}A=\\operatorname{rank}K\\).",
+        "criterion": "Derive the small Gram identity, equality criterion and the necessary dimension."
+      },
+      {
+        "source_keys": [
+          "slice",
+          "contract",
+          "gram"
+        ],
+        "derivation": "Write \\(K=V\\Lambda V^\\top\\) on its positive spectral subspace with orthonormal columns in \\(V\\). Take \\(E=\\sqrt\\Lambda V^\\top\\) and \\(F=AV\\Lambda^{-1/2}\\). Then \\(F^\\top F=I\\) and \\(FE=AVV^\\top=A\\) since the complement is killed. Zero rank uses the zero-dimensional space. The dimension follows from \\(K\\) alone, while \\(A\\) supplies output orientation. Use one site with \\(l=2,r=1,C_0=(1,0)^\\top,C_1=0,S=(0,1)^\\top\\). Here \\(G=\\operatorname{diag}(1,0)\\) yet \\(A=0\\). At zero sites \\(K=I_h\\) and \\(d=h\\). Inner products of incoming states survive exactly when \\(K=I_h\\), which the example violates.",
+        "criterion": "Construct an optimal isometric decoder and encoder, include a singular witness and the empty train, and resolve preservation of inner products."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+    ]
+  ],
+  "review": {
+    "question_digest": "5c12207e0fbc6c94cd638f41a5aaa0e1540358f41f5515367b71a788d761982a",
+    "author_key_digest": "063d1f162fb098711a4a646472d4f63cc8b36ea5003d0a1b57bcdb2c5476d5f1",
+    "item_digest": "7e01474fa2632cb012747316a606baace6f0a3bcb41f42a20175ce0b55508ccd",
+    "reconstruction": {
+      "Output Gram matrix and indistinguishability": "Stacking all word outputs gives \\(T^\\top T=\\sum_w C_w C_w^\\top=G\\). Write \\(A=TS\\), so \\(A^\\top A=K\\). In particular \\(\\|Az\\|^2=z^\\top Kz\\), which shows \\(\\ker A=\\ker K\\). Two allowed inputs \\(Sz,Sz'\\) have identical outputs exactly when \\(z-z'\\in\\ker K\\), equivalently \\((z-z')^\\top K(z-z')=0\\). For arbitrary incoming vectors \\(u,u'\\) the corresponding condition is \\(u-u'\\in\\ker G\\).",
+      "Least dimension and isometric decoding": "Every factorization \\(A=FE\\) satisfies \\(d\\ge\\operatorname{rank} A=\\operatorname{rank} K\\). Let \\(q=\\operatorname{rank}K\\) and write \\(K=V\\Lambda V^\\top\\) using only its \\(q\\) positive eigenvalues, with orthonormal columns in \\(V\\). Take \\(d=q\\), \\(E=\\Lambda^{1/2}V^\\top\\), and \\(F=AV\\Lambda^{-1/2}\\). Then \\(F^\\top F=\\Lambda^{-1/2}V^\\top KV\\Lambda^{-1/2}=I_q\\) and \\(FE=AVV^\\top=A\\), since the omitted subspace is \\(\\ker A\\). Only \\(K\\) is needed to decide the dimension and form the encoder. The decoder applies the given train to the indicated input directions. For \\(q=0\\), both maps through the zero-dimensional space are zero and the decoder is vacuously isometric.",
+      "Singular one-site example": "Take \\(l=2,r=1,n=1\\) with \\(C_0=(1,0)^\\top\\), \\(C_1=(2,0)^\\top\\) and \\(S=(0,1)^\\top\\). Then \\(G=\\operatorname{diag}(5,0)\\) is nonzero and singular, while \\(K=0\\) and both output labels vanish on every allowed vector.",
+      "Empty train and incoming geometry": "For \\(n=0\\), \\(T=I_l\\), \\(G=I_l\\), \\(K=I_h\\), and \\(d=h\\) with \\(E=I_h\\) and \\(F=S\\). In general an isometric decoder forces \\(E^\\top E=A^\\top A=K\\), so encoded inner products are \\(z^\\top Kz'\\). Incoming inner products are \\(z^\\top z'\\) because \\(S^\\top S=I_h\\). They agree for all pairs exactly when \\(K=I_h\\), a condition absent in general."
+    },
+    "source_checks": {
+      "source_relationship": "TensorTrainCanonical.lean defines Core, slice, Chain, Word and contract (18–42) in first-core-first order with identity on the empty word. Its chainMass (138–139) includes every terminal coordinate. Transposing the row-vector action gives exactly the stacked columns C_wᵀu. TensorTrainNormEnvironment.gram and gram_eq_sum (19–37) give G by right contraction for general boundary dimensions. The canonicality premise in chainMass_eq is absent here. RankReduced and exists_rightCanonical concern a backward size recurrence and a residual, without claiming minimum dimension for a restricted input map.",
+      "additional_reasoning": "Writing A=TS gives AᵀA=K and ker A=ker K. Equality of outputs depends on the difference of two coordinates belonging to this kernel. The rank lower bound on any factorization and a decoder obtained by normalizing the images of the positive eigenmodes establish the exact optimum. K alone determines the dimension and the input equivalence relation. Output orientation requires the actual map A. The zero-dimensional factorization, the allowed space inside a nonzero Gram kernel, and the distinction between decoder isometry and input isometry are additional deductions.",
+      "overlap": "Proposal C3 (95850d89, unassigned, tensor-train cross Gram) directly exposes the same-train Gram and vanishing-output criterion. Applying that criterion to S times a coordinate difference gives a genuine shared subproof. qcb-core-la-001 (test_public) and qcb-core-la-012 (train) address thin LQ and the structural bond bound. qcb-core-sp-004 (train) identifies residual mass. qcb-core-sp-117 (dev) discusses all-cut rank and preparation resources. None minimizes a linear bottleneck for this restricted full-output map with an isometric decoder.",
+      "exposure": "Y2 includes exact representability as the zero-error case and Y3 also uses the spectrum of K. The legacy training questions qcb-authored-0005 and qcb-authored-0006 expose contraction order and canonical mass. The withdrawn qcb-core-plan-218 flags a normalization issue for transformed vectors, with a different task. Keep Y1 public test only and record the shared kernel argument for reconciliation.",
+      "inspection_scope": "The cited declarations were read from commit 86b9e677566498da04faebcf4e5ed57f177c6bb1. Their file hashes and graph identities match qcb-snapshot-ffa644f0da3031a1ce754b9a. These are source checks without a kernel run. The local overlap screen covered 198 admitted and 15 withheld records, 36 public non-Lean proposal entries, 10 proposed question replacements and 26 legacy diagnostics. I examined the closest contracts semantically. Global equivalence and split clearance remain open."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Stacking the word blocks gives AᵀA=K for A=TS, so rank and kernel coincide for A and K. On positive modes the proposed decoder has orthonormal columns and its product with the encoder is A times the projector onto the kernel complement. This proves optimality even at zero rank. K determines the required dimension while A supplies the output orientation. The key's diag(1,0) and the solver's diag(5,0) are both valid one-site Grams annihilating the allowed line. The empty train yields K=I. Since the encoded Gram is K, an isometric decoder alone cannot guarantee preservation of incoming inner products. The criteria cover construction, necessity and both boundaries."
+    },
+    "human_approval": false
+  }
+}

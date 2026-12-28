@@ -1,0 +1,162 @@
+{
+  "proposal_id": "f49d8722-ec41-4186-a908-b0ce9cb5adb3",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:f49d8722-ec41-4186-a908-b0ce9cb5adb3",
+  "package_id": "164462f7-4c96-4297-b271-de6f97d68f9b",
+  "slot": "Y3",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "suffix-memory-and-dilation",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.Chain",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.Word"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "e51a8fa8fd0fd69e000c2ddc3381e0e3833c4e8497907d799e51c4096a1770c3",
+  "item_digest": "aefd469fd399fc5264d810c97021064ef7c80245268e44720c9201e0af687195",
+  "proposed_contract": {
+    "assumptions": [
+      "A finite real binary tensor train has an incoming bond of dimension \\(l\\ge1\\), \\(n\\ge0\\) sites and terminal bond dimension \\(r\\ge1\\). For a word \\(w\\), let \\(C_w\\) be the ordered product of its selected slices, an \\(l\\times r\\) matrix. The empty product is identity with \\(l=r\\) at \\(n=0\\). The full suffix output on an incoming column \\(u\\) stacks \\(C_w^\\top u\\) over all words into \\(Tu\\in\\mathbb R^{2^n r}\\).",
+      "The small matrix \\(G=\\sum_w C_w C_w^\\top\\) is available by local right-to-left contraction from terminal identity. An orthonormal-column matrix \\(S\\in\\mathbb R^{l\\times h}\\), \\(1\\le h\\le l\\), specifies the allowed inputs \\(u=Sz\\).",
+      "Assume \\(K\\ne0\\). A device must embed the allowed coordinates isometrically into the direct sum of the full output and an extra failure space. Its successful component must equal \\(TSz/\\alpha\\) for every \\(z\\), with a common positive scale \\(\\alpha\\)."
+    ],
+    "conventions": [
+      "Use Euclidean norms, exact real linear algebra and the full word and terminal label output. Set \\(K=S^\\top GS\\). No normalization or right-canonical assumption on the train is implicit.",
+      "Only the dimension of the added failure space is charged. No fixed qubit layout, circuit implementation or padding convention is imposed."
+    ],
+    "question": "Which scales work, and what is the smallest failure-space dimension for each? Construct the remaining component and justify minimality. If the failure dimension is capped at \\(b\\ge0\\), an integer, determine feasibility and the best possible minimum success probability over unit \\(z\\). Handle a kernel, repeated top eigenvalues and the empty train.\n\nCompare with merely verifying \\(\\|TSe_i\\|\\le\\alpha\\) on each standard coordinate. Give a one-site train where these checks all pass and no such isometry exists at that scale.",
+    "family": "suffix-memory-and-dilation",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.Chain",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.Word"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 27,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 19,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 24,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.Chain"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 39,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 20,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice"
+      },
+      {
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 29,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.Word"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Exact success scales under a failure-space budget",
+    "difficulty": "D3",
+    "difficulty_reason": "Translate a subspace dilation into a rank constraint and handle endpoint multiplicity and zero success.",
+    "steps": [
+      {
+        "source_keys": [
+          "gram",
+          "sum",
+          "contract"
+        ],
+        "derivation": "Let \\(A=TS\\) so \\(A^\\top A=K\\). A failure map \\(D\\) must satisfy \\(D^\\top D=I-K/\\alpha^2\\). Write \\(\\lambda_1\\ge\\cdots\\ge\\lambda_h\\) for the eigenvalues of \\(K\\). Positivity requires \\(\\alpha\\ge\\sqrt{\\lambda_1}>0\\). Conversely take one failure row \\(\\sqrt{1-\\lambda_i/\\alpha^2}\\,v_i^\\top\\) per positive defect eigenvalue in an orthonormal eigenbasis. This realizes the required Gram matrix. Its rank is a lower bound on the number of rows in every realization. Thus the least dimension is \\(h-t\\) at equality for top multiplicity \\(t\\), and \\(h\\) at larger scales.",
+        "criterion": "Show necessity and sufficiency for the scale and failure dimension, give a factor and handle multiplicity."
+      },
+      {
+        "source_keys": [
+          "slice",
+          "contract",
+          "gram"
+        ],
+        "derivation": "The budget is feasible iff \\(b\\ge h-t\\). Then the least scale maximizes \\(\\min_{\\|z\\|=1}z^\\top Kz/\\alpha^2\\), giving \\(\\lambda_h/\\lambda_1\\). A kernel makes the guarantee zero at every feasible scale. For an empty train \\(K=I_h\\), so scale one needs no failure space and succeeds surely, while larger scales need \\(h\\) dimensions. Finally let one site have \\(l=h=2,r=1,S=I\\), \\(C_0=(1,1)^\\top,C_1=0\\). Both columns have norm one but the top eigenvalue is two. The scale-one tests miss the growth on the normalized sum.",
+        "criterion": "Give the budget condition, optimal minimum probability and boundary cases, and refute coordinate-only checks with a valid train."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+    ]
+  ],
+  "review": {
+    "question_digest": "2c671d1acb7e7f349dabc7d8ed9a00ebb586bea7a6848b5e6133e9a8fa245e1c",
+    "author_key_digest": "e97bb7522bd0b5bb90f4ec583cdc5640e2d1e4ba69ad218bbd286bc1f97dcf7c",
+    "item_digest": "aefd469fd399fc5264d810c97021064ef7c80245268e44720c9201e0af687195",
+    "reconstruction": {
+      "Scales and defect matrix": "Put \\(A=TS\\). Stacking the word outputs gives \\(A^\\top A=S^\\top GS=K\\). Let \\(\\lambda_1\\ge\\cdots\\ge\\lambda_h\\ge0\\) be its eigenvalues, with \\(\\lambda_1>0\\) of multiplicity \\(m\\). Write the embedding as \\(z\\mapsto(Az/\\alpha,Hz)\\). Orthogonality of the two output summands makes the isometry condition \\(H^\\top H=I_h-K/\\alpha^2=:D\\). This requires \\(D\\succeq0\\), equivalently \\(\\alpha\\ge\\sqrt{\\lambda_1}\\).",
+      "Minimal failure dimension and construction": "For a feasible scale take an orthonormal eigenbasis \\(v_i\\) of \\(K\\). Use one row \\(\\sqrt{1-\\lambda_i/\\alpha^2}\\,v_i^\\top\\) of \\(H\\) for every \\(i\\) with \\(\\lambda_i<\\alpha^2\\), omitting all zero rows. This gives \\(H^\\top H=D\\), which also proves sufficiency. Every such factor has rank \\(\\operatorname{rank}D\\), since \\(\\ker H=\\ker(H^\\top H)\\). At least this many rows are needed and the construction uses exactly that many. The minimum is \\(h-m\\) at \\(\\alpha=\\sqrt{\\lambda_1}\\) and \\(h\\) at every greater scale. In particular a repeated top eigenvalue removes one failure direction per top eigenvector at the threshold.",
+      "Budget and guaranteed success": "If \\(b<h-m\\) there is no feasible device. For \\(h-m\\le b<h\\) only the threshold scale works, and for \\(b\\ge h\\) every feasible scale works. The success probability on unit \\(z\\) is \\(z^\\top Kz/\\alpha^2\\), whose minimum is \\(\\lambda_h/\\alpha^2\\) by the eigenbasis expansion. Whenever feasible the best guarantee is \\(\\lambda_h/\\lambda_1\\), attained at the threshold. If \\(K\\) has a kernel, inputs there succeed with probability zero and all feasible scales tie at zero minimum. Each kernel direction contributes a unit eigenvalue of \\(D\\).",
+      "Empty train": "When \\(n=0\\), \\(A=S\\) and \\(K=I_h\\). At scale \\(1\\) no failure space is needed and success is certain for every unit input. Greater scales require \\(h\\) failure dimensions and give probability \\(1/\\alpha^2\\). Thus any nonnegative budget permits the optimum.",
+      "Why testing individual coordinates is insufficient": "The coordinate checks impose only \\(K_{ii}\\le\\alpha^2\\), which is necessary but does not bound all superpositions. For one site take \\(l=h=2\\), \\(r=1\\), \\(S=I_2\\) and \\(C_0=C_1=(1,1)^\\top/\\sqrt2\\). Then \\(K\\) is the two-by-two all-ones matrix. At \\(\\alpha=1\\) both coordinate outputs have norm one, while \\(z=(1,1)^\\top/\\sqrt2\\) gives \\(\\|Az\\|^2=2\\). The success component alone exceeds unit norm, so no added failure space can give an isometry at this scale."
+    },
+    "source_checks": {
+      "source_relationship": "TensorTrainCanonical.contract and chainMass identify the complete suffix map, including the terminal bond, with the row action transposed into the question's column convention. TensorTrainNormEnvironment.gram and gram_eq_sum (19–37) give its Gram matrix without a canonicality assumption. TensorTrainCanonical.chainMass_eq and complexCore_isometry concern canonical trains or cores. They do not grant an arbitrary restricted train an isometric completion at a chosen scale.",
+      "additional_reasoning": "For A=TS the missing component must have Gram I−K/α². Positive semidefiniteness and the rank of this defect give feasibility and minimum failure dimension, with a spectral square root on the positive modes furnishing sufficiency. Equality at the top eigenvalue reduces the needed dimension by its multiplicity. Larger scales use the full coordinate dimension. The lower spectral endpoint controls the worst-input success, including zero on a kernel. A pair of equal unit columns passes the coordinate tests at scale one but fails the spectral test. The failure budget and the optimization over scales are extra reasoning.",
+      "overlap": "qcb-core-plan-506 (test_public) derives the contraction and complementary Gram relation from a given unitary. M3 (492e59e4, test_public) minimizes workspace for powers of one fixed partial transfer. Its one-step necessity overlaps the defect-rank argument. P2 (52f89572, unassigned) studies coherent error from individual column bounds, and G2 (56cbd91d, unassigned) controls growth from local near-isometries. qcb-core-la-005 (train) extends an already orthonormal frame. None asks for a scale-dependent minimum defect dimension and optimized worst success for general restricted tensor-train outputs.",
+      "exposure": "The withheld qcb-core-plan-218 and its replacement proposal distinguish an unnormalized action from successful output, and qcb-core-plan-203 concerns a special input-independent success law. Neither is reused as an approval. Y1 minimizes a factorization dimension and Y2 optimizes low-rank error. Keep Y3 public test only. The overlap on contraction and Gram arguments is material even though the full contracts differ.",
+      "inspection_scope": "The cited declarations were read from commit 86b9e677566498da04faebcf4e5ed57f177c6bb1. Their file hashes and graph identities match qcb-snapshot-ffa644f0da3031a1ce754b9a. These are source checks without a kernel run. The local overlap screen covered 198 admitted and 15 withheld records, 36 public non-Lean proposal entries, 10 proposed question replacements and 26 legacy diagnostics. I examined the closest contracts semantically. Global equivalence and split clearance remain open."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Orthogonality of the output summands makes I−K/α² the failure Gram. A negative eigenvalue precludes any realization. One row per positive eigenvalue suffices and the Gram rank gives the lower bound. Top multiplicity t therefore saves t rows only at the threshold. A budget below h−t is impossible, one from h−t through h−1 forces the threshold, and a larger budget permits every admissible scale. The best minimum probability is the bottom-to-top eigenvalue ratio, zero throughout in the singular case. The empty train gives certain success at scale one. The two proposed one-site examples use different slices but have the same all-ones Gram and fail on the normalized sum. The criteria correctly require a dimension proof and a valid train witness."
+    },
+    "human_approval": false
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "proposal_id": "c88858fe-1ff8-4107-8598-a92bd242eb26",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:c88858fe-1ff8-4107-8598-a92bd242eb26",
+  "package_id": "164462f7-4c96-4297-b271-de6f97d68f9b",
+  "slot": "R3",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "repeated-wire-rotation-tables",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.primitiveControlAssignment",
+    "declaration:QuantumBlockEncoding.controlledRyBlockMatrix",
+    "declaration:QuantumBlockEncoding.standardRyMatrix_add",
+    "declaration:QuantumBlockEncoding.PrimitiveRyPerturbation.liftedRy_distance",
+    "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply",
+    "declaration:QuantumBlockEncoding.standardRyMatrix"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "1f7866d2c7f4dd50fd6e050bd649093f7f468922a0a079c314c5ea7fc58e720c",
+  "item_digest": "78a5432fe325fe736dbc02272fcdf5fa7efde081d375e7523cef700fc3949039",
+  "proposed_contract": {
+    "assumptions": [
+      "A target qubit has \\(k\\ge0\\) logical controls wired to \\(s\\) distinct physical control bits. For \\(k>0\\), \\(\\sigma:\\{1,\\ldots,k\\}\\to\\{1,\\ldots,s\\}\\) is onto, with repeats allowed. For \\(k=0\\) take \\(s=0\\). Set \\(D(x)_i=x_{\\sigma(i)}\\). All physical assignments \\(x\\) occur and the target is distinct from every control.",
+      "A real table \\(\\theta_b\\) on the \\(k\\)-bit strings specifies the block \\(R_y(\\theta_{D(x)})\\) on the target at fixed \\(x\\), preserving the controls.",
+      "Expand the table as \\(\\theta_b=\\sum_{S\\subseteq [k]}\\beta_S(-1)^{\\sum_{i\\in S}b_i}\\). The real coefficients incur additive errors \\(e_S\\)."
+    ],
+    "conventions": [
+      "\\(R_y(t)=\\left(\\begin{smallmatrix}\\cos(t/2)&-\\sin(t/2)\\\\ \\sin(t/2)&\\cos(t/2)\\end{smallmatrix}\\right)\\). Angles are in radians. Compare literal matrices and use the induced Euclidean operator norm.",
+      "Keep the real angle lifts before reducing by any period. A sign character on the empty set is one."
+    ],
+    "question": "Express the mean squared physical angle error over uniform \\(x\\) using sums of coefficient errors grouped by physical parity. Determine the sharp largest ratio of that mean to \\(\\sum_S e_S^2\\) for nonzero error vectors, and characterize equality. When is a nonzero vector invisible as a real angle error?\n\nThen give the exact operator error of the controlled rotation and its sharp worst case over \\(\\sum_S e_S^2\\le B^2\\) for every \\(B\\ge0\\). Distinguish zero operator error from zero real angle error.",
+    "family": "repeated-wire-rotation-tables",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.primitiveControlAssignment",
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.standardRyMatrix_add",
+      "declaration:QuantumBlockEncoding.PrimitiveRyPerturbation.liftedRy_distance",
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply",
+      "declaration:QuantumBlockEncoding.standardRyMatrix"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 34,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.primitiveControlAssignment"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 42,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.controlledRyBlockMatrix"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 28,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.standardRyMatrix_add"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveRyPerturbation.lean",
+        "line": 62,
+        "sha256": "57ad888af7a81ac5067f6655160fecf1f197a91b0414bc5e510786b9eed27e32",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.PrimitiveRyPerturbation.liftedRy_distance"
+      },
+      {
+        "source": "QuantumBlockEncoding/UniformlyControlledRy.lean",
+        "line": 51,
+        "sha256": "241819a53088a3f4c63a6a57df393d02a3558ef5634b534791c2f7a88c14c21e",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 18,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.standardRyMatrix"
+      }
+    ]
+  },
+  "reference": {
+    "title": "How repeated inputs fold coefficient errors",
+    "difficulty": "D4",
+    "difficulty_reason": "Find the exact quotient of a Walsh expansion, then solve a nonlinear worst-case problem with a periodic objective.",
+    "steps": [
+      {
+        "source_keys": [
+          "assignment",
+          "block"
+        ],
+        "derivation": "Map \\(S\\) to \\(p(S)=\\{h:|S\\cap\\sigma^{-1}(h)|\\text{ is odd}\\}\\). At assignment \\(x\\), the angle error is \\(\\Delta_x=\\sum_U c_U(-1)^{\\sum_{h\\in U}x_h}\\) with \\(c_U=\\sum_{p(S)=U}e_S\\). Distinct sign characters have zero mean product by flipping a differing bit. Thus the mean square is \\(\\sum_U c_U^2\\). Each group has \\(2^{k-s}\\) members. Choose all but one membership per physical bit, with the last forced by parity. Cauchy–Schwarz gives a sharp ratio \\(2^{k-s}\\), reached exactly by nonzero vectors constant within each group. Invisible real errors are exactly those with every group sum zero. A nonzero one exists iff \\(k>s\\).",
+        "criterion": "Derive the parity groups, orthogonality, sharp mean-square amplification, equality cases and invisible directions."
+      },
+      {
+        "source_keys": [
+          "entry",
+          "ry",
+          "add",
+          "distance"
+        ],
+        "derivation": "The exact distance is \\(\\max_x 2|\\sin(\\Delta_x/4)|\\). It vanishes iff every \\(\\Delta_x\\in4\\pi\\mathbb Z\\), for instance a constant error \\(4\\pi\\) in the empty-set coefficient. For each fixed \\(x\\) its character vector has norm \\(2^{k/2}\\). Thus \\(|\\Delta_x|\\le2^{k/2}B\\), and any value in this interval of magnitudes is attainable at that assignment by scaling that direction. The sharp operator maximum is \\(2\\sin(\\min(2^{k/2}B,2\\pi)/4)\\) since the first peak is at \\(2\\pi\\). This includes zero budget and the one-entry empty-control case.",
+        "criterion": "Give the exact operator error, distinguish the two zero sets and prove both the bound and attainability for all budgets, including saturation."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.primitiveControlAssignment",
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.controlledRyBlockMatrix_apply",
+      "declaration:QuantumBlockEncoding.standardRyMatrix",
+      "declaration:QuantumBlockEncoding.standardRyMatrix_add",
+      "declaration:QuantumBlockEncoding.PrimitiveRyPerturbation.liftedRy_distance"
+    ]
+  ],
+  "review": {
+    "question_digest": "4c4a94eefeaa0b58e27e47bc6ab56010f2b1232b9feb64180406ffef2da50ede",
+    "author_key_digest": "3ebe714a7f9bea32701d949ef76c80e7b0f83866afeabbc5ee4c7a16ca879d24",
+    "item_digest": "78a5432fe325fe736dbc02272fcdf5fa7efde081d375e7523cef700fc3949039",
+    "reconstruction": {
+      "Grouping by physical parity": "For \\(S\\subseteq[k]\\), define \\(p(S)=\\{j\\in[s]\\mid |S\\cap\\sigma^{-1}(j)|\\text{ is odd}\\}\\). Put \\(a_P=\\sum_{S:p(S)=P}e_S\\) and \\(\\chi_P(x)=(-1)^{\\sum_{j\\in P}x_j}\\). At \\(D(x)\\) the sign of \\(S\\) is \\(\\chi_{p(S)}(x)\\), so the real angle error is \\(\\epsilon(x)=\\sum_{P\\subseteq[s]}a_P\\chi_P(x)\\). Under uniform \\(x\\), the product of two characters averages to zero for different labels, by flipping any bit in their symmetric difference, and to one for equal labels. Consequently \\(2^{-s}\\sum_x\\epsilon(x)^2=\\sum_P a_P^2\\).",
+      "Sharp amplification and equality": "Each fibre of \\(\\sigma\\) of size \\(q\\ge1\\) permits \\(2^{q-1}\\) subsets of each prescribed parity, since toggling one element exchanges the parities. Multiplying over physical bits gives \\(m=2^{k-s}\\) subsets \\(S\\) per label \\(P\\). Cauchy–Schwarz gives \\(a_P^2\\le m\\sum_{S:p(S)=P}e_S^2\\) with equality precisely when the errors in that group are constant. Summing shows that the largest ratio is \\(2^{k-s}\\). Exactly the nonzero vectors constant within every group attain it, with arbitrary constants across groups. A nonzero constant on just one group suffices.",
+      "Invisible real errors": "The mean square vanishes exactly when every group sum is zero, equivalently when every real \\(\\epsilon(x)\\) is zero. These are \\(2^s\\) independent conditions on disjoint nonempty groups, so the nullity is \\(2^k-2^s\\). A nonzero invisible vector exists exactly for \\(k>s\\), for example opposite errors on two subsets with the same parity label.",
+      "Operator norm and its zero set": "The full difference is block diagonal, so its norm is the largest block norm. Multiplication by the inverse ideal rotation leaves each block norm equal to \\(\\|R_y(\\epsilon(x))-I\\|\\). The transpose times the difference itself is \\(4\\sin^2(\\epsilon(x)/4)I\\), giving exact error \\(2\\max_x|\\sin(\\epsilon(x)/4)|\\). It vanishes precisely when every \\(\\epsilon(x)\\in4\\pi\\mathbb Z\\). For example \\(e_\\varnothing=4\\pi\\) with all other errors zero is invisible as a matrix change but shifts every real angle by \\(4\\pi\\).",
+      "Sharp error under the coefficient budget": "Set \\(N=2^k\\). For fixed \\(x\\), \\(\\epsilon(x)\\) is the inner product of the error vector with a sign vector of norm \\(\\sqrt N\\). Hence \\(|\\epsilon(x)|\\le B\\sqrt N\\). The norm function increases with absolute error up to \\(2\\pi\\) and never exceeds \\(2\\), so the worst case is at most \\(2\\sin(\\min\\{B\\sqrt N,2\\pi\\}/4)\\). To attain this, choose any \\(x_0\\), set \\(t=\\min\\{B\\sqrt N,2\\pi\\}\\), and take \\(e_S=(t/N)\\chi_{p(S)}(x_0)\\). Then \\(\\sum_S e_S^2=t^2/N\\le B^2\\) and \\(\\epsilon(x_0)=t\\), proving sharpness for every \\(B\\ge0\\). For \\(k=s=0\\) the single group and single sign are the empty ones, so \\(N=m=1\\) and all formulas still hold."
+    },
+    "source_checks": {
+      "source_relationship": "The wiring and preserved-context blocks follow UniformlyControlledRy.lean (34–65). Its recursive half-sums and half-differences are compatible with a real character expansion. The question explicitly supplies that expansion. PrimitiveSemantics.lean fixes the half-angle orientation, and PrimitiveRyPerturbation.liftedRy_distance gives the single-block formula. PrimitiveCircuitPerturbation.Aligned and aligned_eval_distance_le describe changes at matched gate positions. They give no identification of an arbitrary coefficient vector with a rounded gate list.",
+      "additional_reasoning": "Pullback along the wiring merges logical characters by the parity of the number of selected positions in each wire class. The resulting map onto physical parities has equal fibers of size 2^(k−s). Character orthogonality and Cauchy–Schwarz yield the sharp mean-square ratio, its equality cases and the real cancellation kernel. A separate extremum uses a physical evaluation row of norm 2^(k/2) and the periodic sine law, with saturation once the error ball can reach a 2π angle displacement. The real kernel and the inverse image of the 4π lattice are different. These conclusions require additional analysis.",
+      "overlap": "Proposal B3 (cfa3fb2e, unassigned) allocates precision under an aligned repeated-parameter upper bound. Proposal P2 (52f89572, unassigned) studies sharp coherent errors from column tolerances. qcb-core-la-015 and its A4 refinement give the single-rotation norm formula, and qcb-core-la-016 covers the sign change. qcb-core-la-020 (train) sums duplicate stencil offsets, a related aggregation idea. None asks for the physical parity fibers, their cancellation and equality structure, and the exact coefficient-ball extremum.",
+      "exposure": "The public R1 address restriction is the common source of the parity collisions. R2 shares the induced norm and phase period. The legacy breadth-hermite-angle-budget (dev) exposes an aligned perturbation estimate. The withdrawn qcb-core-plan-217 concerns parity of functions on a spectrum, with a different meaning of parity. Keep R3 public test only. No identical whole question emerged from the bounded comparison.",
+      "inspection_scope": "The cited declarations were read from commit 86b9e677566498da04faebcf4e5ed57f177c6bb1. Their file hashes and graph identities match qcb-snapshot-ffa644f0da3031a1ce754b9a. These are source checks without a kernel run. The local overlap screen covered 198 admitted and 15 withheld records, 36 public non-Lean proposal entries, 10 proposed question replacements and 26 legacy diagnostics. I examined the closest contracts semantically. Global equivalence and split clearance remain open."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The matrix of character evaluations on the reachable rows has orthogonal rows of squared length 2^k. Dividing the squared output norm by 2^s recovers the sharp ratio 2^(k−s). Its row space consists exactly of vectors constant on each physical parity group, and its kernel requires every group sum to vanish. This agrees with both group-based proofs. The operator objective uses the unaveraged row length and reaches its first peak at 2π. Aligning with one row and using only the budget needed for that peak proves sharpness even for larger balls. A 4π constant shift separates the two zero sets. I checked the row identities and maximizing construction for every onto wiring through k=4, including empty controls and zero budget. Both criteria cover the requested equalities and bounds."
+    },
+    "human_approval": false
+  }
+}
