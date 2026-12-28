@@ -22,6 +22,23 @@ class EnvelopeTest(unittest.TestCase):
         wrong = g[1] * (Z(-1) * result.ratios[1])
         self.assertEqual(wrong.weight(), I.weight())
         self.assertEqual(Z(0, -1) * wrong, Z(-1))
+        bad = evaluate((ONE, Z(0, -1), ZERO, ZERO), g, 1)
+        self.assertEqual(bad.ratios, (ONE, Z(-1) * result.ratios[1], ZERO, ZERO))
+        # The flag is the high bit, so all four accept weights precede rejection.
+        def distribution(run):
+            good = [a.weight() / 4 for a in run.accepted_times_g_norm]
+            reject = [a.weight() * (1 - r.weight()) / 4 for a, r in zip(g, run.ratios)]
+            return good + reject
+        self.assertEqual(distribution(result), [Q(1, 4), Q(1, 4), 0, 0, 0, Q(1, 4), Q(1, 4), 0])
+        self.assertEqual(distribution(bad), distribution(result))
+
+    def test_probability_one_requires_saturation_on_occupied_labels(self):
+        g = (I, Z(0, -2), ZERO)
+        exact = evaluate((Z(-2), Z(0, 4), ZERO), g, 2)
+        self.assertEqual((exact.success, exact.failure), (1, 0))
+        loose = evaluate((Z(-2), Z(0, 3), ZERO), g, 2)
+        self.assertEqual(loose.success, Q(13, 20))
+        self.assertEqual(loose.success, loose.max_success)
 
     def test_small_complex_tables(self):
         # At C=2 the pointwise bound holds for this alphabet on support.

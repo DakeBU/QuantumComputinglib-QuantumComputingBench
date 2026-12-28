@@ -79,7 +79,7 @@ amplification procedures, lie outside the comparison.
 
 Take $g=(1,1-i,i,0)$, $f=(1,i,0,0)$, $C=1$. The ratios are
 $(1,(-1+i)/2,0,0)$. They give $w=(1,i,0,0)/2$ and $p=1/2$.
-Negating the second ratio leaves every basis measurement probability
+Negating the second ratio leaves every computational-basis probability
 unchanged but produces $(1,-i,0,0)/\sqrt2$, orthogonal to the desired
 state. The tests compare complex amplitudes as well as weights.
 
