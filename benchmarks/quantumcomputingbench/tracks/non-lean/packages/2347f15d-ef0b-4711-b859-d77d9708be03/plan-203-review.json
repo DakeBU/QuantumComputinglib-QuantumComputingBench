@@ -1,0 +1,50 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v1",
+  "core_id": "qcb-core-plan-203",
+  "reviewer": "/root/fourth_audit",
+  "question_first_solver": "/root/fourth_solver",
+  "method": "independent-question-successor-review",
+  "original_item_digest": "6eda46c37ea2b7d75cb89acca2686e8411e54825a5468776262522fff5b883bd",
+  "original_contract_hash": "776732dced28546044e59a8c744f76704ce6fd8f5f110f557b9e08ceb00665ae",
+  "successor_contract_hash": "60b575596e9bfab07fe546dae451050817cf7bef64a82094cd9168a68562acce",
+  "repair_record_digest": "8d6748454aa34a4b0f154e49e3ec816645c010e86ce3a57d4998dc0cfef186cf",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-203 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-203 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-201-210-review.json",
+      "sha256_lf": "44dbcedbd5e9499d0dc81a3bc65df49ae9a625e764efe16a0a322c60169b3756",
+      "anchor": "qcb-core-plan-203 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "Successful branch and outcome law": "For a unit input \\(|\\psi\\rangle\\), the clean component is \\(PWJ|\\psi\\rangle=(\\beta\\sqrt L)^{-1}\\sum_i |i,0^a\\rangle\\sqrt{P_i}|\\psi\\rangle\\). Orthogonality of the labels gives \\(J^\\dagger W^\\dagger PWJ=(\\beta^2L)^{-1}\\sum_i P_i=pI\\), where \\(p=1/(\\beta^2L)\\in(0,1]\\) since \\(PWJ\\) is a contraction. Sandwiching by \\(J,J^\\dagger\\) yields \\(QW^\\dagger PWQ=pQ\\). The normalized selected vector is \\(|g_\\psi\\rangle=\\sum_i|i,0^a\\rangle\\sqrt{P_i}|\\psi\\rangle\\). Its label law is \\(q_i=\\langle\\psi|P_i|\\psi\\rangle\\), with residual state \\(\\sqrt{P_i}|\\psi\\rangle/\\sqrt{q_i}\\) whenever \\(q_i>0\\). The joint probability of a clean test and label \\(i\\) in one trial is \\(pq_i\\).",
+    "Independent trials": "With fresh identical inputs, \\(N\\) trials fail with probability \\((1-p)^N\\). For \\(0<p<1\\) the least cap attaining failure at most \\(\\delta\\) is \\(\\lceil\\log(1/\\delta)/[-\\log(1-p)]\\rceil\\), and \\(\\lceil p^{-1}\\log(1/\\delta)\\rceil\\) suffices. Each trial uses one forward call. Stopping at the first success without a cap takes \\(1/p\\) calls on average. Summing \\((1-p)^{j-1}pq_i\\) over the possible first successes shows that the conditional label law stays \\(q_i\\). A failed measurement on the single input need not return a fresh copy.",
+    "Tuning the success angle": "For \\(0<p<1\\), set \\(\\theta=\\arcsin\\sqrt p\\), \\(t=\\lceil\\pi/(4\\theta)-1/2\\rceil\\), and \\(\\alpha=\\pi/(4t+2)\\). Then \\(0<\\alpha\\le\\theta\\), so \\(r=\\sin\\alpha/\\sqrt p\\le1\\). Rotate the flag by \\(D|0\\rangle=\\sqrt{1-r^2}|0\\rangle+r|1\\rangle\\). Write \\(A=W\\otimes D\\), \\(Q_0=Q\\otimes|0\\rangle\\langle0|\\), \\(F=P\\otimes|1\\rangle\\langle1|\\), and \\(|x\\rangle=J|\\psi\\rangle\\otimes|0\\rangle\\). We have \\(Q_0 A^\\dagger F A Q_0=pr^2 Q_0=\\sin^2\\alpha\\,Q_0\\). Thus \\(|s\\rangle=A|x\\rangle=\\sin\\alpha\\,|G\\rangle+\\cos\\alpha\\,|B\\rangle\\), with \\(|G\\rangle=|g_\\psi\\rangle\\otimes|1\\rangle\\) and \\(|B\\rangle=(I-F)|s\\rangle/\\cos\\alpha\\) orthonormal.",
+    "Rotation from subspace reflections": "Put \\(H=AQ_0A^\\dagger\\). The compression identity gives \\(HFH=\\sin^2\\alpha\\,H\\). As \\(H|s\\rangle=|s\\rangle\\), we get \\(H|G\\rangle=\\sin\\alpha\\,|s\\rangle\\) and \\(H|B\\rangle=\\cos\\alpha\\,|s\\rangle\\). Hence \\(H\\) restricts to \\(|s\\rangle\\langle s|\\) on this plane, while \\(F\\) restricts to \\(|G\\rangle\\langle G|\\). In the ordered basis \\((G,B)\\) the iterate \\(K=A(2Q_0-I)A^\\dagger(I-2F)\\) has matrix \\(\\begin{pmatrix}\\cos2\\alpha&\\sin2\\alpha\\\\-\\sin2\\alpha&\\cos2\\alpha\\end{pmatrix}\\). It sends coordinates \\((\\sin u,\\cos u)\\) to \\((\\sin(u+2\\alpha),\\cos(u+2\\alpha))\\). Since \\((2t+1)\\alpha=\\pi/2\\), \\(K^tA|x\\rangle=|G\\rangle\\) exactly. Only the supplied subspace reflections are needed, independently of \\(\\psi\\). The output flag is fixed, so reading the label gives the original law.",
+    "Query count and checks": "Preparation and \\(t\\) iterates cost \\(t+1\\) forward and \\(t\\) inverse calls, totaling \\(2t+1=O(1/\\sqrt p)=O(\\beta\\sqrt L)\\) since \\(\\theta\\ge\\sqrt p\\). For example, \\(p=1/2\\) gives \\(t=1\\), \\(r=1/\\sqrt2\\), and the angle advances from \\(\\pi/6\\) to \\(\\pi/2\\). If \\(p=1\\), \\(WJ|\\psi\\rangle\\) is already clean. One forward call suffices in either model, with no flag or inverse call needed. Exact coherent success meets every \\(0<\\delta<1\\) without a logarithmic factor."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "compression_and_instrument": "On a unit system vector x, the clean branch PWJx equals Gx divided by β√L, where the orthogonal label components of Gx are the vectors √P_i x with clean ancillas. Completeness gives G†G = I, hence QW†PWQ = pQ with p = 1/(β²L) in (0,1]. This operator identity holds on the entire prepared subspace. The selected state Gx gives label weight q_i = ⟨x,P_i x⟩ and the normalized system vector √P_i x/√q_i only for q_i positive.",
+    "trials_and_access": "Independent copies permit a geometric wait with mean 1/p and failure (1−p)^N after N trials. For 0 < p < 1 the least cap is the ceiling of log(1/δ) divided by −log(1−p). Summing first-success weights (1−p)^(j−1) p q_i yields the same conditional label law. An unsuccessful measurement can disturb a single unknown state. The independent comparison supplies no reset operation and voting on labels would generally alter the law.",
+    "angle_and_reflections": "Take θ = arcsin √p for p below one. Choosing t = ceil(π/(4θ) − 1/2) gives α = π/(4t+2) at most θ. A flag amplitude sin α/√p is feasible and sets the joint success amplitude to s = sin α. Let U combine W with that rotation, D project onto the U image of the prepared subspace with the initial zero flag, and F test clean ancillas with flag one. Then DFD = s²D. For y = U(Jx ⊗ |0⟩) = s g + c b, where c = cos α and g,b are the normalized F and complementary components, this implies Dg = s y and Db = c y. Thus (2D−I)(I−2F) sends coordinates (sin u,cos u) to (sin(u+2α),cos(u+2α)) in that order. The two specified joint reflections and U with its inverse implement the operation independently of x.",
+    "cost_and_boundary": "After t iterations the angle is π/2 and the output is Gx with flag one. There are t+1 forward queries and t inverse queries. The ceiling adds bounded overhead and θ ≥ √p gives O(β√L) total. If p = 1, a single W succeeds with zero inverse queries. This also occurs for P_i = I/L and β = 1/√L, so exponential growth in m alone is unjustified. The stated exact operations remove any need for a confidence logarithm for the single input.",
+    "comparison": "The question-first reconstruction and the proposed key both establish plane closure from the compressed identity and preserve the square-root instrument. I checked their reflection signs and ceiling independently. At p = 1/2 the adjusted amplitude is 1/2 and one iterate reaches success. As a numerical cross-check I also used the four effects (I ± X)/4 and (I ± Z)/4 on a qubit with Pauli X,Z, six admissible β values from 1/√2 to 20, and explicit block unitaries. The computed output maps agreed with the flagged isometry to within 4 × 10^−15 in Frobenius norm. The operator argument supplies the general proof."
+  },
+  "contract_change_assessment": {
+    "withdrawal_and_revision": "The exact uncertain finding for plan 203 identified the unsupported reflection about the input and the use of fresh copies. The replacement question explicitly separates the two access models and supplies uniform preparation, the known scale, free subspace tests, one flag, exact known rotations and joint tests. It asks for exact success and an assessment of the confidence cost. These are substantive changes to the requested construction. Zero charged calls for a test and one for the initial W are compatible with the original constant-query upper bounds.",
+    "contract_and_coverage": "This is a first question version 2 under the v1 question-only schema. The assumptions and conventions are literally unchanged. The original generalized-measurement core, family, test_public split, graph, target and supporting nodes, source references and six ordered step assignments remain appropriate. The new summary and six criteria cover the trial comparison, compression and law, realizable tuning, plane argument, boundary case and query count. Equivalent exact methods with the required dynamics and accounting deserve credit. No lower bound, finite-precision compilation, selector synthesis or extra copies are required.",
+    "sources_and_limits": "I matched the public nl-v12 item to the native batch 2 scientific algorithms row, its historical authoring review, the policy withdrawal and the exact scientific-algorithms-201-210 reader finding. I verified the frozen catalog binding for Lin and Wiebe, Lemma 9.15 and equations 9.57 and 9.67 as recorded in those materials. The current registry has revised scope prose. The flag construction is justified here from the displayed access model. I did not inspect external PDF bytes or attribute that extension to the book. This is a bounded mathematical and grading review with no formal replay, human sign-off, publication decision, new core or equivalence claim."
+  }
+}

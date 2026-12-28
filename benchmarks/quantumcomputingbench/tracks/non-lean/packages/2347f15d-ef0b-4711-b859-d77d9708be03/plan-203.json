@@ -1,0 +1,111 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v1",
+  "core_id": "qcb-core-plan-203",
+  "supersedes_key": "qcb-core-plan-203-povm-amplitude-amplification-query-count",
+  "supersedes_item_digest": "6eda46c37ea2b7d75cb89acca2686e8411e54825a5468776262522fff5b883bd",
+  "supersedes_contract_hash": "776732dced28546044e59a8c744f76704ce6fd8f5f110f557b9e08ceb00665ae",
+  "author": "/root",
+  "key": "qcb-core-plan-203-textbook-question-v2-one-copy-povm",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Separate the fresh-trial benchmark from a single unknown input. Require a coherent construction at known success probability with explicitly supplied auxiliary operations.",
+  "question": "Let \\(P_i\\ge0\\) sum to the identity for \\(i=0,\\ldots,L-1\\), \\(L=2^m\\). The controlled unitary \\(W=\\sum_i |i\\rangle\\langle i|\\otimes U_i\\) has exact clean blocks \\(\\langle0^a|U_i|0^a\\rangle=\\sqrt{P_i}/\\beta\\) with known \\(\\beta>0\\). Take \\(J|\\psi\\rangle=L^{-1/2}\\sum_i |i,0^a\\rangle|\\psi\\rangle\\), \\(Q=JJ^\\dagger\\), and let \\(P\\) test just the clean block ancillas. You have a single unknown input, may prepare the uniform labels, and may reflect about \\(Q\\) and \\(P\\) without oracle calls. You also have one fresh flag, exact known one-qubit rotations and reflections about the joint tests with that flag. Only \\(W,W^\\dagger\\) calls are charged.\n\nCompare with independent trials if fresh inputs were available. Derive \\(QW^\\dagger P WQ\\) and the selected state, including the measurement law. Give a coherent procedure that succeeds exactly on the single input and preserves that law, without reflecting about the unknown state. Derive the rotation on the relevant plane and count forward and inverse queries. Explain the case \\(p=1\\), and whether a logarithmic factor in \\(1/\\delta\\) is necessary here for \\(0<\\delta<1\\), where \\(p\\) is the original success probability.",
+  "reference_answer": "With fresh preparations and \\(p=1/(\\beta^2L)>0\\), failure after \\(T\\) trials is \\((1-p)^T\\) and the expected waiting time is \\(1/p=\\beta^2L\\) calls. For \\(p<1\\), \\(\\lceil\\log(1/\\delta)/[-\\log(1-p)]\\rceil\\) trials suffice. A failed measurement need not return a reusable unknown input, so this calculation alone gives no single-copy algorithm.\n\nWrite \\(G|\\psi\\rangle=\\sum_i|i,0^a\\rangle\\sqrt{P_i}|\\psi\\rangle\\). Then \\(G^\\dagger G=I\\) by completeness and \\(PWJ=G/(\\beta\\sqrt L)=\\sqrt p G\\). Thus \\(QW^\\dagger PWQ=J(PWJ)^\\dagger(PWJ)J^\\dagger=pQ\\) with \\(p\\le1\\). The normalized success state on a unit input is \\(G|\\psi\\rangle\\), giving label probability \\(\\langle\\psi|P_i|\\psi\\rangle\\) and conditional system state proportional to \\(\\sqrt{P_i}|\\psi\\rangle\\) for positive probability.\n\nSuppose \\(0<p<1\\). Set \\(\\theta=\\arcsin\\sqrt p\\), \\(r=\\lceil\\pi/(4\\theta)-1/2\\rceil\\), \\(\\phi=\\pi/(4r+2)\\). Then \\(0<\\phi\\le\\theta\\). Append a zero flag and rotate it to have real positive one-amplitude \\(\\sin\\phi/\\sqrt p\\le1\\). Let \\(U\\) combine that rotation and \\(W\\), \\(Q'=Q\\otimes |0\\rangle\\langle0|\\), \\(P'=P\\otimes |1\\rangle\\langle1|\\). Then \\(Q'U^\\dagger P'UQ'=\\sin^2\\phi\\,Q'\\) and the normalized good component is \\(G|\\psi\\rangle|1\\rangle\\).\n\nPut \\(x=J|\\psi\\rangle|0\\rangle\\), \\(y=Ux=s g+c b\\), \\(s=\\sin\\phi,c=\\cos\\phi\\), where \\(g=P'y/s\\) and \\(b=(I-P')y/c\\) are orthonormal. For \\(D=UQ'U^\\dagger\\), compression gives \\(DP'y=s^2 y\\), hence \\(Dg=s y\\) and \\(Db=c y\\). So \\(D\\) restricts to the projector onto \\(y\\) on this plane. The iterate \\((2D-I)(I-2P')\\) acts in the ordered basis \\((g,b)\\) by rows \\((\\cos 2\\phi,\\sin 2\\phi)\\), \\((-\\sin 2\\phi,\\cos 2\\phi)\\). Its first reflection in the product can be implemented as \\(U(2Q'-I)U^\\dagger\\). No operation depends on knowing \\(\\psi\\).\n\nAfter \\(r\\) iterates the coefficients are \\((\\sin((2r+1)\\phi),\\cos((2r+1)\\phi))=(1,0)\\). The flag is then fixed and the original measurement law is preserved. At \\(p=1\\) omit the extra rotation and use \\(W\\) once on the prepared input. There is no bad component to normalize in this case.\n\nThe first application uses one forward call. Each iterate adds one inverse and one forward call. There are \\(r+1\\) forward and \\(r\\) inverse queries for \\(p<1\\), or one forward and zero inverse for \\(p=1\\). Since \\(\\theta\\ge\\sqrt p\\), the total is \\(O(1/\\sqrt p)=O(\\beta\\sqrt L)\\). Exact known rotations are free in this model. No confidence logarithm is necessary. Independent repetitions of a constant-success procedure could introduce one if supplied with fresh inputs.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Give a quantitative fresh-trial comparison and explain why the access models differ."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Derive the compressed identity, the success state and its label law."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Supply an implementable single-input exact-amplification construction, with any altered amplitudes justified. Accept equivalent exact procedures."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Justify the dynamics on the relevant subspace and show that every operation is provided without an unknown-state reflection."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "Show exact success with the correct law and handle unit success without a singular normalization."
+    },
+    {
+      "id": "r6",
+      "weight": 1,
+      "criterion": "Account separately for all forward and inverse queries in the proposed procedure, obtain the scaling and answer the confidence question under the stated operation model."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Input-independent success permits an exact adjusted rotation on a single unknown state. Fresh restarts and their logarithmic confidence cost are a separate model.",
+    "semantic_steps": [
+      {
+        "claim": "Independent retries have mean cost 1/p but require independent inputs.",
+        "supporting_nodes": [
+          "concept:probability"
+        ]
+      },
+      {
+        "claim": "The compression is a multiple of the identity on the entire prepared subspace.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "An auxiliary flag can reduce the amplitude to hit a chosen exact rotation angle.",
+        "supporting_nodes": [
+          "concept:complexity"
+        ]
+      },
+      {
+        "claim": "The reflected plane closes by the compressed identity, independent of the unknown state.",
+        "supporting_nodes": [
+          "concept:complexity"
+        ]
+      },
+      {
+        "claim": "The selected angle reaches the desired state exactly, including a direct boundary case.",
+        "supporting_nodes": [
+          "concept:probability"
+        ]
+      },
+      {
+        "claim": "The coherent query count has no dependence on the requested confidence.",
+        "supporting_nodes": [
+          "concept:complexity"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-203 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-203 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-201-210-review.json",
+      "sha256_lf": "44dbcedbd5e9499d0dc81a3bc65df49ae9a625e764efe16a0a322c60169b3756",
+      "anchor": "qcb-core-plan-203 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  }
+}

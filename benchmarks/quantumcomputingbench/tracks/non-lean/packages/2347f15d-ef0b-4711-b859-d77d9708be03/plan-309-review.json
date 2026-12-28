@@ -1,0 +1,47 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v1",
+  "core_id": "qcb-core-plan-309",
+  "reviewer": "/root/fourth_audit",
+  "question_first_solver": "/root/fourth_solver",
+  "method": "independent-question-successor-review",
+  "original_item_digest": "fe0a6741ae22ffa0f202040524317b866a24a4cb22475b1e3d798a377d7f41a9",
+  "original_contract_hash": "59eb061c99d3ded535b8c0b8476bd82cd5ba208e3d415a72841b49afe9ea61b9",
+  "successor_contract_hash": "6898308c917c39141b80cd1624132d3156cef0826956916e003445cac5994bf3",
+  "repair_record_digest": "18d9cd405d2574de185cc560c057ecb85d9a6f1dadb593a7f7eaf3c7527dbcd9",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-309 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch3_schur_tensor_symmetry.json",
+      "sha256_lf": "a462ac539841410ecd8c0fe82453149b7246343940f96bf8cc37f6ea2d7d8970",
+      "anchor": "qcb-core-plan-309 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/representation-qit-301-311-review.json",
+      "sha256_lf": "34e7f6d8cf9154d45469fa84970c90458bfd820070b33d7094c6dd8a38765067",
+      "anchor": "qcb-core-plan-309 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "Column cancellation": "Write \\(A=\\sum_{\\gamma\\in C_T}\\operatorname{sgn}(\\gamma)\\gamma\\) and \\(S=\\sum_{\\rho\\in R_T}\\rho\\), so \\(Y_T=SA\\). If two boxes in a column carry the same letter, the transposition \\(\\tau\\) of their positions belongs to \\(C_T\\) and fixes \\(v\\). Pairing each \\(\\gamma\\) with \\(\\gamma\\tau\\) gives equal words with opposite signs. Hence \\(Av=0\\) and \\(Y_Tv=0\\).",
+    "Capacity for any set of labels": "Suppose each column has distinct letters. For a set \\(D\\) of \\(k\\) labels with counts \\(c_a\\), column \\(j\\) of height \\(\\lambda'_j\\) contains at most \\(\\min(k,\\lambda'_j)\\) entries from \\(D\\). Consequently \\(\\sum_{a\\in D}c_a\\le\\sum_j\\min(k,\\lambda'_j)=\\sum_{i=1}^k\\lambda_i\\), since the middle sum counts the boxes in the first \\(k\\) rows column by column. Choosing the \\(k\\) most frequent labels gives \\(\\sum_{i=1}^k\\mu_i\\le\\sum_{i=1}^k\\lambda_i\\). Zeros may be appended, and the totals agree at \\(n\\). If any dominance inequality fails, some column must repeat a letter and cancellation follows.",
+    "Words with identical content": "For the given tableau, \\(A=I-(1\\,4)\\) and \\(S\\) sums the six permutations of positions \\(1,2,3\\). Both words have \\(\\mu=(3,1)=\\lambda\\). In \\(1211\\) the first and fourth letters coincide, so \\(Y_T(1211)=0\\). In \\(1112\\) they differ, giving \\(A(1112)=1112-2111\\). Every row permutation fixes \\(1112\\), while in the row orbit of \\(2111\\) each position for the \\(2\\) occurs twice. Thus \\(Y_T(1112)=6(1112)-2(2111+1211+1121)\\). The coefficient of \\(1112\\) is \\(6\\), since the negative terms all end in \\(1\\). Sorted content alone cannot determine survival.",
+    "Reversing the operators": "Row symmetrization first gives \\(S(1211)=2(2111+1211+1121)\\). Of these words only \\(2111\\) has unequal letters in positions \\(1,4\\), so \\(AS(1211)=2(2111-1112)\\ne0\\). Also \\(AS(1112)=6(1112-2111)\\). The row permutations can move a different letter into the first column before its antisymmetrization, which explains the change in both images."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "cancellation_and_capacity": "Let S be the row sum and A the signed column sum. The specified product SA applies A first. If a column transposition τ fixes the word, pairing γ with γτ cancels every signed term. Thus survival requires distinct letters in each column. For any k labels, a column of height h can then hold at most min(k,h) of them. Adding these bounds counts the boxes of the first k rows. Taking the k largest multiplicities yields the required partial-sum inequalities. Both totals are n and zero padding handles the remaining indices. A violation forces annihilation for every placement of that content.",
+    "fixed_words": "In the given shape the sole nontrivial column transposition exchanges positions 1 and 4. It fixes 1211, hence SA kills that word. On 1112, A gives 1112 − 2111. Of the six row permutations, all fix 1112 and exactly two carry 2111 to each of 2111, 1211 and 1121. Thus SA gives 6(1112) − 2(2111 + 1211 + 1121). The coefficient is 6 with the displayed normalization. Both contents equal (3,1), disproving the proposed converse for a fixed word.",
+    "order_and_comparison": "Applying the row sum first gives AS(1112) = 6(1112 − 2111) and AS(1211) = 2(2111 − 1112). The row permutations can move the exceptional letter into the first column before the signed cancellation. I enumerated the row permutations and column signs in both orders and checked the one-way implication on all sixteen binary words of length four for this tableau. The key and question-first solution agree on the requested outcomes, coefficient and direction of implication. The reconstruction's second reversed image is a correct additional witness."
+  },
+  "contract_change_assessment": {
+    "withdrawal_and_revision": "The exact rejection of plan 309 concerned the false content-only biconditional and ambiguous operation order. The new question fixes the unnormalized product, the placement and action convention, then asks for a one-way theorem and a test of the converse on two specified words. Feasibility of some rearrangement would not imply survival of the given filling. The repaired summary, derivation and criteria consistently respect that quantifier.",
+    "contract_and_coverage": "The first question version 2 uses the v1 question-only schema. The literal partition and tensor assumptions and the majorization convention stay unchanged. The original majorization-annihilation core and family, test_public split, graph, node sets, source references and four ordered step assignments remain suitable. The criteria test cancellation, capacity, the partial-sum implication and the explicit comparison. Either valid reversal witness suffices. There is no added requirement to classify all surviving words, construct a semistandard filling or prove a converse.",
+    "sources_and_limits": "I matched the public nl-v12 item to its native batch 3 Schur tensor symmetry record, initial review, policy withdrawal and exact representation-qit-301-311 finding. The later finding distinguishes the direction recorded for Leditzky's equation 5.25 from the stronger historical answer. I checked the frozen source metadata and the updated catalog scope separately. The cancellation and coefficient calculations give direct evidence independent of those attributions. No external PDF was retrieved and no formal replay, human sign-off, publication approval, new core or predecessor equivalence is claimed."
+  }
+}

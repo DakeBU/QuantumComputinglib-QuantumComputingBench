@@ -1,0 +1,89 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v1",
+  "core_id": "qcb-core-plan-305",
+  "supersedes_key": "qcb-core-plan-305-permutation-conjugation-invariance",
+  "supersedes_item_digest": "eb1ed6867265f52993db82b527d22750c7a92b07da4656f80d1dbf1325f5e05a",
+  "supersedes_contract_hash": "e429077f607c14a0aae1ee9ac6d5d3846ba00e582c0292a15e7c40c162ef40e1",
+  "author": "/root",
+  "key": "qcb-core-plan-305-textbook-question-v2-matrix-unit-domain",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Specify the finite-dimensional complex domain. Test the limit of the operator-tensor identification by a separate algebraic example.",
+  "question": "Let \\(V\\) be finite-dimensional over \\(\\mathbb C\\), \\(n\\ge1\\). Factor permutations act by \\(T_\\pi(\\bigotimes_i v_i)=\\bigotimes_i v_{\\pi^{-1}(i)}\\). Use matrix units to identify \\(\\operatorname{End}(V)^{\\otimes n}\\) with \\(\\operatorname{End}(V^{\\otimes n})\\) and derive the action of conjugation by \\(T_\\pi\\). Prove that \\(C\\) is fixed by all these conjugations if and only if it is a finite linear combination of \\(X^{\\otimes n}\\) with \\(X\\in\\operatorname{End}(V)\\).\n\nNow use the algebraic tensor square of a space with countably infinite basis \\(e_1,e_2,\\ldots\\). Consider the operator sending \\(e_i\\otimes e_j\\) to \\([i=j]e_i\\otimes e_j\\). Decide whether it is swap invariant and whether it is even a finite sum of \\(A\\otimes B\\). Identify which step of the finite-dimensional proof is at issue.",
+  "reference_answer": "Define \\(\\Phi(\\bigotimes_i X_i)(\\bigotimes_i v_i)=\\bigotimes_i X_i v_i\\) by multilinearity. Choose a basis of \\(V\\). For multi-indices \\(a,b\\), \\(\\bigotimes_i E_{a_i b_i}\\) maps to the matrix unit sending the tensor basis vector indexed by \\(b\\) to that indexed by \\(a\\), killing the others. These give bases on both sides in finite dimension. Thus \\(\\Phi\\) is an isomorphism, also trivially when \\(V=0\\).\n\nApplying \\(T_\\pi^{-1}\\) to a pure input puts \\(v_{\\pi(i)}\\) in slot \\(i\\). Applying the individual maps and restoring order puts \\(X_{\\pi^{-1}(j)}v_j\\) in slot \\(j\\). Hence \\(T_\\pi\\Phi(\\bigotimes_i X_i)T_\\pi^{-1}=\\Phi(\\bigotimes_j X_{\\pi^{-1}(j)})\\), extending by linearity.\n\nIn finite dimension \\(\\Phi^{-1}C\\) exists uniquely, so the formula identifies conjugation invariance with membership in the fixed subspace. In the countably based example the diagonal projection commutes with the swap since the equality test is symmetric. If it were \\(\\sum_{t=1}^h A_t\\otimes B_t\\), inserting \\(e_j\\) on the right and extracting its \\(j\\)-th coordinate there would give \\(E_{jj}=\\sum_t e_j^*(B_te_j)A_t\\) on the left. The infinitely many \\(E_{jj}\\) are independent by evaluation on basis vectors. No finite span of the \\(A_t\\) can contain them. Thus the natural map need not be onto.\n\nApply the permitted spanning result to \\(\\operatorname{End}(V)\\). Any fixed tensor is a finite linear combination of tensors \\(X^{\\otimes n}\\). Transport the sum by \\(\\Phi\\) to obtain the desired operators. Conversely every identical-factor power is fixed under all factor permutations, so its image and all finite linear combinations are conjugation invariant.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Use the action of matrix units and finite-dimensional spanning and independence to justify the full identification."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Compute the conjugation action with correct indices or an equivalent reindexing."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Relate fixed spaces and prove both swap invariance and failure of finite decomposability, identifying the broken step."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Use the allowed spanning result on the correct space and prove the converse."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Matrix units identify the finite-dimensional endomorphism tensor space with all operators. Infinite-dimensional invariant operators can lie outside the algebraic tensor image.",
+    "semantic_steps": [
+      {
+        "claim": "The natural map on elementary operators sends a tensor basis to a basis.",
+        "supporting_nodes": [
+          "concept:tensor-networks"
+        ]
+      },
+      {
+        "claim": "Conjugation permutes the operators with the same inverse-index convention.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "Invariants correspond to symmetric tensors, but surjectivity fails on the infinite-dimensional example.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "The fixed space in finite dimension is exactly the span of the powers.",
+        "supporting_nodes": [
+          "concept:tensor-networks"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-305 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch3_schur_tensor_symmetry.json",
+      "sha256_lf": "a462ac539841410ecd8c0fe82453149b7246343940f96bf8cc37f6ea2d7d8970",
+      "anchor": "qcb-core-plan-305 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/representation-qit-301-311-review.json",
+      "sha256_lf": "34e7f6d8cf9154d45469fa84970c90458bfd820070b33d7094c6dd8a38765067",
+      "anchor": "qcb-core-plan-305 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  }
+}

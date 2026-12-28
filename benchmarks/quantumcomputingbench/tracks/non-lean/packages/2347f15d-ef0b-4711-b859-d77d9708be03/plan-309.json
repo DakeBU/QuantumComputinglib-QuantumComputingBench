@@ -1,0 +1,89 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v1",
+  "core_id": "qcb-core-plan-309",
+  "supersedes_key": "qcb-core-plan-309-majorization-annihilation",
+  "supersedes_item_digest": "fe0a6741ae22ffa0f202040524317b866a24a4cb22475b1e3d798a377d7f41a9",
+  "supersedes_contract_hash": "59eb061c99d3ded535b8c0b8476bd82cd5ba208e3d415a72841b49afe9ea61b9",
+  "author": "/root",
+  "key": "qcb-core-plan-309-textbook-question-v2-column-capacity",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Fix column antisymmetrization before row symmetrization and examine the limits of a content-only test on a particular word.",
+  "question": "Fix a standard Young tableau \\(T\\) of shape \\(\\lambda\\). Write \\(R_T,C_T\\) for its row and column permutation groups. Let permutations act by moving the factor in position \\(i\\) to \\(\\pi(i)\\), and apply\n\\[\nY_T=\\Big(\\sum_{\\rho\\in R_T}\\rho\\Big)\\Big(\\sum_{\\gamma\\in C_T}\\operatorname{sgn}(\\gamma)\\gamma\\Big)\n\\]\nto a basis word \\(v\\). Put the letter at position \\(i\\) into the box numbered \\(i\\). The sorted content \\(\\mu\\) lists the label counts in decreasing order, padding both partitions with zeros when needed.\n\nProve that \\(\\mu\\not\\preceq\\lambda\\) implies \\(Y_Tv=0\\) by bounding the capacity of columns for each set of \\(k\\) labels. Decide whether the sorted content determines survival for a fixed tableau. For \\(d=2\\) and tableau rows \\([1,2,3]\\) and \\([4]\\), compare the words \\(1211\\) and \\(1112\\). Compute the coefficient of \\(1112\\) in its own image under the displayed unnormalized operator and explain why reversing the order of row symmetrization and column antisymmetrization can change the image.",
+  "reference_answer": "Write \\(Y_T=AB\\), with \\(A\\) the row sum and \\(B\\) the signed column sum. If two positions in one column hold equal labels, their transposition \\(\\tau\\in C_T\\) fixes \\(v\\). Pair \\(\\gamma\\) with \\(\\gamma\\tau\\) in \\(Bv\\). The two images agree and the signs are opposite. Thus \\(Bv=0\\), hence \\(Y_Tv=0\\).\n\nWithout repeats, the \\(k\\) chosen labels occur at most once each per column, and there are only \\(h_j\\) places in column \\(j\\). Summing gives capacity \\(\\sum_j\\min(k,h_j)=\\sum_{i=1}^{k}\\lambda_i\\) by counting the boxes in the first \\(k\\) rows by columns and then by rows.\n\nFor each \\(1\\le k\\le d\\), choosing the most frequent labels gives count \\(\\sum_{i=1}^k\\mu_i\\). If this exceeds capacity, a column repeats a chosen label and the image vanishes. Both totals equal \\(n\\), so all further padded sums agree. Thus survival implies \\(\\mu\\preceq\\lambda\\). This condition does not specify the placement of labels.\n\nBoth words have sorted content \\((3,1)=\\lambda\\). The first column uses slots 1 and 4. For \\(1211\\) they agree, so \\(AB\\) kills it. For \\(1112\\), \\(B\\) gives \\(1112-2111\\). The first term contributes six copies of \\(1112\\) after the row sum and the second contributes none since its last letter stays 1. Hence the coefficient is 6 and content alone is insufficient. Reversing the order gives \\(BA(1112)=6(1112-2111)\\), whereas \\(AB(1112)=6(1112)-2(2111+1211+1121)\\), with words denoting basis vectors.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Explain the signed cancellation or an equivalent proof for a repeated label before row symmetrization."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Prove the column bound and its row-sum identity."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Connect the capacity calculation to majorization, with the direction of implication justified."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Compute both survival outcomes and the requested coefficient, and demonstrate a change under reversed order on at least one example."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Column capacities give a necessary condition for survival. Words of identical content can behave differently even at equality of the partitions.",
+    "semantic_steps": [
+      {
+        "claim": "A repeated label in one column makes the alternating sum vanish.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "A column of height h can hold at most min(k,h) letters from any k labels without a repetition.",
+        "supporting_nodes": [
+          "concept:probability"
+        ]
+      },
+      {
+        "claim": "The k most frequent letters impose exactly the required partial-sum inequalities for survival.",
+        "supporting_nodes": [
+          "concept:probability"
+        ]
+      },
+      {
+        "claim": "At equal content the survival outcomes differ and reversing the operations changes the map.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-309 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch3_schur_tensor_symmetry.json",
+      "sha256_lf": "a462ac539841410ecd8c0fe82453149b7246343940f96bf8cc37f6ea2d7d8970",
+      "anchor": "qcb-core-plan-309 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/representation-qit-301-311-review.json",
+      "sha256_lf": "34e7f6d8cf9154d45469fa84970c90458bfd820070b33d7094c6dd8a38765067",
+      "anchor": "qcb-core-plan-309 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  }
+}

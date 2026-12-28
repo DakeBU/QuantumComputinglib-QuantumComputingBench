@@ -1,0 +1,49 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v1",
+  "core_id": "qcb-core-plan-305",
+  "reviewer": "/root/fourth_audit",
+  "question_first_solver": "/root/fourth_solver",
+  "method": "independent-question-successor-review",
+  "original_item_digest": "eb1ed6867265f52993db82b527d22750c7a92b07da4656f80d1dbf1325f5e05a",
+  "original_contract_hash": "e429077f607c14a0aae1ee9ac6d5d3846ba00e582c0292a15e7c40c162ef40e1",
+  "successor_contract_hash": "7311439cb3173e118306c96f04ead587899078728d6b00ff0487e3575d32fb5e",
+  "repair_record_digest": "6402c908217923ad359d7905c37d6c5971ad2e86584a42e487349897691cfbbf",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-305 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch3_schur_tensor_symmetry.json",
+      "sha256_lf": "a462ac539841410ecd8c0fe82453149b7246343940f96bf8cc37f6ea2d7d8970",
+      "anchor": "qcb-core-plan-305 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/representation-qit-301-311-review.json",
+      "sha256_lf": "34e7f6d8cf9154d45469fa84970c90458bfd820070b33d7094c6dd8a38765067",
+      "anchor": "qcb-core-plan-305 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "Matrix units": "Choose a basis \\(e_1,\\ldots,e_d\\) and write \\(E_{ab}e_j=\\delta_{bj}e_a\\). The canonical map \\(\\Phi\\) applies each endomorphism to its corresponding factor. For multi-indices \\(a,b,j\\), \\(\\Phi(\\bigotimes_i E_{a_i b_i})e_j=(\\prod_i\\delta_{b_i j_i})e_a\\), where \\(e_j=\\bigotimes_i e_{j_i}\\). Thus the tensor basis maps bijectively to the matrix units on \\(V^{\\otimes n}\\). This proves a linear isomorphism, and factorwise composition proves multiplicativity. When \\(V=0\\), both spaces are zero for \\(n\\ge1\\).",
+    "Conjugation and fixed tensors": "On \\(\\bigotimes_i v_i\\), applying \\(T_\\pi^{-1}\\) gives \\(v_{\\pi(i)}\\) in position \\(i\\). Applying the operators and then \\(T_\\pi\\) places \\(X_{\\pi^{-1}(i)}v_i\\) in position \\(i\\). Hence \\(T_\\pi\\Phi(\\bigotimes_i X_i)T_\\pi^{-1}=\\Phi(\\bigotimes_i X_{\\pi^{-1}(i)})\\). By linearity the fixed operators are exactly the images of the symmetric tensors in \\(E^{\\otimes n}\\) for \\(E=\\operatorname{End}(V)\\). In particular every \\(X^{\\otimes n}\\) and every finite linear combination of such powers is fixed.",
+    "Spanning by powers": "A fixed tensor equals its average over all permutations. Expanding it into simple tensors reduces the converse to averaging \\(X_1\\otimes\\cdots\\otimes X_n\\). That average equals \\(\\frac1{n!}\\sum_{S\\subseteq\\{1,\\ldots,n\\}}(-1)^{n-|S|}(\\sum_{i\\in S} X_i)^{\\otimes n}\\). Indeed, a term using the set of indices \\(D\\) acquires the alternating sum over all \\(S\\supseteq D\\), which vanishes unless \\(D\\) is the whole set. The surviving terms use every index once and give precisely the permutation sum before division by \\(n!\\). Over \\(\\mathbb C\\) this yields a finite power expansion, and \\(\\Phi\\) transfers it to \\(C\\).",
+    "Swap on the infinite basis": "Call the specified diagonal operator \\(M\\) and the swap \\(S\\). On each \\(e_i\\otimes e_j\\), \\(SMS^{-1}\\) gives \\([j=i]e_i\\otimes e_j=M(e_i\\otimes e_j)\\). Thus \\(M\\) is swap invariant. If \\(M=\\sum_{k=1}^r A_k\\otimes B_k\\), taking the coefficient of \\(e_i\\otimes e_j\\) in its own image gives \\(\\delta_{ij}=\\sum_{k=1}^r (A_k)_{ii}(B_k)_{jj}\\). Restricting \\(i,j\\) to \\(1,\\ldots,r+1\\) expresses the identity matrix of rank \\(r+1\\) as a sum of \\(r\\) outer products of rank at most one, a contradiction.",
+    "Where finite dimension matters": "The canonical map fails to be onto for this algebraic tensor square. Matrix units no longer span all endomorphisms by finite sums. For example, the expression \\(\\sum_{i\\ge1}E_{ii}\\otimes E_{ii}\\) acts as \\(M\\) with only finitely many nonzero contributions on each input, but this infinite sum is outside the algebraic tensor product by the rank argument. The averaging and power identity still hold for tensors in the algebraic domain."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "basis_and_action": "Choose a basis of finite complex V. For multi-indices a and b, the tensor of E_(a_i,b_i) maps the tensor basis element indexed by b to that indexed by a and kills every other basis element. These tensors therefore map bijectively to all matrix units. General operators correspond to finite sums of elementary tensors. Conjugation moves both multi-indices by the same permutation, so the factor at output j is X_(π⁻¹(j)). I checked this direction separately on every matrix unit for dimension two and n = 3 under all six permutations, including the non-self-inverse cycles.",
+    "fixed_space": "The bijection carries fixed operators back to the symmetric tensors on End(V). The granted spanning fact gives a finite sum of powers, and a tensor with all factors equal is fixed, proving the reverse implication by linearity. For n = 1 this is just the whole operator space. For zero V and positive n both sides vanish. No assertion that a general operator is a single elementary tensor is needed.",
+    "infinite_basis": "On the algebraic square the equality indicator defines a linear map fixed by swapping inputs and outputs. If it were a sum of h product operators, the diagonal coefficients indexed by i,j would be a sum of h outer products of the diagonal sequences of the factors. The first h+1 coordinates would then give an identity matrix of rank at most h, a contradiction. Equivalently, right coordinate slices recover all the independent projections E_jj from a common finite span. The failed step is surjectivity of the operator-tensor map.",
+    "comparison": "The question-first solution gives the finite rank contradiction while the key uses coordinate slices. Both apply to unrestricted algebraic endomorphisms. I checked the reconstruction's optional inclusion-exclusion proof too. A term using a proper subset of indices has coefficient zero in the alternating sum over supersets. Each term using all n indices occurs once before division by n!, giving the symmetric average over the complex field. The extra proof derives the same permitted result and deserves full credit."
+  },
+  "contract_change_assessment": {
+    "withdrawal_and_revision": "The exact uncertain finding for plan 305 identified the missing finite-dimensional complex domain. The revised question supplies that domain, n ≥ 1, the action convention, a matrix-unit proof and the converse. It separates the countably based algebraic example so its failure of surjectivity cannot contaminate the finite theorem. The power-spanning premise alone could not remove that obstruction in the predecessor.",
+    "contract_and_coverage": "This is a first question version 2 using the v1 question-only schema. Both literal premise lists, the permutation-conjugation core and family, test_public split, graph, nodes, source references and four ordered step assignments remain intact. The four criteria cover basis identification, correct reindexing, fixed spaces and both decisions about the infinite example, and the two directions of the power characterization. The allowed spanning theorem may be applied directly or proved along the way. No topology, completion argument, boundedness condition or separate proof of polarization is required.",
+    "sources_and_limits": "I matched the public nl-v12 item with the native batch 3 Schur tensor symmetry row, its original review, the policy withdrawal and the exact representation-qit-301-311 reader finding. The frozen Leditzky catalog entry and the recorded Corollary 4.8 anchor concern the operator identification in its intended setting. The infinite-dimensional obstruction is established independently here. I checked historical and current catalog metadata, whose scope descriptions differ, without retrieving an external PDF. This bounded mathematical and rubric review gives no formal, human or publication approval and asserts neither equivalence to the predecessor nor a new core."
+  }
+}
