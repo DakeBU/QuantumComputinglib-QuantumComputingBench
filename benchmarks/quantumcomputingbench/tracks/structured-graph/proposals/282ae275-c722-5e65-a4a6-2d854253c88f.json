@@ -1,0 +1,74 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "282ae275-c722-5e65-a4a6-2d854253c88f",
+  "core_id": "candidate:282ae275-c722-5e65-a4a6-2d854253c88f",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "be-product-fresh-ancilla",
+  "split": "train",
+  "pair": "product",
+  "slot": "product1",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "73eda73fd27eff51cdb0ad8c1a7cb0380b7556c96a94e3085206b55c204bdd3a",
+  "contract_hash": "c8c4154b942e26235d2e6913f8599256cab1c08d882ed65b0aa128666379c1e1",
+  "problem": {
+    "assumptions": "Use complex column states on registers L,R,S in this order. L,R start in |0>. The unitary V acts on R,S with clean block B/b. Next U acts on L,S with clean block A/a. The other flag is untouched at each step. S has finite dimension d≥1, a,b>0 and A,B are d×d. A clean block fixes its flag to zero at input and output.",
+    "question": "Choose every universally valid edge in the proposed proof. Give the final block and justify your choices, including any rejected order or cleanup claim.",
+    "response_type": "set",
+    "choices": {
+      "F": "Leaving R untouched after V ⇒ nonzero R sectors make no final clean contribution.",
+      "G": "Independent flags ⇒ arbitrary A and B commute.",
+      "H": "Using both zero projections ⇒ the clean block is AB/(ab).",
+      "J": "Each factor is unitary ⇒ each flag ends deterministically at zero."
+    }
+  },
+  "motif": "implication",
+  "difficulty": {
+    "provisional": "D2",
+    "reason": "Separate a sector argument from a commutation claim."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "F",
+        "H"
+      ]
+    ],
+    "reject_example": [
+      "F",
+      "G",
+      "H"
+    ],
+    "solution": "After V the R=0 term has system amplitude Bψ/b. All terms with R≠0 remain orthogonal to the final clean subspace since U acts as the identity on R. Projecting L to zero retains A/a applied to Bψ/b, giving AB/(ab) on every ψ. Independent flags do not separate the shared system. For instance A=X and B=Z with a=b=1 and idle flags give XZ≠ZX. Unitarity preserves the total norm across sectors but does not force the flags to zero. A Hadamard on R followed by the identity leaves probability 1/2 in R=1.",
+    "rubric": [
+      "Discard nonzero R by orthogonality, then project L to obtain the ordered product.",
+      "Refute commutation on S and deterministic cleanup with explicit unitaries."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "F",
+      "H"
+    ],
+    "source_comparison": "F,H. The R≠0 sector remains orthogonal to the accepted sector. X,Z refute commutation and the Hadamard refutes deterministic cleanup. The rational productCleanBlockCertificate operates on extracted blocks only. Keep the register argument with BE010 in train."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "derivation": "project each flag and substitute both extracted matrices"
+    },
+    {
+      "cards": [
+        "c1"
+      ],
+      "derivation": "refute extra claims with independent flags sharing one system"
+    }
+  ]
+}

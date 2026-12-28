@@ -1,0 +1,71 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "fbf190eb-7b45-57cc-a60c-95f5be521197",
+  "core_id": "candidate:fbf190eb-7b45-57cc-a60c-95f5be521197",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "be-product-fresh-ancilla",
+  "split": "train",
+  "pair": "product",
+  "slot": "product2",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "73eda73fd27eff51cdb0ad8c1a7cb0380b7556c96a94e3085206b55c204bdd3a",
+  "contract_hash": "54a0e4347695c2d00766b8d856b3fc618e62a69e3375c4a05fed23d728d1fb55",
+  "problem": {
+    "assumptions": "Use complex column states on registers L,R,S in this order. L,R start in |0>. The unitary V acts on R,S with clean block B/b. Next U acts on L,S with clean block A/a. The other flag is untouched at each step. S has finite dimension d≥1, a,b>0 and A,B are d×d. A clean block fixes its flag to zero at input and output.",
+    "question": "Instead let U and V use the same flag qubit, initialized and finally projected to zero, with no intermediate reset. Write Uij,Vij for their d×d flag blocks. Choose every condition equivalent to exact agreement with the independent-flag block for a given pair, as a criterion valid across every d≥1. Exhibit failure without the condition and a case of agreement with nonzero off-diagonal blocks.",
+    "response_type": "set",
+    "choices": {
+      "F": "U01 V10=0.",
+      "G": "V10 U01=0.",
+      "H": "The range of V10 lies in the kernel of U01.",
+      "J": "Either V10=0 or U01=0."
+    }
+  },
+  "motif": "failure_repair",
+  "difficulty": {
+    "provisional": "D3",
+    "reason": "Compare two noncommuting return paths and characterize the obstruction."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "F",
+        "H"
+      ]
+    ],
+    "reject_example": [
+      "G"
+    ],
+    "solution": "The shared flag permits the path 0→1→0, so (UV)00=U00 V00+U01 V10. Equality holds exactly when U01 V10=0, equivalently im(V10)⊆ker(U01). For a system projector D let C_D=I⊗(I−D)+X⊗D, a unitary controlled flip of the flag. Write P=|0><0| and Q=|1><1| on a two-dimensional system. U=V=C_P gives actual block I versus expected I−P. U=C_Q,V=C_P agree since QP=0 despite both off-diagonal blocks being nonzero, so J is sufficient but unnecessary. Keeping V=C_P, take U=(I⊗X)C_P. Then U01=|1><0|, so V10 U01=0 but U01 V10≠0. Conversely U=(I⊗X)C_Q gives U01=|0><1|, U01 V10=0 and V10 U01≠0. G and J happen to be equivalent in dimension one, but not for general pairs.",
+    "rubric": [
+      "Expand both intermediate flag paths and state the range/kernel equivalence.",
+      "Use realizable unitaries for leakage, cancellation by orthogonal support and the wrong product order."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "F",
+      "H"
+    ],
+    "source_comparison": "F,H. Expanding (UV)00 leaves U01 V10 as the only extra path. The two flipped-projector examples check both directions of the wrong-order test. In dimension one G and J also work, but neither is equivalent for arbitrary d. Keep with product1."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c3"
+      ],
+      "derivation": "expand over the intermediate flag before comparing with the extracted product"
+    },
+    {
+      "cards": [
+        "c1"
+      ],
+      "derivation": "realize the forbidden and harmless leakage paths with controlled flips"
+    }
+  ]
+}

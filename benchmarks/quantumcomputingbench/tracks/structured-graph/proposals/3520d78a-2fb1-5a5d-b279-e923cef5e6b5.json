@@ -1,0 +1,87 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "3520d78a-2fb1-5a5d-b279-e923cef5e6b5",
+  "core_id": "candidate:3520d78a-2fb1-5a5d-b279-e923cef5e6b5",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "be-postselection-success",
+  "split": "test_public",
+  "pair": "branch",
+  "slot": "branch1",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "bf4f59c10a353ee5e1ff0986880379591e0ee484bd5e7f57e684feef51c1cb58",
+  "contract_hash": "94fe97c2de01d292eb0883acb3dbfd0e72a21a67822b20d8f2f54498ba1feb90",
+  "problem": {
+    "assumptions": "The signal precedes the system. For d≥2, let Jψ=|0>⊗ψ be the clean embedding of C^d. A unitary U satisfies J†UJ=A/α for α>0. The system input ψ has norm one. Accept signal zero and write w=J†UJψ. There is no lower bound on ||Aψ||.",
+    "question": "Use all four steps once to order the specified two-branch proof. Step R must explicitly use both intermediate conclusions. Derive the success formula, discuss both endpoints and explain exactly when normalization is legal.",
+    "response_type": "order",
+    "choices": {
+      "P": "Find p=||w||² by substituting the expression for w.",
+      "D": "Compute w in terms of A, ψ and α.",
+      "R": "Combine the p formula and nonvanishing criterion to give the conditional output and its domain.",
+      "N": "Infer from the expression for w exactly when w is nonzero."
+    }
+  },
+  "motif": "proof_order",
+  "difficulty": {
+    "provisional": "D2",
+    "reason": "Two branches of the argument rejoin only after checking nonvanishing."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "D",
+        "P",
+        "N",
+        "R"
+      ],
+      [
+        "D",
+        "N",
+        "P",
+        "R"
+      ]
+    ],
+    "reject_example": [
+      "P",
+      "N",
+      "D",
+      "R"
+    ],
+    "solution": "D gives w=Aψ/α. The accepted projection JJ†UJψ=Jw has norm ||w|| because J is isometric. P therefore gives p=||Aψ||²/α²∈[0,1]. By D and α>0, N gives w≠0 exactly when Aψ≠0. P and N are independent after D. R uses both to obtain w/√p=Aψ/||Aψ|| exactly for Aψ≠0. At p=0 the input is in the kernel, acceptance never occurs and no normalized accepted state exists. At p=1, ||Aψ||=α, all rejecting amplitudes vanish and the output w is already normalized.",
+    "rubric": [
+      "Compute the accepted vector and squared mass using the isometric embedding.",
+      "Normalize only when allowed and analyze p=0 and p=1."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "D",
+      "P",
+      "N",
+      "R"
+    ],
+    "source_comparison": "D, then P and N in either order, then R. The clean embedding is an isometry and both endpoints are correct. Compression is supplied, not inferred from OperatorBlockEncodingCandidate. The staged exactConsumer root is restricted to qubit dimensions. Keep test_public and reserve the BE007/PLAN008 overlap."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "derivation": "apply the given compression and measure the clean sector"
+    },
+    {
+      "cards": [
+        "c3",
+        "c5"
+      ],
+      "derivation": "test the zero and unit endpoints before conditioning"
+    }
+  ]
+}

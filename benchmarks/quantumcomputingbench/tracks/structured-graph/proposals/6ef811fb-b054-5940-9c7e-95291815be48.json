@@ -1,0 +1,73 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "6ef811fb-b054-5940-9c7e-95291815be48",
+  "core_id": "candidate:6ef811fb-b054-5940-9c7e-95291815be48",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "envelope-support-phase",
+  "split": "test_public",
+  "pair": "envelope",
+  "slot": "envelope2",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "facea8b260fa051c31634a50a608532e8fb405787e90ff60739c4fd75727ff3e",
+  "contract_hash": "a9a797a7fa1666ac4be65216c02162d19f4d92d188c832d56b7b07895e0d5d64",
+  "problem": {
+    "assumptions": "For nonzero f,g in C^M let F=||f||₂ and G=||g||₂. Prepare g/G with a clean leading flag qubit. Preserve each label j and accept flag zero. Fix C>0. The clean coefficient at j should be r_j=f_j/(C g_j) when g_j≠0 and zero otherwise. Leave no scratch. The required unnormalized accepted vector is exactly f/(CG).",
+    "question": "Take M=4, g=(1,1−i,i,0), f=(1,i,0,0), C=1. Negate only r₁ (zero-based). Each reject amplitude multiplier stays √(1−|r_j|²). Select all quantities unchanged by this fault. Compute the success probability and both normalized conditional vectors. Give a measurement distinguishing the two accepted states with certainty.",
+    "response_type": "set",
+    "choices": {
+      "X": "The joint distribution of flag and label in the computational basis.",
+      "Y": "The accepted pure state up to global phase.",
+      "Z": "The probability of flag zero.",
+      "W": "The probability of passing a projection onto f/F conditional on acceptance."
+    }
+  },
+  "motif": "failure_repair",
+  "difficulty": {
+    "provisional": "D2",
+    "reason": "The two branch distributions conceal an orthogonal phase error."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "X",
+        "Z"
+      ]
+    ],
+    "reject_example": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "solution": "G=2, F=√2 and r=(1,(−1+i)/2,0,0). Negating r₁ changes only the sign of the accepted label-1 amplitude. All computational-basis absolute squares are unchanged, including the reject branch. The accepted vectors before normalization are (1,±i,0,0)/2, both of squared norm 1/2. The intended normalized vector u=(1,i,0,0)/√2 and faulty vector v=(1,−i,0,0)/√2 satisfy ⟨u,v⟩=0 and cannot differ only by global phase. The two-outcome measurement {uu†,I−uu†} after acceptance has first-outcome probabilities 1 and 0 respectively, distinguishing them with certainty.",
+    "rubric": [
+      "Compute ratios, success, both normalized vectors and show invariance of joint probabilities.",
+      "Prove orthogonality and specify a perfect distinguishing measurement conditional on success."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "X",
+      "Z"
+    ],
+    "source_comparison": "X,Z. The sign change preserves all joint probabilities. The normalized accepted vectors have inner product zero and the projection onto the first distinguishes them exactly. I authored the same phase example, so retain public exposure and seek a separate independent audit for admission."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c5"
+      ],
+      "derivation": "compute flag-sector weights before and after a relative sign change"
+    },
+    {
+      "cards": [
+        "c4"
+      ],
+      "derivation": "compare the complex conditional vectors by a projective measurement"
+    }
+  ]
+}

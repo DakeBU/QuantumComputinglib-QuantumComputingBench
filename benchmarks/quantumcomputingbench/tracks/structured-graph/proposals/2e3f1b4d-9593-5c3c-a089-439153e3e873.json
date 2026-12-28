@@ -1,0 +1,73 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "2e3f1b4d-9593-5c3c-a089-439153e3e873",
+  "core_id": "candidate:2e3f1b4d-9593-5c3c-a089-439153e3e873",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "marginal-norm-pythagorean",
+  "split": "test_public",
+  "pair": "merge",
+  "slot": "merge2",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "af90ca375f83695c8d3b49c8e1253a8d14bd70d1f411ee96a1026db6b3834a7d",
+  "contract_hash": "0416857715e0c0f6efde98e92c6ba8e1a19c1005d134501f1ff885a05d0411aa",
+  "problem": {
+    "assumptions": "For n≥0 and a real table f on words of n+1 bits define m(f)_b=√(f(b0)²+f(b1)²) for every n-bit prefix b. Norms are Euclidean. A library module that defines the marginal imports a module about state preparation. An import records availability only.",
+    "question": "For real tables f and h characterize exactly when ||m(f)−m(h)||=||f−h||. Select all equivalent conditions valid in arbitrary dimension. Prove the contraction inequality first. Include zero pairs and a signed example. Write f_b=(f(b0),f(b1)) and define h_b likewise.",
+    "response_type": "set",
+    "choices": {
+      "T": "For each b the pair vectors are linearly dependent.",
+      "G": "For each b, ⟨f_b,h_b⟩=||f_b|| ||h_b||.",
+      "D": "For each b at least one pair vanishes or one pair is a positive multiple of the other.",
+      "R": "The two tables have the same norm."
+    }
+  },
+  "motif": "complete_premises",
+  "difficulty": {
+    "provisional": "D3",
+    "reason": "Reconstruct the equality case by resolving every local deficit."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "G",
+        "D"
+      ]
+    ],
+    "reject_example": [
+      "T",
+      "R"
+    ],
+    "solution": "For each b the reverse triangle inequality gives | ||f_b||−||h_b|| |≤||f_b−h_b||. Squaring and summing proves contraction. The difference between the squared right and left norms is 2Σ_b (||f_b|| ||h_b||−⟨f_b,h_b⟩). Each summand is nonnegative by Cauchy–Schwarz, so equality requires and suffices that each vanish. This holds when either pair is zero, including both zero, and for two nonzero vectors exactly when their unit directions coincide, equivalently one is a positive multiple of the other. For n=0 take f=(1,−1), h=(−1,1). The vectors are dependent and have equal norm, but the marginal distance is zero and the original distance is 2√2. For h=2f the distances agree despite unequal norms.",
+    "rubric": [
+      "Prove the contraction and a nonnegative gap decomposition or equivalent local equality argument.",
+      "Treat zero and positive-ray cases separately and refute the remaining criteria."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "G",
+      "D"
+    ],
+    "source_comparison": "G,D. The squared-distance gap is twice a sum of nonnegative Cauchy–Schwarz deficits. Zero pairs are allowed. The signed counterexample rejects both bare dependence and equal total norms. The equality characterization extends the marginal calculation beyond the cited declaration."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c2"
+      ],
+      "derivation": "apply the reverse triangle inequality and decompose the squared distance gap"
+    },
+    {
+      "cards": [
+        "c1",
+        "c2"
+      ],
+      "derivation": "test equality of the real Cauchy–Schwarz bound at each prefix"
+    }
+  ]
+}

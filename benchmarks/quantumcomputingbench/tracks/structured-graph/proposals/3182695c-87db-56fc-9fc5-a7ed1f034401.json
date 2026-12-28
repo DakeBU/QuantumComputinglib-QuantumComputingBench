@@ -1,0 +1,74 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "3182695c-87db-56fc-9fc5-a7ed1f034401",
+  "core_id": "candidate:3182695c-87db-56fc-9fc5-a7ed1f034401",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "marginal-norm-pythagorean",
+  "split": "test_public",
+  "pair": "merge",
+  "slot": "merge1",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "af90ca375f83695c8d3b49c8e1253a8d14bd70d1f411ee96a1026db6b3834a7d",
+  "contract_hash": "096cf2e95d8a490fcb64fed50a8e198a164d34871a10a420c6ed581bc752f5d4",
+  "problem": {
+    "assumptions": "For n≥0 and a real table f on words of n+1 bits define m(f)_b=√(f(b0)²+f(b1)²) for every n-bit prefix b. Norms are Euclidean. A library module that defines the marginal imports a module about state preparation. An import records availability only.",
+    "question": "Choose every valid reasoning step. Derive the norm identity by an explicit reindexing and give a counterexample to any proposed implication about linearity.",
+    "response_type": "set",
+    "choices": {
+      "T": "Pairwise squaring and a bijection (prefix,last bit) ↔ word ⇒ ||m(f)||²=||f||².",
+      "G": "Preservation of every input norm ⇒ m is additive.",
+      "D": "A module import alone ⇒ a theorem about m calls a state-preparation lemma.",
+      "R": "The square root convention ⇒ every component of m(f) is nonnegative."
+    }
+  },
+  "motif": "implication",
+  "difficulty": {
+    "provisional": "D1",
+    "reason": "Test an indexing argument against two shortcuts."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "T",
+        "R"
+      ]
+    ],
+    "reject_example": [
+      "D",
+      "T",
+      "R"
+    ],
+    "solution": "The principal square root gives nonnegative entries. Concatenation maps (b,t) with |b|=n and t∈{0,1} bijectively onto all words of length n+1, including the empty prefix for n=0. Thus ||m(f)||²=Σ_b (f(b0)²+f(b1)²)=Σ_b Σ_t f(bt)²=Σ_{|w|=n+1} f(w)²=||f||². Taking f=(1,0) and h=−f at n=0 gives m(f+h)=0 but m(f)+m(h)=2, disproving additivity and hence linearity. Importing a module makes lemmas available without proving that a particular proof invokes them.",
+    "rubric": [
+      "Square the pair lengths and reindex the full finite sum including the empty prefix.",
+      "Give a signed nonadditivity witness and explain why import is insufficient."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "T",
+      "R"
+    ],
+    "source_comparison": "T,R. The empty prefix and the opposite-sign counterexample are valid. The frozen source uses pairNorm_sq and lastBasisEquiv explicitly. Its import alone does not prove a lemma call. Keep SP005 public. Frozen marginal and normSq_marginal lines 204 and 216 move to 208 and 220 on the reviewed main checkout."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "derivation": "square each pair norm and reindex the sum"
+    },
+    {
+      "cards": [
+        "c1"
+      ],
+      "derivation": "test opposite inputs and distinguish import from proof use"
+    }
+  ]
+}

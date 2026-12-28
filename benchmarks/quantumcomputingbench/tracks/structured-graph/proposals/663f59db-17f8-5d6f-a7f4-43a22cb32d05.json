@@ -1,0 +1,75 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "663f59db-17f8-5d6f-a7f4-43a22cb32d05",
+  "core_id": "candidate:663f59db-17f8-5d6f-a7f4-43a22cb32d05",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "be-postselection-success",
+  "split": "test_public",
+  "pair": "branch",
+  "slot": "branch2",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "bf4f59c10a353ee5e1ff0986880379591e0ee484bd5e7f57e684feef51c1cb58",
+  "contract_hash": "dbc142f2771fc04645d924c82e749d896849790417581f2d836f06f6ec2b987d",
+  "problem": {
+    "assumptions": "The signal precedes the system. For d≥2, let Jψ=|0>⊗ψ be the clean embedding of C^d. A unitary U satisfies J†UJ=A/α for α>0. The system input ψ has norm one. Accept signal zero and write w=J†UJψ. There is no lower bound on ||Aψ||.",
+    "question": "Select every valid implication. Give an explicit one-signal-qubit unitary with a nonzero block and an input on which conditioning fails. For independent restarts derive the effort when success is possible and name the operations that must be costed.",
+    "response_type": "set",
+    "choices": {
+      "F": "A≠0 ⇒ every normalized ψ has a defined conditional state.",
+      "G": "U unitary ⇒ ||Aψ||≤α.",
+      "H": "Aψ≠0 ⇒ independent fresh attempts have finite expected count.",
+      "J": "Efficient implementation of U alone ⇒ bounded expected attempts independent of d for every ψ with Aψ≠0."
+    }
+  },
+  "motif": "implication",
+  "difficulty": {
+    "provisional": "D3",
+    "reason": "Separate existence of a block, overlap and cost using an actual dilation."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "G",
+        "H"
+      ]
+    ],
+    "reject_example": [
+      "G",
+      "H",
+      "J"
+    ],
+    "solution": "Compression gives ||Aψ||=α||J†UJψ||≤α. With a signal qubit and system qubit use U=I⊗|0><0|+X⊗|1><1|, which is unitary on orthogonal sectors. For α=1 the clean block is A=|0><0|≠0 and ψ=|1> has no accepted state. For ψ=√ε|0>+√(1−ε)|1>, success has probability ε for arbitrarily small positive ε even with this one controlled gate. Extending by idle qubits and choosing ε=1/d also gives an unbounded family. Independent fresh attempts at p=||Aψ||²/α²>0 have Pr(T>k)=(1−p)^k and E[T]=Σ_{k≥0}(1−p)^k=1/p=α²/||Aψ||². At p=0 the wait is infinite. Account for fresh input preparation, clean workspace and signal initialization, U including any oracle or cleanup work, and the success measurement on each trial, plus disposal or reset after each of the expected (1−p)/p failures.",
+    "rubric": [
+      "Derive the contraction bound and give a unitary realizing a nonzero block with a kernel.",
+      "Show arbitrarily small positive probability and derive the charged geometric expectation."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "G",
+      "H"
+    ],
+    "source_comparison": "G,H. The controlled flip gives a nonzero block with a kernel. Arbitrarily small positive overlap at fixed dimension disproves uniform effort. Independent fresh preparation is required for the geometric wait calculation. No amplification access is implied."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "derivation": "realize projection onto a proper subspace by a controlled permutation"
+    },
+    {
+      "cards": [
+        "c3",
+        "c4"
+      ],
+      "derivation": "sum fresh-trial tail probabilities and charge preparation on each attempt"
+    }
+  ]
+}

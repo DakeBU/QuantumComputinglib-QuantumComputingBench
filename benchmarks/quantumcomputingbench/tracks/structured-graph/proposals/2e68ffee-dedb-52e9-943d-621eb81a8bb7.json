@@ -1,0 +1,75 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "2e68ffee-dedb-52e9-943d-621eb81a8bb7",
+  "core_id": "candidate:2e68ffee-dedb-52e9-943d-621eb81a8bb7",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "envelope-support-phase",
+  "split": "test_public",
+  "pair": "envelope",
+  "slot": "envelope1",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "facea8b260fa051c31634a50a608532e8fb405787e90ff60739c4fd75727ff3e",
+  "contract_hash": "dd02e4c7d06603b887f738d7b2a1f1fc33e9ad35808f8e4a35446f8e450a65a0",
+  "problem": {
+    "assumptions": "For nonzero f,g in C^M let F=||f||₂ and G=||g||₂. Prepare g/G with a clean leading flag qubit. Preserve each label j and accept flag zero. Fix C>0. The clean coefficient at j should be r_j=f_j/(C g_j) when g_j≠0 and zero otherwise. Leave no scratch. The required unnormalized accepted vector is exactly f/(CG).",
+    "question": "Select a minimal sufficient set of supplied checks that ensures the required branch exists for all inputs passing those checks. Give a unitary completion and derive the success probability. Prove that no single listed check suffices uniformly over all M≥1. Restrict attention to the specified label-preserving model.",
+    "response_type": "minimal_set",
+    "choices": {
+      "X": "Every nonzero target label is occupied by g.",
+      "Y": "|f_j|≤C|g_j| at each occupied reference label.",
+      "Z": "F≤CG.",
+      "W": "For every nonzero target label j, |g_j|≥|f_j|/C whenever g_j≠0."
+    }
+  },
+  "motif": "complete_premises",
+  "difficulty": {
+    "provisional": "D3",
+    "reason": "Distinguish global mass from support and pointwise domination."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "X",
+        "Y"
+      ],
+      [
+        "X",
+        "W"
+      ]
+    ],
+    "reject_example": [
+      "Y"
+    ],
+    "solution": "X supplies target support and Y ensures |r_j|≤1. W is equivalent to Y because the omitted zero-target inequalities are automatic, so {X,W} is another minimal answer. Set r_j=0 at unoccupied labels and s_j=√(1−|r_j|²). The controlled flag matrices [[r_j,−s_j],[s_j,conj(r_j)]] have orthonormal columns and require no residual scratch. Acceptance gives amplitude g_j r_j/G=f_j/(CG) on every label, hence p=F²/(C²G²). A missing label cannot be supplied by any label-preserving map, and a modulus above 1 cannot occur in a unitary entry. For any C>0 take g=(1,2), f=(2C,0). X and Z hold but |r_0|=2. With g=(1,0), f=(0,C), Y, W and Z hold but the second label is absent. These examples exclude any singleton uniformly over M, and can be padded by zeros for M≥2. At fixed M=1, support is automatic and Y, W or Z alone suffices.",
+    "rubric": [
+      "Supply a unitary preserving label and complex phase and compute the exact probability.",
+      "Handle zero denominators and show why every singleton fails in some dimension."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "X",
+      "Y"
+    ],
+    "source_comparison": "Both {X,Y} and {X,W} are minimal. The two witnesses also rule out replacing a missing condition by Z. The quantifier is uniform over dimensions. In dimension one the support test is automatic. The unitary retains complex phases. The open research step supplies context only. Overlap with my experiment."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c5"
+      ],
+      "derivation": "complete each complex contraction to a flag unitary and sum the weights"
+    },
+    {
+      "cards": [
+        "c1"
+      ],
+      "derivation": "separate a missing label from a local magnitude violation"
+    }
+  ]
+}

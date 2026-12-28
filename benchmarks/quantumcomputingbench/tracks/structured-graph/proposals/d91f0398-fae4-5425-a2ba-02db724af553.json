@@ -1,0 +1,74 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "d91f0398-fae4-5425-a2ba-02db724af553",
+  "core_id": "candidate:d91f0398-fae4-5425-a2ba-02db724af553",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "be-lcu-composite-unitary",
+  "split": "dev",
+  "pair": "lift",
+  "slot": "lift2",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "018e67267198c949d9b75894afe677dc137cfc53649952627d51719e669365db",
+  "contract_hash": "f2fbfdcbfbc06d338415608a2c48e912e7362acefe1def1867c1d9ab81422918",
+  "problem": {
+    "assumptions": "Use nonempty finite complex registers (coefficient, selector, system) with column states. P lifts a unitary on the selector. A applies a coefficient unitary controlled by the selector and system basis labels. S permutes system labels separately for each selector. Each lift preserves the other basis labels. Define W=P† S A P.",
+    "question": "Take trivial coefficient and system, A=S=I, selector dimension two, P=H the Hadamard. Replace the final P† by an arbitrary selector unitary Q. Choose every valid implication. Distinguish the single entry from the full inverse using explicit 2×2 examples.",
+    "response_type": "set",
+    "choices": {
+      "K": "Q unitary ⇒ QP unitary.",
+      "R": "QP unitary ⇒ its (0,0) entry equals 1.",
+      "M": "(QP)00=1 ⇒ Q=P†.",
+      "T": "QP=I ⇒ Q=P†."
+    }
+  },
+  "motif": "failure_repair",
+  "difficulty": {
+    "provisional": "D2",
+    "reason": "Distinguish an entire matrix inverse from one projected entry."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "K",
+        "T"
+      ]
+    ],
+    "reject_example": [
+      "K",
+      "M",
+      "T"
+    ],
+    "solution": "QH is unitary since (QH)†(QH)=H†H=I. Taking Q=XH=[[1,−1],[1,1]]/√2 gives QH=X with entry 00 equal to 0, disproving R. Taking Q=ZH=[[1,1],[−1,1]]/√2 gives QH=diag(1,−1), whose entry 00 is 1 although Q≠H†, disproving M. In fact an entry of 1 forces the other entries of the first row and column to vanish, allowing any phase on the remaining diagonal. From QP=I, right multiplication by P† forces Q=P†.",
+    "rubric": [
+      "Use unitary closure and prove uniqueness for the full inverse.",
+      "Give explicit counterexamples to both invalid implications with the required Hadamard."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "K",
+      "T"
+    ],
+    "source_comparison": "K,T. Q=XH and Q=ZH give products X and Z respectively. Equality of the 00 entry allows a free phase on the orthogonal line. BE004 train discusses related stage roles. Keep dev with BE112 and exclude this pair from independent transfer claims."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c2",
+        "c6"
+      ],
+      "derivation": "contrast a unitary product and its selected scalar entry"
+    },
+    {
+      "cards": [
+        "c4",
+        "c6"
+      ],
+      "derivation": "alter the orthogonal complement while keeping the selected entry fixed"
+    }
+  ]
+}

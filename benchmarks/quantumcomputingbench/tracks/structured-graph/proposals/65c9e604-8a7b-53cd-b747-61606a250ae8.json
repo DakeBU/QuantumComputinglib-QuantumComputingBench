@@ -1,0 +1,110 @@
+{
+  "schema_version": "qcb.graph_comparison_draft.v1",
+  "proposal_id": "65c9e604-8a7b-53cd-b747-61606a250ae8",
+  "core_id": "candidate:65c9e604-8a7b-53cd-b747-61606a250ae8",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "track": "non-lean",
+  "exposure": "public_calibration_only",
+  "family": "be-lcu-composite-unitary",
+  "split": "dev",
+  "pair": "lift",
+  "slot": "lift1",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "graph_slice_hash": "018e67267198c949d9b75894afe677dc137cfc53649952627d51719e669365db",
+  "contract_hash": "304f8e766af9040c0bee8f0bd89543476c7da99730c5d757d81ef50bbd39b71b",
+  "problem": {
+    "assumptions": "Use nonempty finite complex registers (coefficient, selector, system) with column states. P lifts a unitary on the selector. A applies a coefficient unitary controlled by the selector and system basis labels. S permutes system labels separately for each selector. Each lift preserves the other basis labels. Define W=P† S A P.",
+    "question": "Give one dependency order for the specified proof of unitarity. Use all four steps once. The closure step explicitly takes all three lift certificates as inputs. Explain why a proof order need not be the execution order, and state that execution order.",
+    "response_type": "order",
+    "choices": {
+      "K": "Certify the controlled system permutation.",
+      "R": "Use adjoint and product closure to certify W.",
+      "M": "Certify the direct sum of coefficient blocks.",
+      "T": "Certify the selector lift by tensoring with identities."
+    }
+  },
+  "motif": "proof_order",
+  "difficulty": {
+    "provisional": "D2",
+    "reason": "Three independent lift certificates feed one closure step."
+  },
+  "reference": {
+    "valid_choices": [
+      [
+        "K",
+        "M",
+        "T",
+        "R"
+      ],
+      [
+        "K",
+        "T",
+        "M",
+        "R"
+      ],
+      [
+        "M",
+        "K",
+        "T",
+        "R"
+      ],
+      [
+        "M",
+        "T",
+        "K",
+        "R"
+      ],
+      [
+        "T",
+        "K",
+        "M",
+        "R"
+      ],
+      [
+        "T",
+        "M",
+        "K",
+        "R"
+      ]
+    ],
+    "reject_example": [
+      "M",
+      "R",
+      "K",
+      "T"
+    ],
+    "solution": "For K the orthogonal selector sectors each carry a permutation matrix on the system, tensored with identity on the coefficient. For M the selector-system sectors carry a direct sum of unitary coefficient matrices. For T tensoring the selector unitary with identities on the other registers preserves unitarity. These certificates are independent and may appear in any order. R uses all three and closure under adjoints and products to certify W. On column states the execution order reads right to left as P, A, S, P†. This order describes operations on data, whereas the proof order reflects dependencies of certificates.",
+    "rubric": [
+      "Justify all three lifts on their actual register and control sectors.",
+      "Use adjoint and product closure and give the separate column execution order."
+    ]
+  },
+  "review": {
+    "status": "ai_reviewed_draft",
+    "question_first_choice": [
+      "K",
+      "M",
+      "T",
+      "R"
+    ],
+    "source_comparison": "Any permutation of K,M,T followed by R works. The three local unitary certificates match ComplexLCU.lean. Column execution is P,A,S,P†. The specified closure dependency makes order alone easy to guess. Require the distinction and the three arguments."
+  },
+  "semantic_steps": [
+    {
+      "cards": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "derivation": "combine three independent unitary lifts by product and adjoint closure"
+    },
+    {
+      "cards": [
+        "c4",
+        "c5"
+      ],
+      "derivation": "read chronological action separately from certificate dependencies"
+    }
+  ]
+}
