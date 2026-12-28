@@ -1,0 +1,100 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v1",
+  "core_id": "qcb-core-plan-218",
+  "supersedes_key": "qcb-core-plan-218-dilated-hermitian-matrix-svt-eigenstructure",
+  "supersedes_item_digest": "568117cff67fd69c6ea6f73b73f70181dee69cf8f0059fd634d0074c0189fe8a",
+  "supersedes_contract_hash": "08bc8eafc4fa42dcd2d8bd5032d055d944f251b0ac47caca944e9937bdd5f8a0",
+  "author": "/root",
+  "key": "qcb-core-plan-218-textbook-question-v2-conditional-output",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Distinguish an algebraic parity identity from the operational success probability of a separately supplied scaled block.",
+  "question": "For a finite square complex matrix \\(A=W\\Sigma V^\\dagger\\) let \\(H=\\left(\\begin{smallmatrix}0&A^\\dagger\\\\A&0\\end{smallmatrix}\\right)\\). Prove that the paired vectors \\((|0,v_i\\rangle\\pm|1,w_i\\rangle)/\\sqrt2\\) form an orthonormal eigenbasis, including at zero singular values. Give all four blocks of \\(f(H)\\) for \\(f\\) defined on the signed spectrum and simplify its action on \\(|0,\\psi\\rangle\\) for each definite parity.\n\nFor unit \\(\\psi\\), separately suppose a unitary with additional signal wires has clean block \\(f(H)/\\alpha\\), where \\(\\alpha>0\\). Derive the probability of signal success, the normalized selected state when it exists and what can be predicted about the dilation qubit. Is success automatic? Give a strictly intermediate probability and a zero-success example. No implementability of arbitrary \\(f\\) is assumed.",
+  "reference_answer": "The adjoint interchanges the two off-diagonal blocks and takes their adjoints, returning \\(H\\). It sends \\(|0,v_i\\rangle\\) to \\(\\sigma_i|1,w_i\\rangle\\) and \\(|1,w_i\\rangle\\) to \\(\\sigma_i|0,v_i\\rangle\\).\n\nFor \\(s=\\pm1\\), let \\(z_i^s=(|0,v_i\\rangle+s|1,w_i\\rangle)/\\sqrt2\\). Then \\(Hz_i^s=s\\sigma_i z_i^s\\) and \\(\\langle z_i^s,z_j^t\\rangle=\\delta_{ij}(1+st)/2\\). The \\(2N\\) vectors exhaust dimension \\(2N\\) for an \\(N\\)-by-\\(N\\) input, even when two paired eigenvalues both vanish.\n\nWriting \\(E=f_{\\rm even}(\\Sigma)\\), \\(O=f_{\\rm odd}(\\Sigma)\\), the two spectral projectors for each pair have equal diagonal terms and opposite off-diagonal terms. Summing their weighted outer products gives \\(f(H)=\\left(\\begin{smallmatrix}VEV^\\dagger&VOW^\\dagger\\\\ WOV^\\dagger&WEW^\\dagger\\end{smallmatrix}\\right)\\). The function values need not be real, so no conjugation of \\(O\\) enters the upper block.\n\nEven parity gives \\(|0\\rangle V f(\\Sigma)V^\\dagger\\psi\\), odd parity gives \\(|1\\rangle W f(\\Sigma)V^\\dagger\\psi\\). The zero vector satisfies these identities as well. Neither formula supplies a unitary for an arbitrary scalar function.\n\nLet \\(y=f(H)|0,\\psi\\rangle\\). The successful signal branch is \\(y/\\alpha\\), of probability \\(\\|y\\|^2/\\alpha^2\\). For \\(y\\ne0\\) the normalized branch is \\(y/\\|y\\|\\), giving the stated parity label with certainty conditional on success. The rejected branch is unspecified. With \\(f(x)=x\\) and \\(\\alpha=1\\), \\(A=[1/2]\\) gives \\(1/4\\), and \\(A=[0]\\) gives zero and no conditional state. Both blocks exist, for example by adjoining a signal rotation of cosine \\(1/2\\) or zero to the Pauli X on the dilation bit.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Establish the directed block actions or equivalent matrix relations. Hermiticity may be used directly from the displayed blocks."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Prove eigenvalues, orthogonality and completeness without dividing by a singular value."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Give all four blocks with correct orientation and signs, including the zero mode."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Derive both actions and distinguish the dilation label from implementation success."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "State the scale, conditional normalization, success limitations and two realizable examples."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Parity selects a dilation sector algebraically. Signal postselection can still fail or even have zero probability.",
+    "semantic_steps": [
+      {
+        "claim": "The off-diagonal adjoint pairing makes the dilation Hermitian.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "Paired sums and differences diagonalize the full space.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "The spectral expansion separates the even and odd parts.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "The first block column has only one possible occupied sector under definite parity.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "Condition only on a nonzero selected vector.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-218 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-218 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-218 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  }
+}

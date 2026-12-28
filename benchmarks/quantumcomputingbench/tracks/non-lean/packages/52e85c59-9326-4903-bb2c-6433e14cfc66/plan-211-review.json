@@ -1,0 +1,67 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v2",
+  "core_id": "qcb-core-plan-211",
+  "reviewer": "/root/third_audit",
+  "question_first_solver": "/root/third_solver",
+  "method": "independent-question-convention-successor-review",
+  "original_item_digest": "956c29f294371de27e9ec45ec5196f99962ce8a623ede5e3b3285f52d19ab01c",
+  "original_contract_hash": "a49bb61ba270d6d2c8c2c6d2b7cd4283dd47c02a607dcbcc7f93e9705743917e",
+  "successor_contract_hash": "0c6bb40a68c9b1ab87106b7b944b3a12eff785e24a2f49dda7f161d055cc4cb3",
+  "repair_record_digest": "6fb5e664727771fe80324de4d920d2d5a2e1c28d0a40af22d82de947978038fb",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-211 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-211 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-211 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "completion": "For N=3 and s=2, support on the full leading 2 by 2 square saturates its rows and columns. The last row and column can meet only each other and need two copies. In general each side has Ns−|supp A| deficit slots. Pair the slots arbitrarily across sides, marking every added edge zero even when it parallels a true edge.",
+    "routing": "In a d-regular remainder with d>0, d|X| edges from any column set X end at neighbors with capacity d|Γ(X)|. Hall gives a perfect matching. Remove its individual edge copies and repeat down to d=0. Each matching gives a bijection j↦c(j,ℓ), hence a reversible label-controlled permutation, extended by identity on unused labels.",
+    "block": "For each active (ℓ,j) load signal amplitude a=m(ℓ,j)A[c(j,ℓ),j] with m=1 exactly for true edges. The column (a,√(1−|a|²))ᵀ extends to a unitary. Route j, then undo D. Clean entry (i,j) is (1/s)∑ℓ δ[i,c(j,ℓ)]m(ℓ,j)A[i,j]=A[i,j]/s. The minimal label width is ⌈log₂ s⌉, zero at s=1 and two at s=3, where three amplitudes are 1/√3 and the fourth is zero.",
+    "scale": "Every clean compression is contractive, so α≥‖A‖₂. An all-ones s by s block surrounded by zeros has norm s. The prescribed equal-weight sum always uses s, while a particular A can admit a smaller scale, e.g. I at scale 1 for s>1. Abstractly the norm is attainable by dilating the contraction A/‖A‖₂ via its SVD. At s=1 the unit maximum entry already forces α≥1."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "feasibility": "For diag(1,J₂) at degree two, any added edge must touch the first vertex on each side. That pair already has a true edge. In the independent J₂ plus zero example the isolated vertices need two copies at their sole available pair. Both obstructions hold even though the maximum degree constraint is met.",
+    "decomposition": "There are Ns minus the number of true entries many free slots per side. Pairing them preserves every existing edge as a separate copy. At residual degree d>0 the capacity of the neighbors of X is d times their cardinality, at least d|X|. Hall therefore gives a perfect matching in the underlying graph. Removing one matching copy at each vertex decreases all degrees together, so iteration uses every copy once.",
+    "selection": "Retaining the matching label permits an inverse permutation on each label sector. For each sector the success column is a scalar of modulus at most one times a standard basis vector. The scalar must vanish on dummy copies even at occupied pairs. Summing the resulting partial weighted permutations gives A exactly. Preparation and its adjoint weight each by 1/s.",
+    "width_and_scale": "A binary space must fit s orthogonal labels, giving ceiling log₂(s) wires. The one-dimensional case takes zero wires. Three labels fit in four dimensions with a vanishing fourth coefficient. Compression bounds the operator norm by the scale. A normalized uniform vector on the all-ones s-square realizes norm s, while the identity itself is unitary and admits scale one for a larger sparsity bound."
+  },
+  "contract_change_assessment": {
+    "repair": "The predecessor conflated a padded edge with a true nonzero and omitted a way to distinguish coincident edges. The new task tests the possible failure of simple padding and expressly supplies access to the per-copy mask. A bare address lookup alone cannot distinguish those copies.",
+    "source_scope": "The local record of Section 9.7 and equations 9.77–9.80 motivates matching and averaging. The same-size multigraph completion, mask and arbitrary active count are explicit parts of this reviewed question. The proof gives no matching synthesis or gate complexity bound.",
+    "grading": "Both degree induction and a direct multigraph edge-coloring proof receive credit. The criteria test exact averaging, boundary widths and a worst-case lower bound separately from the possibility of a better individual encoding.",
+    "contract_comparison": "The nine-field contract moves from a49bb61ba270d6d2c8c2c6d2b7cd4283dd47c02a607dcbcc7f93e9705743917e to 0c6bb40a68c9b1ab87106b7b944b3a12eff785e24a2f49dda7f161d055cc4cb3. The only changes are to question and conventions. This first correction retains the qsc-sparse-block-encoding family, test_public split, graph and source references, literal assumptions and five-step count."
+  },
+  "convention_change_assessment": {
+    "selector": "The withdrawn Hadamard assertion would prepare 2^s basis states. The revised unitary specifies the desired active column and uses its adjoint, so the unused binary states contribute zero even for a non-power-of-two count.",
+    "scale_and_routing": "Each matching is a bijection of the two index sets even when distinct matchings use parallel copies. Unit coefficients at unit scale determine this particular average. They do not prescribe a minimum over other encodings."
+  },
+  "original_conventions": [
+    "c(j,ell) is the row matched to column j in the ell-th matching",
+    "D = H^{tensor s} creates the uniform superposition over the s matchings",
+    "LCU subnormalization equals the coefficient 1-norm of the decomposition"
+  ],
+  "successor_conventions": [
+    "Each labeled matching \\(\\ell\\) gives a permutation \\(j\\mapsto c(j,\\ell)\\) from columns to rows. Parallel copies are distinct edges.",
+    "A unitary \\(D\\) prepares the uniform positive superposition of the \\(s\\) active labels from binary zero. Use \\(D^\\dagger\\) to unprepare. Unused labels have zero prepared amplitude.",
+    "At scale \\(\\alpha>0\\) the selected clean block equals \\(A/\\alpha\\). Each of the \\(s\\) masked matching blocks is used at unit scale with coefficient one."
+  ],
+  "changed_contract_fields": [
+    "question",
+    "conventions"
+  ]
+}

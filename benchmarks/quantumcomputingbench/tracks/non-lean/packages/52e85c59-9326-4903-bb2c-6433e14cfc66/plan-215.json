@@ -1,0 +1,104 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v2",
+  "core_id": "qcb-core-plan-215",
+  "supersedes_key": "qcb-core-plan-215-hermitian-sparse-block-encoding-prop924",
+  "supersedes_item_digest": "576ff269c4242c5a9080540a6009923b6f34ab1f07e5ad9fdd42381baca1176d",
+  "supersedes_contract_hash": "9cb0aedd8030285cd5f97d489c9ea972aa6937f1c24c07fd1515d902846d5bd6",
+  "author": "/root",
+  "key": "qcb-core-plan-215-textbook-question-v2-signed-swap",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Remove the erroneous principal-root conjugation convention. Refute the universal square-root contraction and require a sign-aware Hermitian repair.",
+  "question": "Let \\(N=2^n\\) and suppose every column has exactly \\(s\\ge1\\) distinct nonzero entries. Use a reversible location enumeration supplied by \\(O_c\\). On clean inputs a unitary \\(B\\) prepares\n\\[\nB|Jj\\rangle=s^{-1/2}\\sum_{i:A_{ij}\\ne0}\n |i\\rangle(\\sqrt{A_{ij}}|0\\rangle+\\sqrt{1-|A_{ij}|}|1\\rangle)|j\\rangle|0\\rangle ,\n\\]\nwhere \\(J\\) embeds the system with the first address and both flags zero. Let \\(S\\) swap the two address-flag pairs. Derive the clean block of \\(B^\\dagger S B\\), verify its global Hermitian and unitary properties, and decide whether the clean block must equal \\(A/s\\). Test negative real diagonal and negative real off-diagonal entries as well as nonreal conjugate pairs.\n\nNow allow a modified loader with real nonnegative success magnitude and an address-dependent phase on the swap. Construct an exact Hermitian unitary sandwich giving \\(A/s\\), including the zero-entry phase convention. State what extra phase access this repair requires.",
+  "reference_answer": "Write \\(b_{ij}=\\sqrt{A_{ij}}\\). Then \\(|b_{ij}|^2=|A_{ij}|\\), and the rejected flag supplies \\(1-|A_{ij}|\\). Different addresses in a column are orthogonal, and different columns retain distinct system indices. Thus the selected input columns form an isometry admitting a unitary extension.\n\nOverlap of \\(BJ|i\\rangle\\) with \\(SBJ|j\\rangle\\) forces the two enumerated addresses to be \\(j\\) and \\(i\\) respectively. Each inner flag meets a fixed zero. Hermitian support ensures one pair when \\(A_{ij}\\ne0\\), none otherwise. The clean entry on the support is \\(b_{ij}\\overline{b_{ji}}/s\\).\n\nSince \\(S=S^\\dagger=S^{-1}\\), the sandwich by the unitary \\(B\\) is Hermitian and unitary. On a negative diagonal entry the product is \\(|b_{ii}|^2=|A_{ii}|\\) for either root. In particular \\(A=[-1]\\) gives \\(+1\\).\n\nFor a negative real conjugate pair both principal roots are \\(i\\sqrt{|A_{ij}|}\\), giving the positive magnitude. For example \\(A=-X,s=1\\) has the wrong sign in both off-diagonal positions. Off the cut, conjugating the argument negates its principal phase, so \\(\\overline{\\sqrt{A_{ji}}}=\\sqrt{A_{ij}}\\) and the product recovers \\(A_{ij}\\). This includes positive real entries.\n\nUse \\(B_+\\) with success amplitude \\(\\sqrt{|A_{ij}|}\\) and the same rejected magnitude. Before swapping, multiply the full basis word with addresses \\(i,j\\) by \\(z_{ij}=A_{ij}/|A_{ij}|\\) on the support and one elsewhere, independent of both flags. The weighted swap \\(S_z\\) is a unitary permutation with phases and \\(S_z^2=I\\) since \\(z_{ji}=\\bar z_{ij}\\). Thus \\(B_+^\\dagger S_z B_+\\) is Hermitian and unitary. Its compression on the support is \\(z_{ij}\\sqrt{|A_{ij}|}\\sqrt{|A_{ji}|}/s=A_{ij}/s\\). It vanishes off support. This requires coherent access to the directed entry phase, including negative diagonal signs, with any additional work cleaned. The original root oracle alone is not charged as such an implementation.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Use the stated success amplitude and complementary flag consistently in the compression. A separate extension proof for the given unitary is optional."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Derive the conjugated product, including why rejected components vanish."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Prove both global properties and give a signed diagonal obstruction."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Check the cut explicitly and derive the nonreal conjugate-pair result."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "Require a phase convention on every address pair, global unitarity and Hermiticity, the correct entry and a stated access cost. Equivalent sign-aware constructions count."
+    }
+  ],
+  "exposition": {
+    "core_summary": "A Hermitian sandwich can encode the wrong sign. A magnitude loader with a phase-weighted swap handles negative real and nonreal entries.",
+    "semantic_steps": [
+      {
+        "claim": "Each branch has unit squared mass before uniform weighting.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "Swapping both pairs restricts the overlap to two success flags.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "A globally Hermitian unitary need not have the desired compression.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "The principal branch fails along the negative real cut.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "A directed phase on the swap restores the exact block.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-215 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-215 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-215 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  },
+  "conventions": [
+    "Use the principal square root with argument in \\((-\\pi,\\pi]\\) on nonzero inputs. Complex conjugation in the bra acts after taking that root.",
+    "A Hermitian encoding at scale \\(s\\) requires a globally Hermitian unitary and clean compression \\(A/s\\). There are \\(n+2\\) selected qubits."
+  ]
+}

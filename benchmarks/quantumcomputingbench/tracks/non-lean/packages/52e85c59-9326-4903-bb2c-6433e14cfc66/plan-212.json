@@ -1,0 +1,100 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v1",
+  "core_id": "qcb-core-plan-212",
+  "supersedes_key": "qcb-core-plan-212-sparse-lcu-entry-evaluation-prop919",
+  "supersedes_item_digest": "970c5ba0f50e0dd502278b4dc174d90ea437909bbaf2877765b536179388b15d",
+  "supersedes_contract_hash": "1201dab4cf42e463d57cb0962a984e22769a267e55b38e1da78c8de04bbf86fc",
+  "author": "/root",
+  "key": "qcb-core-plan-212-textbook-question-v2-multiplicity",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Preserve the stated Hermitian selector and its register. Replace the unconditional collapse with a necessary and sufficient routing condition and explicit failure cases.",
+  "question": "Let \\(1\\le s\\le N\\). Here \\(|0^s\\rangle\\) literally uses \\(s\\) wires, although only \\(s\\) labels are active. Take a Hermitian unitary \\(D\\) with the stated first column on these labels. Use column vectors and \\(|A_{ij}|\\le1\\). Starting with signal and label zero, apply \\(D\\) on the label. At every active \\((\\ell,j)\\) rotate the signal from zero to the column \\((A_{c(j,\\ell),j},\\sqrt{1-|A_{c(j,\\ell),j}|^2})^T\\), preserving both indices. Next permute \\(j\\) to \\(c(j,\\ell)\\) conditioned on the label, then apply \\(D\\) again. Unused labels have unitary, label-preserving oracle extensions.\n\nCompute the clean entry for row \\(i\\), input \\(j\\), keeping every routing multiplicity. Give a necessary and sufficient condition for the block to equal \\(A/s\\), with explicit double-hit and missing-hit counterexamples to the permutation-only assertion. If entry loads are multiplied by binary masks depending on the label and input column, characterize when they repair the circuit. Is a tensor of Hadamards on the whole label register a valid default?",
+  "reference_answer": "On input \\(|0,0^s,j\\rangle\\), the first two steps give \\(s^{-1/2}\\sum_\\ell(A_{c(j,\\ell),j}|0\\rangle+\\sqrt{1-|A_{c(j,\\ell),j}|^2}|1\\rangle)|\\ell,j\\rangle\\). Zero entries have zero signal-success amplitude here.\n\nAfter routing, the last ket becomes \\(|\\ell,c(j,\\ell)\\rangle\\). Since \\(D=D^\\dagger\\), the final clean label bra pulled back through \\(D\\) is \\(s^{-1/2}\\sum_{\\ell'}\\langle\\ell'|\\). The zero signal bra kills the entire one component. Label orthogonality imposes \\(\\ell'=\\ell\\).\n\nThe row bra contributes \\(\\delta_{i,c(j,\\ell)}\\). Writing \\(h_{ij}=\\#\\{\\ell:c(j,\\ell)=i\\}\\), the entry is \\(s^{-1}\\sum_\\ell A_{c(j,\\ell),j}\\delta_{i,c(j,\\ell)}=h_{ij} A_{ij}/s\\). Equality to \\(A_{ij}/s\\) for all entries holds exactly when \\(h_{ij}=1\\) on the support. No constraint follows on zero entries.\n\nLet \\(N=s=2\\) and both routes be identity. With \\(A=I\\) the block is \\(I\\), twice the requested \\(I/2\\). With \\(A=X\\) the bit flip, every true entry is missed and the block is zero. A Hadamard on the low selector wire and identity on the other realizes the required Hermitian selector for these labels.\n\nFor binary masks \\(m_{\\ell j}\\), replace the success amplitude by \\(m_{\\ell j}A_{c(j,\\ell),j}\\) and adjust its complementary amplitude to keep unit norm. The exact condition becomes \\(\\sum_{\\ell:c(j,\\ell)=i}m_{\\ell j}=1\\) at each nonzero. Such masks exist exactly when every nonzero is hit at least once. A full \\(s\\)-wire Hadamard prepares \\(2^s\\) labels, strictly more than \\(s\\) for all positive integers \\(s\\).",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Account for the prepared coefficient and entry load. Immediate projection is valid if the rejected signal contribution is accounted for."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Justify the tested label and signal overlaps or an equivalent projected-block calculation, including why the final D has the required row."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Derive the necessary and sufficient support condition, not just a sufficient matching promise."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Show both failures with admissible reversible routing and a valid selector."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "Give the masked condition and feasibility test, and distinguish active labels from the literal wire count."
+    }
+  ],
+  "exposition": {
+    "core_summary": "For the unmasked oracle the clean entry contains the number of matching hits. The target needs exactly one hit on each nonzero.",
+    "semantic_steps": [
+      {
+        "claim": "Expand the uniform label state and actual success amplitudes.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "The output bra tests the same label superposition.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "System matching leaves a hit count.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "Permutations separately can overcount and omit entries.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "A mask removes excess hits but cannot create missing ones.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-212 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-212 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-212 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v2",
+  "core_id": "qcb-core-plan-219",
+  "reviewer": "/root/third_audit",
+  "question_first_solver": "/root/third_solver",
+  "method": "independent-question-convention-successor-review",
+  "original_item_digest": "2387018c64ae8b443f7d0dc49ebb1c814f123a3d08e5575f01c1597ddc3b6d0e",
+  "original_contract_hash": "fc763e6b01528c5b2ed8a9eb0903d4ecaa87ae18bdbcd6c6fea67ef82e3cba05",
+  "successor_contract_hash": "11d2f13910db2a4e39f52f72d1de151abea742ffa079d3f79171b025e39e07c2",
+  "repair_record_digest": "16af7b169c86e0d93e80add04c8ce49d2ccf92643255ccc6b60d25f6a2411630",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-219 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-219 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-219 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "example": "Let V=I, Σ=diag(2,1) and W=[[1,1],[1,−1]]/√2. Then A=WΣ has trace 1/√2 and determinant −2, hence distinct real eigenvalues. It is nonnormal since WΣ²W† differs from Σ². Its singular values are distinct and positive.",
+    "obstructions": "W†A²V=ΣWΣ has nonzero off-diagonal entries, excluding every balanced scalar g. Also A²=[[3,1/2],[1,3/2]] is nonnormal since the first row and column have different norms. Both same-basis forms are normal even for complex g. Common permutations and paired phases exhaust the SVD freedom here and preserve these obstructions.",
+    "scope": "The non-Hermitian diagonal matrix diag(i,2) with V=I, W=diag(i,1) admits its square in balanced form with g(1)=i,g(2)=4 and in both same-basis forms with g(1)=−1,g(2)=4. For normal A, V†W commutes with Σ² but can mix repeated singular spaces. Take A=[[0,1],[1,0]], Σ=V=I and W=A. Then V†W is off diagonal.",
+    "reciprocal": "Since A†=VΣW†, its balanced reciprocal is VΣ⁻¹W†=A⁻¹ by direct multiplication. Applying it to A instead gives WΣ⁻¹V†=(A†)⁻¹. At zero the reciprocal is undefined and an inverse cannot exist. Assigning zero there yields the pseudoinverse of A when applied in the first orientation."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "witness": "The proposed A has A†A=diag(4,1), while (AA†)₁₁=5/2. Trace 3/√2 and determinant 2 give discriminant −7/2, so complex diagonalizability and invertibility both hold. Direct multiplication gives rows (1,−3/2) and (3,−1/2) for A².",
+    "three_forms": "The off-diagonal entries of W†A²V are −√2 and √2, excluding a balanced diagonal middle. The first diagonal entry of A²(A²)† minus that of (A²)†A² equals 13/4−10=−27/4. This excludes both same-basis forms since unitary conjugation of any complex diagonal is normal. In the independent reflection example the analogous difference is −3/4 and the characteristic discriminant is 17/2.",
+    "gauge_and_scope": "Distinct positive singular values force paired basis phases up to a common permutation. These preserve off-diagonal nonvanishing and cannot remove nonnormality. With repeated singular values the normal X admits W=X, V=I and Σ=I, making V†W off diagonal. The non-Hermitian iI has square −I, realized by a constant right transform.",
+    "inverse": "Applying the reciprocal to A† reverses the singular bases and gives VΣ⁻¹W†. Multiplying on the left or right by A cancels the corresponding basis and inverse singular factors. The same operation on A gives the inverse of its adjoint. A zero singular value prevents a two-sided inverse."
+  },
+  "contract_change_assessment": {
+    "repair": "The predecessor used the balanced obstruction to dismiss all forms and left the reciprocal domain implicit. The new existential problem asks separately about each form, allows independent complex functions, explicitly requires invertibility and tests the zero boundary.",
+    "source_scope": "The local discussion after equation 10.23 motivates the generic power obstruction and the invertible reciprocal. The all-three exclusion and gauge analysis are checked by example. No efficient reciprocal implementation near zero is claimed.",
+    "grading": "The criteria require an admissible diagonalizable example and logically separate exclusions, plus a successful non-Hermitian case, repeated-value gauge test and adjoint orientation. Nonnormality of the original alone would not establish nonnormality of its square.",
+    "contract_comparison": "The nine-field contract moves from fc763e6b01528c5b2ed8a9eb0903d4ecaa87ae18bdbcd6c6fea67ef82e3cba05 to 11d2f13910db2a4e39f52f72d1de151abea742ffa079d3f79171b025e39e07c2. The only changes are to question and conventions. This first correction retains the qsc-singular-value-transformation family, test_public split, graph and source references, literal assumptions and five-step count."
+  },
+  "convention_change_assessment": {
+    "bases": "A separate eigenvector matrix P removes the accidental identification of the eigenbasis with V. The three displayed outer pairs unambiguously specify the allowed transforms.",
+    "repetition_and_domain": "Equal function values on a repeated singular subspace do not force its chosen left and right bases to differ by phases alone. Removing that historical assertion permits the X witness. Restricting the reciprocal to nonzero singular values matches the explicit inversion premise."
+  },
+  "original_conventions": [
+    "g(Sigma) denotes a diagonal function of the singular values",
+    "A is normal exactly when W = V up to phases, the special case where V^dagger W is diagonal"
+  ],
+  "successor_conventions": [
+    "\\(P\\) is an eigenvector matrix. \\(V,W\\) are the right and left singular bases. An allowed outer pair uses only these specified bases as displayed.",
+    "Apply a scalar function diagonally to the nonnegative singular values. Repeated values receive equal outputs. The reciprocal comparison uses nonzero singular values only."
+  ],
+  "changed_contract_fields": [
+    "question",
+    "conventions"
+  ]
+}

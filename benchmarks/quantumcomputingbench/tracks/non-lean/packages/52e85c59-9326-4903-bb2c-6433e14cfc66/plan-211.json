@@ -1,0 +1,105 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v2",
+  "core_id": "qcb-core-plan-211",
+  "supersedes_key": "qcb-core-plan-211-s-sparse-konig-matching-decomposition",
+  "supersedes_item_digest": "956c29f294371de27e9ec45ec5196f99962ce8a623ede5e3b3285f52d19ab01c",
+  "supersedes_contract_hash": "a49bb61ba270d6d2c8c2c6d2b7cd4283dd47c02a607dcbcc7f93e9705743917e",
+  "author": "/root",
+  "key": "qcb-core-plan-211-textbook-question-v2-masked-matchings",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Retain the regular pattern promise for the decomposition. Test its feasibility on the original support and replace the incorrect uniform-label convention. Separate a worst-case scale from an optimal scale for one matrix.",
+  "question": "For a square matrix with row and column support sizes at most \\(s\\), let \\(1\\le s\\le N\\) and \\(\\|A\\|_{\\max}=1\\). Interpret the promised padding as a regular bipartite **multigraph** on the original row and column sets. Each true entry occurs once. Extra edge copies carry zero by an explicit per-edge mask, available to the supplied amplitude oracle. Can every support be completed using only previously empty positions without multiplicities? Prove your conclusion and construct the promised padding in general.\n\nProve a decomposition into \\(s\\) perfect matchings, justify the controlled permutation oracle, and show how the masked entry loads and a uniform active-label selector give the block \\(A/s\\). Count the label wires in a minimal binary register and discuss \\(s=1\\) and \\(s=3\\). Explain why \\(s\\) is sharp as a worst-case scale and whether a particular matrix can have a smaller scale. No gate complexity for building the oracles is assumed.",
+  "reference_answer": "At \\(s=2\\), the support of \\(\\operatorname{diag}(1,J_2)\\), with \\(J_2\\) all ones, leaves just the first row and first column deficient by one. Their intersection is occupied, so adding a new simple edge cannot work. In general the two sides have the same total deficit \\(sN-|\\operatorname{supp}A|\\). Pair row and column deficit slots arbitrarily. Each added edge is a separate copy carrying zero, even at an occupied position.\n\nFor any set of columns \\(X\\), all \\(s|X|\\) incident edge copies land in neighbors of total degree \\(s|N(X)|\\). Thus Hall's condition holds since \\(s>0\\). Choose one actual edge copy per matched pair. Remove the perfect matching and repeat at positive residual degree. After exactly \\(s\\) removals every edge copy has been used once.\n\nMatching \\(\\ell\\) sends each column \\(j\\) to a distinct row \\(c(j,\\ell)\\) and covers every row. Retaining the label makes the union a controlled permutation, extended by identity on inactive labels. Write \\(b_{\\ell j}=A_{c(j,\\ell),j}\\) for a true copy and zero for a dummy one. For each label, rotate a clean signal to have success amplitude \\(b_{\\ell j}\\), then permute the system. Its clean matrix \\(B_\\ell\\) has only that one possible entry per column. The masks give \\(\\sum_\\ell B_\\ell=A\\).\n\nPreparation and its adjoint each contribute \\(1/\\sqrt{s}\\) per active label, so the selected block is \\(\\sum_\\ell B_\\ell/s=A/s\\). The minimal binary width is \\(\\lceil\\log_2s\\rceil\\). For one label no wires are needed. For three labels use two wires with vector \\((1,1,1,0)/\\sqrt3\\), not the four-label Hadamard state. Any unitary completion of that column suffices.\n\nAny compression of a unitary has norm at most one, so \\(\\alpha\\ge\\|A\\|_2\\). An \\(s\\)-by-\\(s\\) all-ones block embedded in zeros attains norm \\(s\\). Conversely \\(I_N\\) has scale one even when the supplied sparsity bound \\(s\\) is larger. This is an oracle calculation, without a gate-cost claim for finding the matchings or implementing the selector.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Exhibit a forced collision and give a degree-correct construction without changing any true entry."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Prove the decomposition of edge copies. Degree counting with Hall and induction or an equivalent multigraph edge-coloring argument suffices."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Justify inverse routing and why the entry lookup must respect copy identity."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Derive the scale and both boundary examples, including unused labels."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "Give both a worst-case obstruction and a matrix allowing improvement when s exceeds one."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Regularization needs labeled dummy copies in general. Uniform selection of the masked matching blocks gives the worst-case sharp scale s.",
+    "semantic_steps": [
+      {
+        "claim": "A simple support completion can fail, while labeled multigraph padding always works.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "Repeated perfect matching extraction partitions the edge copies.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "A matching is a permutation and its mask distinguishes true entries.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "A uniform active selector averages the matching blocks.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "The worst-case scale is necessary but need not be individually minimal.",
+        "supporting_nodes": [
+          "concept:complexity"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-211 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-211 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-211 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  },
+  "conventions": [
+    "Each labeled matching \\(\\ell\\) gives a permutation \\(j\\mapsto c(j,\\ell)\\) from columns to rows. Parallel copies are distinct edges.",
+    "A unitary \\(D\\) prepares the uniform positive superposition of the \\(s\\) active labels from binary zero. Use \\(D^\\dagger\\) to unprepare. Unused labels have zero prepared amplitude.",
+    "At scale \\(\\alpha>0\\) the selected clean block equals \\(A/\\alpha\\). Each of the \\(s\\) masked matching blocks is used at unit scale with coefficient one."
+  ]
+}

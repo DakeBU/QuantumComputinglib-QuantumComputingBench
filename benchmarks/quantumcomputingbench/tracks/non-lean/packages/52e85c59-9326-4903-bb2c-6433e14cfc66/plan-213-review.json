@@ -1,0 +1,65 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v2",
+  "core_id": "qcb-core-plan-213",
+  "reviewer": "/root/third_audit",
+  "question_first_solver": "/root/third_solver",
+  "method": "independent-question-convention-successor-review",
+  "original_item_digest": "25309f761a99ded35bf244e4492c4586faf0237b0cf08117241262e92d77f079",
+  "original_contract_hash": "c7e8244f55e3f25cec790d369793e6257efd20760cfce3135b63975363430158",
+  "successor_contract_hash": "ae016e05cef8aee1281b9bbaa0c963a414783a2182aab31ebf7b96b87c23d042",
+  "repair_record_digest": "badb16c5c162598ba6476552396126b91d10b5ab487c2d90553440aadc4b5444",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-213 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-213 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-213 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "forward": "Take N=4, s=1, A=I and D=I. On retained index 1 use the cycle 0→1→2→0 fixing 3 for both location maps. For each other index i swap 0 and i. On input j=1, work is 1 after the swap and the forward row map sends it to 2. The clean (1,1) entry is zero instead of one.",
+    "inverse": "After swapping, apply O_r† then D† to work with the system retained by O_r†. Let a[i,j] be the signal success amplitude. Input and output work overlaps give B[i,j]=(a[i,j]/s)∑_{ℓ,k<s} δ[i,c(j,ℓ)]δ[j,r(i,k)]. The independently chosen column and row labels each contribute exactly once on support and neither contributes off support.",
+    "selection": "The result is A/s, at scale s with n+1 selected qubits, the same n work wires and one signal. The original zero entries are never loaded on active input paths.",
+    "padding": "With distinct padded positions and all nonzeros still enumerated once, arbitrary index-preserving rotations are harmless at a zero iff at least one list excludes that pair. A zero appearing in both lists needs zero success amplitude or equivalent masking. Repeating a position within a list would violate the stipulated permutation extension."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "forward_failure": "For the cyclic shift on four indices, translation by j+1 lists the true row and translation by i−1 lists the true column at label zero. Both are permutations. At j=1 the post-swap pair is (1,2). Adding 2−1 to work gives 2 instead of zero, whereas inverse translation gives 0. The independent cycle on the identity support also sends work 1 to 2 instead of 0.",
+    "tail": "The desired output-side preparation is OᵣD, so the chronological forward tail first inverts the row map and then unprepares D. This holds for arbitrary unitary preparations of the specified column. A forward row lookup cannot be substituted in general.",
+    "overlap": "After swapping, a selected signal term has work j and system c(j,ℓ). The output preparation for row i has work r(i,k) and system i. Their overlap requires both r(i,k)=j and c(j,ℓ)=i. The labels k and ℓ vary independently. Each genuine pair contributes once with weight 1/s. Selection uses the one n-wire workspace and one signal, giving n+1.",
+    "zero_positions": "With injective lists, a padded zero present in both contributes its actual signal amplitude divided by s. Choosing amplitude one demonstrates the failure of arbitrary loading there. Exclusion by either list kills the term independent of its rotation."
+  },
+  "contract_change_assessment": {
+    "repair": "The original prose described the output preparation in the forward circuit. The question now asks for a disproof of that circuit and a proof for the adjoint path. The base case explicitly uses genuine lists of length s. Padded lists are a separate diagnostic with a different access promise.",
+    "source_scope": "The local account of Figure 9.8 and Proposition 9.22 supports the inverse row path. Using the adjoint of D covers general preparations and coincides with D for a Hermitian selector. The argument presumes reversible extensions without a cost bound.",
+    "grading": "A valid counterexample has to extend to all labels. The final criteria distinguish both routing tests, the number of selected wires and the exact zero-entry boundary. Giving a separate remedy is optional.",
+    "contract_comparison": "The nine-field contract moves from c7e8244f55e3f25cec790d369793e6257efd20760cfce3135b63975363430158 to ae016e05cef8aee1281b9bbaa0c963a414783a2182aab31ebf7b96b87c23d042. The only changes are to question and conventions. This first correction retains the qsc-sparse-block-encoding family, test_public split, graph and source references, literal assumptions and five-step count."
+  },
+  "convention_change_assessment": {
+    "live_registers": "Replacing the ambiguous reference to two index-side ancillas makes the input and output selections on the same n work wires explicit. Selecting the system as well would destroy the matrix-valued output.",
+    "indexing": "Starting labels at zero lets D=I prepare the sole active label in the witness. Retaining the second index during each lookup fixes the permutation being inverted."
+  },
+  "original_conventions": [
+    "r(i,ell), c(j,ell) index the ell-th nonzero of row i, column j",
+    "The success flag is the ancilla |0> and both index-side ancilla registers |0^n>"
+  ],
+  "successor_conventions": [
+    "Labels, rows and columns start at zero. Work precedes system in the location maps. Each has \\(n\\) wires.",
+    "Clean selection tests the single signal and the same \\(n\\)-wire work register on input and output. The live system is unrestricted."
+  ],
+  "changed_contract_fields": [
+    "question",
+    "conventions"
+  ]
+}

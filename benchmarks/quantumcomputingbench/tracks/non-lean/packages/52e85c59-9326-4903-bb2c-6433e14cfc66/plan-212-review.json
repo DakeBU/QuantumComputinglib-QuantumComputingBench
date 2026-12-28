@@ -1,0 +1,49 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v1",
+  "core_id": "qcb-core-plan-212",
+  "reviewer": "/root/third_audit",
+  "question_first_solver": "/root/third_solver",
+  "method": "independent-question-successor-review",
+  "original_item_digest": "970c5ba0f50e0dd502278b4dc174d90ea437909bbaf2877765b536179388b15d",
+  "original_contract_hash": "1201dab4cf42e463d57cb0962a984e22769a267e55b38e1da78c8de04bbf86fc",
+  "successor_contract_hash": "6a8aed9d1322c213bdd3da79085a4c526be5f1f02ca05e25d48951e6a0d8847b",
+  "repair_record_digest": "9a78d0d8954589e9c3d80277be4cb750aecfdcc37f83a31a4a1b84dcb1d489b6",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-212 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-212 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-212 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "entry": "Hermiticity makes the unpreparation row the adjoint of the given first column. Thus B[i,j]=A[i,j] k[i,j]/s with k[i,j]=∑ℓ δ[i,c(j,ℓ)] over active labels. Equality to A/s holds exactly when k=1 at every nonzero position. Zeros impose no condition.",
+    "witnesses": "Take N=s=2 with both permutations the identity. For A=I the double hits give I instead of I/2. For A=[[0,1],[1,0]] missing hits give zero instead of A/2.",
+    "masks": "Binary masks replace k by ∑ℓ δ[i,c(j,ℓ)]m(ℓ,j), with the complementary signal amplitude adjusted for normalization. This count must equal one on the support. Repair is possible exactly when every nonzero has at least one route, by retaining one such hit.",
+    "labels": "The register has s wires. H raised to the tensor power s prepares 2^s equally weighted labels, and 2^s>s for all s≥1. It does not realize the stated selector."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "overlaps": "The clean label row is the conjugate transpose of the prepared column because D is Hermitian. Orthogonal signal rejection vanishes under the final zero test. The label test pairs equal labels and the row test leaves one term per route j to i, each worth Aᵢⱼ/s.",
+    "support": "Equality requires (hᵢⱼ−1)Aᵢⱼ=0 where h counts the routes. A nonzero needs exactly one hit. Entry loading already nulls every term at a zero, even if several labels route there.",
+    "witnesses": "On two label wires, identity tensored with a Hadamard prepares two active labels and is Hermitian. Two identity routes send I to I instead of I/2 and send the bit flip to zero instead of half the bit flip. These obey the individual permutation promise.",
+    "mask_feasibility": "Replacing h by the sum of the binary controls over its hits is sufficient provided the rejected amplitude is adjusted to normalize the column. Retain one hit for each nonzero. This prescription is consistent because each label-column pair routes to only one row. It cannot repair a missing route. A full s-wire Hadamard has 2^s>s terms for s≥1."
+  },
+  "contract_change_assessment": {
+    "repair": "The prepared question previously treated uniqueness as a consequence of separate permutations. It now asks precisely when that extra coverage holds. Its unchanged success convention and Hermitian selector allow the literal s-wire register even when redundant.",
+    "source_scope": "The local review of Proposition 9.19 describes a preceding matching cover. The new standalone question derives the effect of omitting it and recovers the covered case without alleging failure of the theorem under its standing promise.",
+    "grading": "The final criteria accept direct compression as well as full ket propagation. They require both counterexamples, the mask feasibility condition and the distinction between active labels and physical width. These checks differ from the graph construction in 211.",
+    "contract_comparison": "The nine-field contract moves from 1201dab4cf42e463d57cb0962a984e22769a267e55b38e1da78c8de04bbf86fc to 6a8aed9d1322c213bdd3da79085a4c526be5f1f02ca05e25d48951e6a0d8847b. The only changes are to question. This first correction retains the qsc-sparse-block-encoding family, test_public split, graph and source references, literal assumptions and five-step count."
+  }
+}

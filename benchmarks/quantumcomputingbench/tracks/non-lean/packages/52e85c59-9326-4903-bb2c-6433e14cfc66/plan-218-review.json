@@ -1,0 +1,49 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v1",
+  "core_id": "qcb-core-plan-218",
+  "reviewer": "/root/third_audit",
+  "question_first_solver": "/root/third_solver",
+  "method": "independent-question-successor-review",
+  "original_item_digest": "568117cff67fd69c6ea6f73b73f70181dee69cf8f0059fd634d0074c0189fe8a",
+  "original_contract_hash": "08bc8eafc4fa42dcd2d8bd5032d055d944f251b0ac47caca944e9937bdd5f8a0",
+  "successor_contract_hash": "3e89e9ea6d591814db1d6def2641e77d98dc50a913249e8a4a0b0a73e59d45d5",
+  "repair_record_digest": "d05dd374e62b135410f530b920e2333091b5555efa422414c10a4ece4faed5d2",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-218 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-218 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-218 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "eigenbasis": "H interchanges |0,vᵢ⟩ and |1,wᵢ⟩ with factor σᵢ, so their normalized sum and difference have eigenvalues ±σᵢ. For signs a,b=±1 their inner product across indices i,j is δᵢⱼ(1+ab)/2. These 2N vectors span, including both independent vectors when σᵢ=0.",
+    "blocks": "Write E=diag f_even(σᵢ) and O=diag f_odd(σᵢ). Summing signed eigenprojectors gives f(H)=[[VEV†, VOW†],[WOV†, WEW†]]. The output on |0,ψ⟩ is |0,x⟩+|1,y⟩ with x=VEV†ψ and y=WOV†ψ. Even parity leaves only x=Vf(Σ)V†ψ, odd parity only y=Wf(Σ)V†ψ.",
+    "selection": "For the supplied scaled block, p=(‖x‖²+‖y‖²)/α², equal under either parity to ∑ᵢ |⟨vᵢ|ψ⟩|² |f(σᵢ)|²/α². If p>0 the selected state after omitting clean wires is (|0,x⟩+|1,y⟩)/(α√p). Conditional dilation outcomes are 0 for even and 1 for odd, with no general promise on failure. At p=0 the conditional state is undefined.",
+    "examples": "Take A=diag(1,0), f(t)=t and α=1. Equal superposition of the two coordinate vectors gives p=1/2 and the second coordinate alone gives p=0. A unitary with this block exists, for example [[H,R],[R,−H]] with R=√(I−H²) commuting with H."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "basis": "On each orthogonal pair the Hermitian dilation is σᵢ times the bit flip. Its sum and difference vectors have eigenvalues ±σᵢ and their signed inner products are δᵢⱼ(1+ab)/2 for signs a,b. There are 2N orthonormal vectors, including two for every zero singular pair.",
+    "functional_calculus": "The signed projectors have equal diagonal parts and opposite cross terms. With E and O the diagonal even and odd function parts, the top row is VEV†, VOW† and the bottom row is WOV†, WEW†. Both cross terms use the same scalar O, even for complex functions. At zero O vanishes.",
+    "conditioning": "The first block column sends a unit input to y with sector zero only for even parity or sector one only for odd parity whenever y is nonzero. The supplied clean block gives signal probability ‖y‖²/α². Conditional normalization divides y by ‖y‖. A zero vector has no such state and the rejected component has no promised sector.",
+    "realizability": "For scalar A=t with t=1/2 or 0 and f(x)=x, a signal rotation with clean amplitude t tensored with X has clean block tX. At scale one it gives probabilities 1/4 and 0. The independent example with A=diag(1,0) also works since the proposed defect operator commutes with H and its square is I−H²."
+  },
+  "contract_change_assessment": {
+    "repair": "The old final inference conflated the sector of a linear image with deterministic signal success. The compatibility of parity and the unchanged dilation conventions survives. A separate scaled-unitary premise now governs the probability question.",
+    "source_scope": "The local discussion of equations 10.17–10.23 supplies the dilation context. No black-box control, arbitrary function synthesis or success amplification is inferred from spectral calculus.",
+    "grading": "The revised criteria allow Hermiticity to follow directly from the displayed adjoint blocks. They test all blocks, zero modes, both parity actions and examples of intermediate and impossible success. Deterministic dilation readout is conditioned on a nonzero successful branch.",
+    "contract_comparison": "The nine-field contract moves from 08bc8eafc4fa42dcd2d8bd5032d055d944f251b0ac47caca944e9937bdd5f8a0 to 3e89e9ea6d591814db1d6def2641e77d98dc50a913249e8a4a0b0a73e59d45d5. The only changes are to question. This first correction retains the qsc-singular-value-transformation family, test_public split, graph and source references, literal assumptions and five-step count."
+  }
+}

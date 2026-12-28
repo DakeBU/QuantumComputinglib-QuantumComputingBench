@@ -1,0 +1,104 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v2",
+  "core_id": "qcb-core-plan-219",
+  "supersedes_key": "qcb-core-plan-219-matrix-power-not-singular-value-transformation",
+  "supersedes_item_digest": "2387018c64ae8b443f7d0dc49ebb1c814f123a3d08e5575f01c1597ddc3b6d0e",
+  "supersedes_contract_hash": "fc763e6b01528c5b2ed8a9eb0903d4ecaa87ae18bdbcd6c6fea67ef82e3cba05",
+  "author": "/root",
+  "key": "qcb-core-plan-219-textbook-question-v2-three-obstructions",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Separate the three allowed singular-vector forms, remove the false gauge convention on repeated subspaces and restrict the reciprocal comparison to invertible inputs.",
+  "question": "Let \\(A=PDP^{-1}=W\\Sigma V^\\dagger\\) be square and invertible. Show by a concrete diagonalizable, nonnormal example with distinct positive singular values that \\(A^2\\) may fail to equal any of \\(Wg(\\Sigma)V^\\dagger,\\ Vg(\\Sigma)V^\\dagger,\\ Wg(\\Sigma)W^\\dagger\\), even if \\(g\\) can be chosen separately for each form and may be complex-valued. Show the obstruction also survives permitted SVD gauge choices. Does the argument show that every non-Hermitian example fails?\n\nExplain why normality alone does not force \\(V^\\dagger W\\) to be diagonal in an arbitrary SVD with repeated singular values. Finally derive \\(A^{-1}\\) as a balanced reciprocal transform of \\(A^\\dagger\\). Explain the orientation and the failure at a zero singular value.",
+  "reference_answer": "Choose \\(A=2^{-1/2}\\left(\\begin{smallmatrix}2&-1\\\\2&1\\end{smallmatrix}\\right)\\), \\(V=I\\), \\(W=2^{-1/2}\\left(\\begin{smallmatrix}1&-1\\\\1&1\\end{smallmatrix}\\right)\\), \\(\\Sigma=\\operatorname{diag}(2,1)\\). Orthogonal columns of lengths 2 and 1 give this SVD. The determinant is 2 and the characteristic discriminant is \\(9/2-8=-7/2\\). Hence there are two distinct complex eigenvalues. Row and column squared norms already differ at index one, so \\(A\\) is nonnormal.\n\n\\(W^\\dagger A^2 V=\\Sigma(V^\\dagger W)\\Sigma=2^{-1/2}\\left(\\begin{smallmatrix}4&-2\\\\2&1\\end{smallmatrix}\\right)\\). A balanced transform would put a diagonal matrix here. With simple positive singular values all allowed SVD changes are paired phases and permutations. These preserve the off-diagonal obstruction.\n\n\\(A^2=\\tfrac12\\left(\\begin{smallmatrix}2&-3\\\\6&-1\\end{smallmatrix}\\right)\\). Its first row and column squared norms are \\(13/4\\) and \\(40/4\\). Thus its products with its adjoint in opposite orders have different diagonal entries. Both \\(Vg(\\Sigma)V^\\dagger\\) and \\(Wg(\\Sigma)W^\\dagger\\) are unitarily diagonalizable and normal even for complex-valued \\(g\\). This excludes each form independently of basis choices.\n\nThe obstruction is existential. For \\(A=iI\\), \\(A^2=-I\\) is a right transform with constant \\(g=-1\\). Also take the normal matrix \\(A=X\\) with singular values both one. An SVD is \\(W=X,V=I,\\Sigma=I\\). Then \\(V^\\dagger W=X\\) is not diagonal in that gauge.\n\nSince \\(A^\\dagger=V\\Sigma W^\\dagger\\), its balanced transform with \\(g(x)=1/x\\) gives \\(V\\Sigma^{-1}W^\\dagger\\). Multiplication by \\(A\\) on either side cancels the matching bases and gives identity. At zero there is no reciprocal and no two-sided inverse. Setting a value there instead changes the target.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Check the SVD, distinct positive singular values, nonnormality and diagonalizability over the complex numbers."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Exclude the balanced form and rule out gauge dependence."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Rule out both one-sided forms. Failure of the balanced form alone does not suffice."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Supply a non-Hermitian success and a repeated-singular-value counterexample to forced diagonal alignment."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "Use the adjoint orientation and both inverse identities, and account for singular inputs."
+    }
+  ],
+  "exposition": {
+    "core_summary": "A nonnormal square can fail all three singular-value forms. Inversion uses the reversed singular bases of the adjoint.",
+    "semantic_steps": [
+      {
+        "claim": "A nonsingular diagonalizable example separates the two kinds of bases.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "The balanced middle matrix is not diagonal.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "Each one-sided expression is normal, whereas this square is not.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "Normality and arbitrary SVD gauge alignment are distinct.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "The reciprocal transform reverses input and output bases.",
+        "supporting_nodes": [
+          "concept:approximation"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-219 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-219 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-219 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  },
+  "conventions": [
+    "\\(P\\) is an eigenvector matrix. \\(V,W\\) are the right and left singular bases. An allowed outer pair uses only these specified bases as displayed.",
+    "Apply a scalar function diagonally to the nonnegative singular values. Repeated values receive equal outputs. The reciprocal comparison uses nonzero singular values only."
+  ]
+}

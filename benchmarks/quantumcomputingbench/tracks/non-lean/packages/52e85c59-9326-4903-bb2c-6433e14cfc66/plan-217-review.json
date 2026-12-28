@@ -1,0 +1,65 @@
+{
+  "schema_version": "qcb.textbook_question_successor_review.v2",
+  "core_id": "qcb-core-plan-217",
+  "reviewer": "/root/third_audit",
+  "question_first_solver": "/root/third_solver",
+  "method": "independent-question-convention-successor-review",
+  "original_item_digest": "50679e2149c8cc4c1a3ae4d804b3f72dec413a104f29d51b1eb4da9d19feea0a",
+  "original_contract_hash": "5330ca732152f43ed156ccfd8223d123bf6c6a2f40f64b97c93b1d0c9c8491a7",
+  "successor_contract_hash": "9c64834c4a922fd8d0ccfa2c987541387d319eb62e785bb08b259ee50a7b9f19",
+  "repair_record_digest": "a3af2aa3761f309f516e40f54b06db288b4774610c60d1172f60d22c14fec741",
+  "question_version": 2,
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-217 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-217 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-217 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "human_approval": false,
+  "question_first": {
+    "construction": "Set ε(λ)=−1 for λ<0 and +1 otherwise. Then E=diag ε(λᵢ) is unitary, W=VE and Σ=|D| give WΣV†=A. In the eigenbasis the balanced and right expressions have entries ε(λᵢ)f(|λᵢ|) and f(|λᵢ|), respectively.",
+    "criteria": "For this SVD equality with f(A) requires and suffices that every negative eigenvalue −t satisfy f(−t)=−f(t) for the balanced form, or f(−t)=f(t) for the right form. Positive and zero eigenvalues agree automatically. Odd and even parity give the respective identities. Odd f must vanish at zero when defined there, while even f has unrestricted f(0).",
+    "degeneracy": "On repeated positive singular spaces common basis rotations cancel against the scalar f(σ). The null bases may rotate independently. The right form remains invariant and the balanced form is independent of these choices when f(0)=0 or no null space exists. The chosen sign at zero aligns the null bases.",
+    "witness": "Take A=diag(−1,2) and f(x)=(x+1)(x²−1) on the reals. This has mixed parity, yet f(±1)=0 and f(2)=9. Both formulas give diag(0,9), so neither equality forces global parity."
+  },
+  "verdict": "accept",
+  "substantive_reconstruction": {
+    "factorization": "Multiplication of the eigenbasis by the diagonal signs preserves orthonormality because every sign has modulus one. At a zero eigenvalue a zero sign would lose a column. With the chosen +1, multiplying each sign by the corresponding absolute value reproduces the eigenvalue.",
+    "equalities": "In the eigenbasis the balanced expression has entries εᵢ f(|λᵢ|), while the right expression has f(|λᵢ|). Comparing with f(λᵢ) shows that only negative eigenvalues −t impose a constraint in this SVD. They require f(−t)=−f(t) or f(−t)=f(t), respectively. Definite parity suffices globally. Oddness forces f(0)=0 if zero is present.",
+    "multiplicities": "At any positive singular value σ the map A/σ ties the two singular bases together. A common rotation cancels against f(σ) times the identity. Null bases can rotate separately. For odd functions the balanced null term vanishes. For even functions the right term is f(0) times the right null projector.",
+    "witnesses": "On the ordered eigenvalues (1,−1,0) the first polynomial in the key has values (1,1,0), giving right agreement. The second has values (1,−1,−1), giving balanced agreement with the specified null pairing. The independent polynomial vanishes at ±1 and takes value 9 at 2, so both expressions agree on diag(−1,2). Each polynomial has nonzero even and odd parts."
+  },
+  "contract_change_assessment": {
+    "repair": "The parity promise governs the positive theorem. The explicitly separate diagnostic compares two defined expressions outside that promise. It makes no claim that an arbitrary mixed function is assigned a parity-based transform.",
+    "source_scope": "The local account of Definitions 10.1–10.4 establishes the context for a sufficient parity theorem. The finite-spectrum equivalences are direct diagonal comparisons. They confer no implementation or approximation guarantee.",
+    "grading": "The five criteria test unitarity, each parity, degeneracies and both fixed-spectrum equivalences. A single valid mixed-parity witness on an indefinite matrix suffices. Global necessity from finitely many scalar values would be invalid.",
+    "contract_comparison": "The nine-field contract moves from 5330ca732152f43ed156ccfd8223d123bf6c6a2f40f64b97c93b1d0c9c8491a7 to 9c64834c4a922fd8d0ccfa2c987541387d319eb62e785bb08b259ee50a7b9f19. The only changes are to question and conventions. This first correction retains the qsc-singular-value-transformation family, test_public split, graph and source references, literal assumptions and five-step count."
+  },
+  "convention_change_assessment": {
+    "kernel": "Fixing the sign to +1 at zero gives a full SVD and a definite null pairing for the diagnostic. Mixed balanced formulas with f(0) nonzero can change under independently chosen null bases.",
+    "scope": "The retained odd-balanced and even-right choices determine the uniform theorem. The new convention also specifies how to compare expressions in the diagnostic without extending that rule to mixed parity."
+  },
+  "original_conventions": [
+    "sign(D) = diag(sign(lambda_i)); W = V sign(D)",
+    "f_SV uses f^diamond for odd f and f^triangleright for even f (Definition 10.4)"
+  ],
+  "successor_conventions": [
+    "Write \\(D=\\operatorname{diag}(\\lambda_i)\\) and use \\(\\Sigma=|D|\\). The diagonal sign factor is \\(+1\\) at zero and the usual sign elsewhere.",
+    "The parity-based singular value transform selects the balanced expression for odd functions and the right expression for even functions. The fixed-spectrum diagnostic compares formulas without assigning a parity rule to arbitrary functions."
+  ],
+  "changed_contract_fields": [
+    "question",
+    "conventions"
+  ]
+}

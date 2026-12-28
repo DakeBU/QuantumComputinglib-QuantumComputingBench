@@ -1,0 +1,104 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v2",
+  "core_id": "qcb-core-plan-217",
+  "supersedes_key": "qcb-core-plan-217-svt-definite-parity-eigenvalue-equivalence",
+  "supersedes_item_digest": "50679e2149c8cc4c1a3ae4d804b3f72dec413a104f29d51b1eb4da9d19feea0a",
+  "supersedes_contract_hash": "5330ca732152f43ed156ccfd8223d123bf6c6a2f40f64b97c93b1d0c9c8491a7",
+  "author": "/root",
+  "key": "qcb-core-plan-217-textbook-question-v2-spectral-sign",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Specify a unitary sign at zero. Test definite parity as a sufficient rule and distinguish it from necessity on one finite spectrum.",
+  "question": "Let \\(A=V D V^\\dagger\\) be finite dimensional and Hermitian with real eigenvalues. Take a scalar function on a symmetric real domain containing the spectrum and its absolute values. Construct \\(A=W\\Sigma V^\\dagger\\) including zero eigenvalues. Prove that the balanced transform \\(W f(\\Sigma)V^\\dagger\\) agrees with \\(f(A)\\) for odd \\(f\\), and the right transform \\(V f(\\Sigma)V^\\dagger\\) agrees for even \\(f\\). Address repeated singular values and what is required at zero.\n\nOutside the definite-parity promise, evaluate the two displayed expressions directly for this chosen SVD. Give the exact spectral conditions for each equality on a fixed matrix. Does agreement force global parity? Exhibit a mixed-parity polynomial and an indefinite matrix witnessing your answer.",
+  "reference_answer": "Put \\(S=\\operatorname{diag}(s_i)\\) with \\(s_i=-1\\) if \\(\\lambda_i<0\\) and \\(s_i=1\\) otherwise. Then \\(W=VS\\) is unitary and \\(W|D|V^\\dagger=A\\). The scalar sign convention returning zero at zero would destroy unitarity on a null column.\n\nOddness gives \\(s_i f(|\\lambda_i|)=f(\\lambda_i)\\), including \\(f(0)=0\\). Thus \\(W f(\\Sigma)V^\\dagger=V f(D)V^\\dagger\\).\n\nFor even \\(f\\), \\(f(|\\lambda_i|)=f(\\lambda_i)\\), so \\(V f(\\Sigma)V^\\dagger=f(A)\\). There is no requirement that \\(f(0)\\) vanish here.\n\nAt a positive repeated singular value, a common unitary basis change on the left and right cancels against the scalar function value. On a zero singular space the left and right choices may be independent. The odd balanced contribution is zero and the even right contribution is \\(f(0)\\) times the right null projector.\n\nFor the chosen SVD, equality holds exactly when \\(s_i f(|\\lambda_i|)=f(\\lambda_i)\\) at every index for the balanced expression, or \\(f(|\\lambda_i|)=f(\\lambda_i)\\) at every index for the right expression. Conjugation by \\(V\\) proves both directions. On \\(\\operatorname{diag}(1,-1,0)\\), \\(f(x)=x^3+x^2-x\\) is of mixed parity but agrees with the right expression since \\(f(1)=f(-1)=1\\). Likewise \\(x+x^2-1\\) agrees with the balanced expression for this fixed sign choice, even though its nonzero value at zero makes that example dependent on the paired null bases.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Check the product and both unitaries, including a null eigenvalue."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Derive the signed identity rather than identifying singular and eigenvalues."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Show the right formula and distinguish the zero case from odd parity."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Account for positive multiplicities and independently chosen null bases."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "Give separate necessary and sufficient equalities and at least one valid indefinite mixed-parity witness."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Definite parity suffices uniformly. A fixed Hermitian spectrum imposes only pointwise equalities.",
+    "semantic_steps": [
+      {
+        "claim": "A unit modulus sign at zero is needed for the specified SVD.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "Odd functions restore the lost signs in the balanced expression.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "Even functions remove the signs in the right expression.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "Repeated singular spaces introduce no ambiguity for the indicated transforms.",
+        "supporting_nodes": [
+          "concept:approximation"
+        ]
+      },
+      {
+        "claim": "The fixed-spectrum conditions do not determine the function elsewhere.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-217 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-217 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-217 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  },
+  "conventions": [
+    "Write \\(D=\\operatorname{diag}(\\lambda_i)\\) and use \\(\\Sigma=|D|\\). The diagonal sign factor is \\(+1\\) at zero and the usual sign elsewhere.",
+    "The parity-based singular value transform selects the balanced expression for odd functions and the right expression for even functions. The fixed-spectrum diagnostic compares formulas without assigning a parity rule to arbitrary functions."
+  ]
+}

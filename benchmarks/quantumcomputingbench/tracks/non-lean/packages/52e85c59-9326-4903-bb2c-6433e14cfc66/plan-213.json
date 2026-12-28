@@ -1,0 +1,104 @@
+{
+  "schema_version": "qcb.textbook_question_successor.v2",
+  "core_id": "qcb-core-plan-213",
+  "supersedes_key": "qcb-core-plan-213-dual-oracle-row-column-sparse-prop922",
+  "supersedes_item_digest": "25309f761a99ded35bf244e4492c4586faf0237b0cf08117241262e92d77f079",
+  "supersedes_contract_hash": "c7e8244f55e3f25cec790d369793e6257efd20760cfce3135b63975363430158",
+  "author": "/root",
+  "key": "qcb-core-plan-213-textbook-question-v2-inverse-routing",
+  "question_version": 2,
+  "admission": "pending_distinct_review",
+  "change_scope": "Specify the inverse output path and one live work register. Retain arbitrary rotations at zero entries. Treat padding as a separate change of access promises.",
+  "question": "For \\(N=2^n\\), \\(1\\le s\\le N\\), first assume exactly \\(s\\) nonzeros in each row and column and \\(|A_{ij}|\\le1\\). Let \\(D\\) prepare a uniform positive superposition of the first \\(s\\) labels. For fixed retained index the location maps on active labels enumerate genuine entries once and extend to permutations on the entire work register. They act by \\(O_c|\\ell,j\\rangle=|c(j,\\ell),j\\rangle\\) and \\(O_r|\\ell,i\\rangle=|r(i,\\ell),i\\rangle\\).\n\nStarting with signal and work zero and system \\(j\\), apply \\(D\\) to work, then \\(O_c\\), then an index-preserving entry unitary with zero-to-zero signal amplitude \\(A_{ij}\\) on nonzero entries. Swap work and system. Disprove the general validity of the forward tail \\(D\\) then \\(O_r\\), even for \\(s=1\\) and \\(D=I\\). Give the correct inverse tail and derive its selected matrix using both distinct routing constraints. Identify the exact scale and number of selected qubits. If lists are instead padded with zero positions, when may the rotation there still be arbitrary?",
+  "reference_answer": "Take \\(N=4,s=1,D=I\\), and \\(A_{j+1\\bmod4,j}=1\\) with all other entries zero. Use \\(c(j,\\ell)=\\ell+j+1\\), \\(r(i,\\ell)=\\ell+i-1\\) modulo four. Each is a translation on the work register. Let the entry oracle act as identity everywhere. For \\(j=1\\), the work-system pair after the swap is \\((1,2)\\). Forward row routing makes it \\((2,2)\\). The clean amplitude is zero instead of one.\n\nAfter the swap apply \\(O_r^\\dagger\\) and then \\(D^\\dagger\\). Pulling the target ket backward through this tail applies \\(D\\) then \\(O_r\\), giving \\(s^{-1/2}\\sum_{\\ell'}|0,r(i,\\ell'),i\\rangle\\). The adjoints are justified by full permutation extensions and unitarity of \\(D\\).\n\nWrite \\(a_{ij}\\) for the actual signal-zero amplitude, arbitrary at zeros. The selected part after the swap is \\(s^{-1/2}\\sum_\\ell a_{c(j,\\ell),j}|0,j,c(j,\\ell)\\rangle\\). Taking the overlap gives \\(s^{-1}\\sum_{\\ell,\\ell'} a_{c(j,\\ell),j}\\delta_{i,c(j,\\ell)}\\delta_{r(i,\\ell'),j}\\).\n\nEach nonzero occupies one position in its column and one in its row. Hence exactly one ordered pair contributes \\(A_{ij}/s\\). At a zero both genuine lists exclude the position. The clean block is \\(A/s\\) with \\(n+1\\) selected qubits, one live work register and the signal.\n\nFor injective padded lists the guarantee for arbitrary rotations at a zero holds exactly when that position is absent from at least one of the two active lists. A double hit contributes \\(a_{ij}/s\\), which may be nonzero. A true zero-amplitude mask or an equivalent orthogonal rejection flag restores exclusion. The latter may require more workspace.",
+  "rubric": [
+    {
+      "id": "r1",
+      "weight": 1,
+      "criterion": "Allow equivalent correct proofs across the rubric. Check both active enumerations, reversible extensions and a concrete wrong clean entry."
+    },
+    {
+      "id": "r2",
+      "weight": 1,
+      "criterion": "Specify chronological order, work ownership and how the tested bra is obtained."
+    },
+    {
+      "id": "r3",
+      "weight": 1,
+      "criterion": "Obtain both independent deltas, without equating the two label indices or suppressing arbitrary zero loads."
+    },
+    {
+      "id": "r4",
+      "weight": 1,
+      "criterion": "Explain the support argument and count selected wires correctly."
+    },
+    {
+      "id": "r5",
+      "weight": 1,
+      "criterion": "State and justify the exact boundary for arbitrary zero-entry loads. A remedy is optional."
+    }
+  ],
+  "exposition": {
+    "core_summary": "Independent row and column lists yield two routing constraints only with the correct inverse tail. An arbitrary zero-entry load requires exclusion from at least one active list.",
+    "semantic_steps": [
+      {
+        "claim": "The forward tail can fail with one active label.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "The correct output path undoes row routing and unprepares the selector.",
+        "supporting_nodes": [
+          "concept:block-encoding"
+        ]
+      },
+      {
+        "claim": "Only the selected signal branch enters the overlap.",
+        "supporting_nodes": [
+          "concept:operator-theory"
+        ]
+      },
+      {
+        "claim": "Genuine nonzeros have one contributing pair.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      },
+      {
+        "claim": "Padding can open a spurious path.",
+        "supporting_nodes": [
+          "concept:matrix-analysis"
+        ]
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "path": "benchmarks/quantumcomputingbench/data/public/nl-v12/release.json",
+      "sha256_lf": "6a98f9aa81e0b77ba1530f6f2e8cba69e4564f03a3d41b4d7ea883d67bbce0af",
+      "anchor": "qcb-core-plan-213 — Original question, source scope, rubric and ordered step assignments."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/data/native_nl/batch2_scientific_algorithms.json",
+      "sha256_lf": "5da1441027bf2f878363922bcaab0ae5b6f402029883d7370641438e952911ee",
+      "anchor": "qcb-core-plan-213 — Original public authoring row checked against the released question and answer."
+    },
+    {
+      "path": "benchmarks/quantumcomputingbench/reports/textbook-v1/reader-reviews/scientific-algorithms-211-220-review.json",
+      "sha256_lf": "95c03f8bacef959b5119b0890fa18fd2bb3e079766a2a05605264175b7623ecf",
+      "anchor": "qcb-core-plan-213 — Prior withdrawal, including its mathematical objection and limits of the historical source check."
+    }
+  ],
+  "execution": {
+    "formal_replay": false,
+    "self_approval": false,
+    "human_approval": false,
+    "new_core": false,
+    "scope": "Public proposed first correction. Mathematical derivation uses the displayed assumptions, without attributing revised conventions or constructions to the cited book."
+  },
+  "conventions": [
+    "Labels, rows and columns start at zero. Work precedes system in the location maps. Each has \\(n\\) wires.",
+    "Clean selection tests the single signal and the same \\(n\\)-wire work register on input and output. The live system is unrestricted."
+  ]
+}
