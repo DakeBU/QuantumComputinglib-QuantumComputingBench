@@ -6,6 +6,11 @@ and [`family:envelope-reweight`](../../website/research/atlas.json) at
 `287dfb7ad50da38142e210d125cadb88cbd2f65f`. It gives a mathematical derivation
 and finite, exact regression checks. The Lean obligation remains open.
 
+For a circuit construction on a restricted family, see
+[Product boundary layers](BOUNDARY.md). It supplies the reference from
+per-axis decay ratios, counts both forward and inverse gates, and checks
+the amplified output against direct grid evaluation.
+
 ## Contract
 
 Take nonzero column vectors $f,g\in\mathbb C^M$, $M\ge 1$. Write
