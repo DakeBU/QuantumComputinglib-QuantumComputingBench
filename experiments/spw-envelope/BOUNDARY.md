@@ -4,7 +4,9 @@ This is a worked specialization of [the envelope calculation](README.md)
 for the [State Preparation Wiki](../../website/research/state-preparation-wiki.json)
 steps `spw-envelope/construct-envelope` and `spw-envelope/compose-cost`.
 It includes an exact-angle construction and a floating-point gate emitter.
-The formal and physical implementation obligations remain open.
+For rational inputs, [the dyadic compiler](PRECISION.md) gives a finite
+angle budget from a joint state tolerance. The formal and physical
+implementation obligations remain open.
 
 ## Class and input
 

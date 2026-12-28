@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 import math
 
 
@@ -9,7 +10,7 @@ import math
 class Gate:
     name: str
     wires: tuple[int, ...]  # controls first, target last
-    angle: float = 0.0
+    angle: float | Fraction = 0.0
 
     def inverse(self):
         return Gate(self.name, self.wires, -self.angle) if self.name in ("Ry", "P") else self
@@ -23,8 +24,8 @@ def inverse(gates):
 class Preparation:
     n: int
     attempt: tuple[Gate, ...]
-    probability: float
-    matched_angle: float
+    probability: float | Fraction  # design value, before any gate rounding
+    matched_angle: float | Fraction
 
     def amplified(self):
         """One matched round, n clean work bits, output up to a known global phase."""
@@ -47,30 +48,49 @@ def compile_boundary(axes, subset, attenuation, phase):
     axes contains (bit width, geometric ratio), least-significant axis first.
     subset gives distinct physical label indices. No grid enumeration.
     """
+    axes = tuple(axes)
+    subset = _check_inputs(axes, subset, attenuation)
+    if not math.isfinite(phase):
+        raise ValueError("require a finite phase")
     weights = []
+    for width, q in axes:
+        t = float(q)
+        weights.append(t)
+        for _ in range(1, width):
+            t *= t
+            weights.append(t)
+    angles = tuple(2 * math.atan(t) for t in weights)
+    p = _probability(weights, subset, attenuation)
+    theta = math.acos(1 - 1 / (2*p))
+    return _assemble(angles, subset, math.acos(attenuation), phase, p, theta)
+
+
+def _check_inputs(axes, subset, attenuation):
+    n = 0
     for width, q in axes:
         if type(width) is not int or width <= 0 or not 0 < q <= 1:
             raise ValueError("require a positive width and a geometric ratio in (0,1]")
-        t = float(q)
-        for _ in range(width):
-            weights.append(t)
-            t *= t
-    n = len(weights)
+        n += width
     subset = tuple(subset)
     if (not subset or any(type(j) is not int or j < 0 or j >= n for j in subset)
             or len(set(subset)) != len(subset)):
         raise ValueError("choose distinct label bits and a nonempty subset")
-    if not 0 <= attenuation <= 1 or not math.isfinite(phase):
-        raise ValueError("require attenuation in [0,1] and a finite phase")
+    if not 0 <= attenuation <= 1:
+        raise ValueError("require attenuation in [0,1]")
+    return subset
 
-    angles = tuple(Gate("Ry", (j,), 2 * math.atan(t)) for j, t in enumerate(weights))
+
+def _probability(weights, subset, attenuation):
+    bias = math.prod((1 - weights[j]**2) / (1 + weights[j]**2) for j in subset)
+    return 1 - (1 - attenuation**2) * (1 - bias) / 2
+
+
+def _assemble(angles, subset, a, phase, p, theta):
+    n = len(angles)
+    rotations = tuple(Gate("Ry", (j,), angle) for j, angle in enumerate(angles))
     pivot = subset[0]
     parity = tuple(Gate("CX", (j, pivot)) for j in subset[1:])
     flag_cx = Gate("CX", (pivot, n))
-    a = math.acos(attenuation)
     controlled = (Gate("Ry", (n,), a), flag_cx, Gate("Ry", (n,), -a),
                   flag_cx, Gate("P", (pivot,), phase))
-    bias = math.prod((1 - weights[j]**2) / (1 + weights[j]**2) for j in subset)
-    p = 1 - (1 - attenuation**2) * (1 - bias) / 2
-    theta = math.acos(1 - 1 / (2*p))
-    return Preparation(n, angles + parity + controlled + inverse(parity), p, theta)
+    return Preparation(n, rotations + parity + controlled + inverse(parity), p, theta)
