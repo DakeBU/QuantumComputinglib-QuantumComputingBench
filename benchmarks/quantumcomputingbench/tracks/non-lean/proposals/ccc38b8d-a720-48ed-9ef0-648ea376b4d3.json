@@ -1,0 +1,125 @@
+{
+  "proposal_id": "ccc38b8d-a720-48ed-9ef0-648ea376b4d3",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:ccc38b8d-a720-48ed-9ef0-648ea376b4d3",
+  "package_id": "bec907c3-3991-44d0-9fcd-fc9c1acb155a",
+  "slot": "W2",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "context-local-matrix-fitting",
+  "split": "train",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit",
+    "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply",
+    "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary",
+    "declaration:QuantumBlockEncoding.splitPrimitiveWire"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "86941b715c7816023227a1c5366069bede5d3c980ff5c817ec1f57dbece2713d",
+  "item_digest": "e4d53f35cf4f8112fe3a889af2ac9db263348e43adc792be23eb8457f2b5e91a",
+  "proposed_contract": {
+    "assumptions": [
+      "There are \\(n\\ge1\\) qubits. For a chosen wire \\(t\\), write a basis word as \\((a,c)\\) with bit \\(a\\) on \\(t\\) and context \\(c\\) on the other wires. There are \\(m=2^{n-1}\\) contexts.",
+      "For an arbitrary matrix \\(M\\) on this register let \\(M_{cd}\\) be its two-by-two block with output context \\(c\\) and input context \\(d\\). For a two-by-two matrix \\(B\\), define \\(L_t(B)_{cd}=\\delta_{cd} B\\)."
+    ],
+    "conventions": [
+      "Wire zero is least significant, so a word \\(x\\) indexes \\(\\sum_{j=0}^{n-1}2^j x_j\\). The remaining bits keep their order. Matrices act on complex column vectors.",
+      "Use \\(\\|X\\|_F^2=\\operatorname{tr}(X^\\dagger X)\\)."
+    ],
+    "question": "Find the closest \\(L_t(B)\\) to \\(M\\) in Frobenius norm when \\(B\\) is unrestricted. Give an exact decomposition of the squared error into context changes, variation among preserved contexts and parameter misfit. Prove uniqueness. Does a unitary \\(M\\) force the fitted \\(B\\) to be unitary? Can it even be zero?",
+    "family": "context-local-matrix-fitting",
+    "split": "train",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit",
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary",
+      "declaration:QuantumBlockEncoding.splitPrimitiveWire"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 194,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 202,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 220,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 169,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.splitPrimitiveWire"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Project a full matrix onto one-wire operations",
+    "difficulty": "D2",
+    "difficulty_reason": "Use complex orthogonality to separate three distinct error sources.",
+    "steps": [
+      {
+        "source_keys": [
+          "split",
+          "apply"
+        ],
+        "derivation": "Let \\(\\bar M=m^{-1}\\sum_c M_{cc}\\). Then \\(\\|M-L_t(B)\\|_F^2=\\sum_{c\\ne d}\\|M_{cd}\\|_F^2+\\sum_c\\|M_{cc}-\\bar M\\|_F^2+m\\|B-\\bar M\\|_F^2\\). Expand each diagonal difference around \\(\\bar M\\). The mixed real inner products sum to zero because the centered blocks sum to zero.",
+        "criterion": "Give the three terms with correct multiplicities. An orthogonal projection proof must also explain the vanished mixed term."
+      },
+      {
+        "source_keys": [
+          "apply",
+          "liftunit"
+        ],
+        "derivation": "Since \\(m>0\\), the unique fit is \\(\\bar M\\). For \\(n\\ge2\\) choose diagonal blocks \\(I\\) on half the contexts and \\(-I\\) on the others, with zero off-diagonal blocks. The whole matrix is unitary, yet the average vanishes. At \\(n=1\\) the fit equals \\(M\\).",
+        "criterion": "Justify uniqueness and give a unitary with zero fitted matrix when possible. A unitary permuting every context away from itself works too."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.splitPrimitiveWire",
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply",
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary"
+    ]
+  ],
+  "review": {
+    "question_digest": "e916d853dc9a23c34d77861bf8fc2ec65573ef330584ae3b930c23b4e1955cd9",
+    "author_key_digest": "40067b42c2e1419545dc3ef924c1e93c36e8d04125ea5d224fa9e8c472e62ca1",
+    "item_digest": "e4d53f35cf4f8112fe3a889af2ac9db263348e43adc792be23eb8457f2b5e91a",
+    "reconstruction": "Set \\(B_0=m^{-1}\\sum_c M_{cc}\\). Splitting the squared norm into blocks and centering the diagonal terms gives \\(\\|M-L_t(B)\\|_F^2=\\sum_{c\\ne d}\\|M_{cd}\\|_F^2+\\sum_c\\|M_{cc}-B_0\\|_F^2+m\\|B-B_0\\|_F^2\\). The cross term vanishes since \\(\\sum_c(M_{cc}-B_0)=0\\). Only the last term depends on \\(B\\), and it is zero exactly at \\(B_0\\), proving uniqueness. For \\(n\\ge2\\) a bit flip on one context wire is unitary with every \\(M_{cc}=0\\), so even the zero fit occurs. With one wire \\(B_0=M\\) and the fit is exact.",
+    "source_checks": "The lift in PrimitiveSemantics.lean 194 accepts a general complex two-by-two matrix. Unitarity is a separate premise at 220. The entry formula at 202 makes preserved blocks copies, so orthogonal projection takes their complex arithmetic mean and leaves all changed-context entries as unavoidable error. Two opposite unitary blocks can cancel when n exceeds one. LA015 concerns an induced norm for lifted rotations. This task instead estimates a common unrestricted factor in Frobenius norm. Keep its averaging argument with W3.",
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Centering the preserved blocks cancels the mixed term and leaves a positive factor m on the parameter error, proving uniqueness. A spectator flip and balanced signed blocks both produce zero mean for n at least two. With one wire the fit is exact."
+    },
+    "human_approval": false
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "proposal_id": "1d6edb4f-b276-4d7a-b4b3-5ea93bb77fdc",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:1d6edb4f-b276-4d7a-b4b3-5ea93bb77fdc",
+  "package_id": "bec907c3-3991-44d0-9fcd-fc9c1acb155a",
+  "slot": "W3",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "context-local-matrix-fitting",
+  "split": "train",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary",
+    "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply",
+    "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit",
+    "declaration:QuantumBlockEncoding.splitPrimitiveWire"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "46cb7e9239a9c2303e75f1977d961358e195d0dbfe463ce913253203aaa2cc56",
+  "item_digest": "01aebef1bbad23b3f87f4e25cb86d20f8ab5e02ae761f0f2c287b41dfa0fbd09",
+  "proposed_contract": {
+    "assumptions": [
+      "There are \\(n\\ge1\\) qubits. For a chosen wire \\(t\\), write a basis word as \\((a,c)\\) with bit \\(a\\) on \\(t\\) and context \\(c\\) on the other wires. There are \\(m=2^{n-1}\\) contexts.",
+      "For an arbitrary matrix \\(M\\) on this register let \\(M_{cd}\\) be its two-by-two block with output context \\(c\\) and input context \\(d\\). For a two-by-two matrix \\(B\\), define \\(L_t(B)_{cd}=\\delta_{cd} B\\)."
+    ],
+    "conventions": [
+      "Wire zero is least significant, so a word \\(x\\) indexes \\(\\sum_{j=0}^{n-1}2^j x_j\\). The remaining bits keep their order. Matrices act on complex column vectors.",
+      "Use \\(\\|X\\|_F^2=\\operatorname{tr}(X^\\dagger X)\\)."
+    ],
+    "question": "Now require \\(B\\) to be unitary. Derive the minimum squared Frobenius error and describe every minimizer, including the rank-deficient cases. A two-by-two singular value decomposition may be used. Does an invertible \\(M\\) guarantee uniqueness? Explain any dependence on \\(n\\).",
+    "family": "context-local-matrix-fitting",
+    "split": "train",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary",
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit",
+      "declaration:QuantumBlockEncoding.splitPrimitiveWire"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 220,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 202,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 194,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit"
+      },
+      {
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 169,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.splitPrimitiveWire"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Resolve the unitary local fit when its mean loses rank",
+    "difficulty": "D3",
+    "difficulty_reason": "Optimize over unitary matrices and track equality even without a unique polar factor.",
+    "steps": [
+      {
+        "source_keys": [
+          "apply",
+          "liftunit"
+        ],
+        "derivation": "Write \\(\\bar M=m^{-1}\\sum_c M_{cc}=U\\Sigma V^\\dagger\\) with \\(r\\) positive singular values first. For unitary \\(B\\) the squared error is \\(\\|M\\|_F^2+2m-2m\\operatorname{Re}\\operatorname{tr}(B^\\dagger\\bar M)\\). For \\(Z=U^\\dagger BV\\), the last real trace is \\(\\sum_j\\sigma_j\\operatorname{Re}Z_{jj}\\le\\sum_j\\sigma_j\\). Substituting this sum gives the minimum, attained by \\(UV^\\dagger\\).",
+        "criterion": "Derive the objective with the correct factor of \\(m\\), and prove a sharp bound. An equivalent polar decomposition argument is valid."
+      },
+      {
+        "source_keys": [
+          "split",
+          "apply"
+        ],
+        "derivation": "Each positive singular value forces \\(Z_{jj}=1\\) at equality. Unitarity then zeros the rest of that row and column. Thus all minimizers are \\(U(I_r\\oplus Q)V^\\dagger\\), with arbitrary unitary \\(Q\\) of size \\(2-r\\). Rank zero permits every \\(B\\). For one wire invertibility gives rank two. For more wires a spectator bit flip is invertible with all context-diagonal blocks zero, so uniqueness fails.",
+        "criterion": "Characterize the whole equality set, including the empty free block. Supply an invertible counterexample and the single-wire exception."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply",
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_unitary"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.splitPrimitiveWire",
+      "declaration:QuantumBlockEncoding.liftPrimitiveOneQubit_apply"
+    ]
+  ],
+  "review": {
+    "question_digest": "ca7c82c7e9264f56bb5bfc263eb2355189da7c7c42e37c1f94b37bc54efd876f",
+    "author_key_digest": "efddc0a02991d5de342b6baaea2ed227940695f447fd7a662cbdb66fd18bf329",
+    "item_digest": "01aebef1bbad23b3f87f4e25cb86d20f8ab5e02ae761f0f2c287b41dfa0fbd09",
+    "reconstruction": "Write \\(T=\\sum_cM_{cc}=P\\operatorname{diag}(\\sigma_1,\\sigma_2)Q^\\dagger\\) with unitary factors and singular values in decreasing order. For unitary \\(B\\), the squared error is \\(\\|M\\|_F^2+2m-2\\operatorname{Re}\\operatorname{tr}(B^\\dagger T)\\). The real trace equals \\(\\sum_i\\sigma_i\\operatorname{Re}R_{ii}\\) for \\(R=P^\\dagger BQ\\), at most \\(\\sigma_1+\\sigma_2\\), attained at \\(R=I\\). Thus subtract \\(2(\\sigma_1+\\sigma_2)\\) from \\(\\|M\\|_F^2+2m\\) for the minimum. Equality forces \\(R_{ii}=1\\) whenever \\(\\sigma_i>0\\), fixing that coordinate by unitarity. All minimizers are \\(P(I_k\\oplus V)Q^\\dagger\\) with \\(k=\\operatorname{rank}T\\) and arbitrary unitary \\(V\\) on the remaining coordinates. Rank two gives uniqueness even for coincident singular values, rank one gives a free phase, and rank zero gives every unitary. For \\(n=1\\), \\(T=M\\), so invertibility suffices. For \\(n\\ge2\\) flipping a context bit gives invertible \\(M\\) with \\(T=0\\).",
+    "source_checks": "PrimitiveSemantics.lean 202 and 220 identify the constrained family but do not supply an optimal fit. Maximizing the real trace against the sum of preserved blocks fixes the isometry on nonzero singular directions and leaves arbitrary unitary freedom on the null complement. Invertibility of the full matrix matters at n=1 only as a general guarantee. LA005 extends prescribed real frames and BE003 varies scalar completions. Neither solves this complex optimization. Its sufficient statistic is shared with W2, so retain the same training family.",
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The solution takes the singular values of the sum, so its trace term already includes the reference's factor m. Saturation fixes all positive singular directions and allows exactly the stated unitary freedom on the null space. The invertible spectator flip and single-wire exception are valid."
+    },
+    "human_approval": false
+  }
+}

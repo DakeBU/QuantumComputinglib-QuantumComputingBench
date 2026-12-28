@@ -1,0 +1,138 @@
+{
+  "proposal_id": "180d1a0d-7b47-499c-859c-135812975a9c",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:180d1a0d-7b47-499c-859c-135812975a9c",
+  "package_id": "bec907c3-3991-44d0-9fcd-fc9c1acb155a",
+  "slot": "M2",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "287dfb7ad50da38142e210d125cadb88cbd2f65f",
+  "view_kind": "derivation",
+  "family": "repeated-partial-transfer",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.mainCaseProBlockProjection",
+    "declaration:QuantumBlockEncoding.mainCaseProTarget",
+    "declaration:QuantumBlockEncoding.mainCaseProCircuit_blockProjection",
+    "declaration:QuantumBlockEncoding.BlockEncodingClassics.permMatrix",
+    "declaration:QuantumBlockEncoding.signalSystemBlockProjection"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "7094850d0d3b30ddedbfdfc31551b551a474df264e0778e8a25002367d37cafa",
+  "item_digest": "713b18d7f240f57c180635b0feac794fa7ac0e2eb0dacdaed068cc87beb75a81",
+  "proposed_contract": {
+    "assumptions": [
+      "Work on an eight-dimensional clean space \\(C\\) with basis \\(|0\\rangle,\\ldots,|7\\rangle\\). Define \\(A|6+s\\rangle=|s\\rangle\\) for \\(s=0,1\\), and \\(A|j\\rangle=0\\) for \\(0\\le j<6\\).",
+      "Let \\(D\\) be an eight-dimensional failure space with eight labeled basis vectors. Only permutation matrices in the combined basis are allowed and the clean block must be \\(A\\)."
+    ],
+    "conventions": [
+      "The binary system index is \\(4T+2\\tau+S\\). A clean block of a unitary \\(U\\) on \\(C\\oplus D\\) means \\(P_C U|_C\\), where \\(P_C\\) is the orthogonal projection onto \\(C\\). Equality to \\(A\\) is exact at scale one."
+    ],
+    "question": "Apply the same permutation twice with no intermediate readout or reset. Characterize all possible clean blocks of the square, including an explicit sufficiency construction. What are the possible ranks? Can any of them agree with \\(A^2\\)? Explain why requiring success at both stages changes the calculation.",
+    "family": "repeated-partial-transfer",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.mainCaseProBlockProjection",
+      "declaration:QuantumBlockEncoding.mainCaseProTarget"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.mainCaseProCircuit_blockProjection",
+      "declaration:QuantumBlockEncoding.BlockEncodingClassics.permMatrix",
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection"
+    ],
+    "source_refs": [
+      {
+        "source": "QuantumBlockEncoding/MainCase.lean",
+        "line": 72,
+        "sha256": "d278032a4a25f679fe3d9060b4e0b7a9ba6e93129f957eb2634a3b163004ebcd",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.mainCaseProBlockProjection"
+      },
+      {
+        "source": "QuantumBlockEncoding/MainCase.lean",
+        "line": 33,
+        "sha256": "d278032a4a25f679fe3d9060b4e0b7a9ba6e93129f957eb2634a3b163004ebcd",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.mainCaseProTarget"
+      },
+      {
+        "source": "QuantumBlockEncoding/MainCase.lean",
+        "line": 379,
+        "sha256": "d278032a4a25f679fe3d9060b4e0b7a9ba6e93129f957eb2634a3b163004ebcd",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.mainCaseProCircuit_blockProjection"
+      },
+      {
+        "source": "QuantumBlockEncoding/BlockEncodingClassics.lean",
+        "line": 19,
+        "sha256": "94ac6632924df0a49b1ebd99bb5d9ed69b2ea463ec527033f38bd73deeb1346a",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.BlockEncodingClassics.permMatrix"
+      },
+      {
+        "source": "QuantumBlockEncoding/CircuitSemantics.lean",
+        "line": 753,
+        "sha256": "761ac3a98ea5a82ad5030e280e3810821081d10cec3d0a0a1d3c2add3fcd4666",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)",
+        "node_id": "declaration:QuantumBlockEncoding.signalSystemBlockProjection"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Which false returns can a second application create?",
+    "difficulty": "D3",
+    "difficulty_reason": "Use incidence constraints in both directions and complete an arbitrary feasible pattern.",
+    "steps": [
+      {
+        "source_keys": [
+          "target",
+          "block",
+          "perm"
+        ],
+        "derivation": "Inputs 6 and 7 move to 0 and 1 and then exit. The six other inputs reach a six-element subset \\(L\\) of failure positions. Exactly six failure positions form the set \\(R\\) sent to clean outputs \\(2,\\ldots,7\\). Returns are an injective partial map from \\(\\{0,\\ldots,5\\}\\) into \\(\\{2,\\ldots,7\\}\\), with rank \\(|L\\cap R|\\) between four and six.",
+        "criterion": "Identify domain, range and cardinality restrictions. Distinguish clean inputs from returning failure positions."
+      },
+      {
+        "source_keys": [
+          "target",
+          "perm",
+          "projection"
+        ],
+        "derivation": "For any such partial injection of size \\(k\\), pick six-element subsets \\(L,R\\) of eight positions meeting in \\(k\\) points. Route each specified pair through its own intersection point. Send other exiting inputs bijectively to \\(L\\setminus R\\) and send \\(R\\setminus L\\) onto unused clean outputs. Map the remaining two failure inputs onto the two unused failure outputs. Together with the fixed arrows this gives a permutation. Since \\(A^2=0\\), the unobserved double application never works. Selecting success after each step inserts a projection between them, giving the zero unnormalized branch.",
+        "criterion": "Complete all arrows consistently for every allowed pattern. Explain the projection and the impossibility of conditioning on double success."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.mainCaseProTarget",
+      "declaration:QuantumBlockEncoding.mainCaseProBlockProjection",
+      "declaration:QuantumBlockEncoding.BlockEncodingClassics.permMatrix"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.mainCaseProTarget",
+      "declaration:QuantumBlockEncoding.BlockEncodingClassics.permMatrix",
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection"
+    ]
+  ],
+  "review": {
+    "question_digest": "9d6c018dde4a900ae04c16390858dda9d3d003e4132929a4466b62b2fc9f645b",
+    "author_key_digest": "08539074b741f7e7bdab30ad25855fb8ca4d6a639d5f7eb6ce1e46c39081c491",
+    "item_digest": "713b18d7f240f57c180635b0feac794fa7ac0e2eb0dacdaed068cc87beb75a81",
+    "reconstruction": "The square has zero clean columns \\(6,7\\), since their first images \\(0,1\\) next fail. Inputs \\(0,\\ldots,5\\) first reach six distinct failure labels. Exactly six of all eight failure inputs return to clean rows \\(2,\\ldots,7\\), the remaining two going to failure. The overlap of the two six-element sets therefore has size \\(4\\le k\\le6\\). The block is any partial permutation of rank \\(k\\) mapping a subset of \\(0,\\ldots,5\\) bijectively to a subset of \\(2,\\ldots,7\\), zero elsewhere. To realize it, keep the forced arrows, send \\(i=0,\\ldots,5\\) to distinct \\(d_i\\), and send \\(d_i\\) for chosen columns to their specified clean images. Send the other \\(6-k\\le2\\) of these \\(d_i\\) to distinct outputs in \\(\\{d_6,d_7\\}\\). Assign the two remaining inputs \\(d_6,d_7\\) bijectively to the two unused outputs. None yields \\(A^2=0\\). Requiring success twice inserts \\(P_C\\) between uses, producing the unnormalized block \\(P_CUP_CU|_C=A^2\\) and eliminating every return through failure.",
+    "source_checks": "The single-step projection in MainCase.lean 379 fixes no failure-to-clean paths. CircuitSemantics.lean 753 selects the clean block only where a projection is actually inserted. BE010 and structured product2 already expose the risk of shared-flag reuse in train. Here two size-six subsets of eight failure labels force four to six returns, and every permitted partial bijection requires a completion argument. This stronger enumeration for one repeated operator is suitable for public diagnosis, with explicit subproof exposure. Plan505 uses nilpotence for singular-value transforms, not repeated compressions.",
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The six exits and six return labels overlap in four to six positions. The explicit routing leaves exactly two inputs and two outputs for completion at each rank. The projected double-success branch is zero, precluding normalization, while the unobserved square necessarily has returns."
+    },
+    "human_approval": false
+  }
+}
