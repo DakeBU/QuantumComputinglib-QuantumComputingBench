@@ -28,6 +28,34 @@ def check_hierarchy(page, base, root, manifest, output):
                         raise AssertionError('Primary graph entry is hidden: ' + target)
             page.screenshot(path=str(output / ('hierarchy-' + route.replace('/', '-') + '-' + str(width) + '.png')))
             rows.append({'route': HUB + route, 'width': width, 'visible_main_words': len(words)})
+        finder = base + HUB + "study/proof-finder/"
+        page.goto(finder, wait_until="networkidle")
+        field = page.locator("#pf-query")
+        field.fill("selectorLift_unitary")
+        page.wait_for_selector(".pf-result a[href*='qcb-core-be-112']")
+        field.fill("unknowntermxyz")
+        if page.locator(".pf-result:visible, .pf-choice:visible").count():
+            raise AssertionError("A nonexistent concept returned unrelated proof guides")
+        field.fill("clean columns")
+        if page.locator(".pf-choice:visible").count() != 1:
+            raise AssertionError("A natural-language proof search lost its route")
+        page.locator(".pf-choice:visible").click()
+        settle_math(page)
+        page.locator("[data-pf-check]").first.focus()
+        page.keyboard.press("Space")
+        if "1 of 3" not in page.locator(".pf-next").inner_text():
+            raise AssertionError("The proof checklist did not show the next step")
+        page.locator("#source summary").click()
+        if "run_eq_transfer" not in page.locator("#source pre").inner_text():
+            raise AssertionError("The exact Lean source is missing")
+        if page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"):
+            raise AssertionError("Proof guide overflow")
+        page.locator(".pf-target [data-proof-node]").click()
+        page.wait_for_selector(".lean-study-links a[href*='proof-finder/transfer/']")
+        if not page.locator(".lean-study-links a[href*='qcb-core-sp-007']").count():
+            raise AssertionError("The selected declaration lost its exercise")
+        page.locator(".lean-study-links a[href$='#source']").click()
+        page.wait_for_selector("#source[open] pre")
     page.goto(base + HUB + 'tasks/all/index.html', wait_until='networkidle')
     page.wait_for_selector('[data-qcb-task-filters]:visible')
     if page.locator('[data-task-row]:visible').count() != 15:
@@ -64,7 +92,8 @@ def check_hierarchy(page, base, root, manifest, output):
     if not page.locator('#graph[open]').count() or page.locator('#solution[open]').count():
         raise AssertionError('A graph deep link failed or exposed a solution.')
     page.goto(base + HUB + 'run/results/index.html', wait_until='networkidle')
-    if not page.locator('[data-qcb-results-status="no_model_results"]').is_visible():
+    state = 'community_api_results' if manifest['benchmark_center']['published_api_runs'] else 'no_model_results'
+    if not page.locator(f'[data-qcb-results-status="{state}"]').is_visible():
         raise AssertionError('The results page conflates workflow fixtures with measured models.')
     return {'landing_checks': rows, 'task_pagination_and_filters': True, 'graph_deep_link': True,
             'results_evidence_boundary': True, 'canonical_admissions_changed': False}

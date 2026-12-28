@@ -22,6 +22,8 @@ HISTORICAL = "b5373332e9cdc8e1b4cfe997ccd8966d95fcaed5"
 WORKFLOW = ".github/workflows/quantumcomputingbench.yml"
 BENCH = "benchmarks/quantumcomputingbench/"
 CURRENT_TESTS = (
+    BENCH + "tests/test_api_eval.py",
+    BENCH + "tests/test_proof_study.py",
     BENCH + "tests/test_runtime_association.py",
     BENCH + "tests/test_runtime_inputs.py",
     BENCH + "tests/test_current_release.py",
@@ -156,7 +158,9 @@ def planned_commands(root, lane, output, *, cli_only=False):
     return [units,
             ["python", BENCH + "scripts/current_bench.py", "--version", "qcb-current-lean433-v1", "validate"],
             ["python", BENCH + "scripts/current_bench.py", "--version", "qcb-current-lean433-v1",
-             "smoke", "--output", str(output / "current-runtime-smoke")]]
+             "smoke", "--output", str(output / "current-runtime-smoke")],
+            ["python", BENCH + "scripts/api_eval.py", "list"],
+            ["python", BENCH + "scripts/api_eval.py", "validate-public"]]
 
 
 def run(root, lane, output, *, cli_only=False):

@@ -50,12 +50,12 @@ def overview(intro, catalog, native_lean_count, course_count=None):
     body += card('Non-agentic Mathematical QA', 'Without tools: knowledge, derivations, assumptions and mathematical proofs.', 'non-lean/index.html', 'Mathematical reasoning')
     body += card('Agentic Lean-assisted QA', 'Use formal statements, proof obligations and Lean feedback to construct or repair proofs.', 'lean/index.html', 'Tool-assisted reasoning')
     body += '</div>'
-    body += '<p><strong>One mathematical graph.</strong> Both tracks test theorem dependencies, assumptions and composition. <a href="reasoning/index.html">See how graph relationships become questions.</a> Graph-given proof planning is an optional information condition.</p>'
+    body += '<p><strong>One mathematical graph.</strong> Both tracks test theorem dependencies, assumptions and composition. <a href="reasoning/index.html">See how graph relationships become questions.</a> <a href="study/proof-finder/index.html">Find a proof step by step.</a></p>'
     formal_summary = (str(course_count) + ' reference-qualified Lean course cores (overlapping)'
                       if course_count is not None else str(native_lean_count) + ' admitted native Lean views')
     body += '<p class="qcb-inventory-line">' + str(len(catalog['cores'])) + ' shared mathematical cores · ' + formal_summary + ' · <a href="run/assessment/index.html">Training and assessment protocol</a></p>'
     body += '<p><a href="run/protocol/index.html">Benchmark standard</a> · <a href="non-lean/workbook/index.html">Natural-language workbook</a> · <a href="expert/index.html">Expert graph atlas</a> · <a href="contribute/index.html">Contributor goals</a></p>'
-    body += '<p class="qcb-status-line">Open development edition. Both tracks reuse shared mathematical cores; scores stay separate. Public answers support study and diagnostics. Measured model results are not yet published. <a href="evidence/index.html">Scope and evidence</a></p>'
+    body += '<p class="qcb-status-line">Open development edition. Both tracks reuse shared mathematical cores; scores stay separate. Public answers support study and diagnostics. <a href="run/results/index.html">Model results and review status</a>. <a href="evidence/index.html">Scope and evidence</a></p>'
     return body + '</div>'
 
 
@@ -97,6 +97,7 @@ def publish_navigation(write, intro, catalog, items, registry, course_plan=None)
 
     body = intro('Study & review', 'Read the mathematics at your own pace, or inspect how a task is grounded in the library.')
     body += '<div class="qcb-grid">'
+    body += card('Find a proof', 'Start with a question and check the steps against the library.', 'proof-finder/index.html')
     body += card('Browse the mathematics', 'Five subject areas, with assumptions, questions and folded solutions.', '../non-lean/index.html')
     body += card('Follow a course', 'D0 statement understanding through D4 connected and parameterized reasoning.', '../course/index.html')
     body += card('Inspect the library graph', 'Exact target and support anchors, source versions and related questions.', '../expert/index.html')

@@ -133,6 +133,7 @@
 
   function renderModuleInspector(module) {
     selectedNode = module;
+    study.hidden = true;
     const declarations = declarationsByModule.get(module.fullName) || [];
     const leafItems = declarations.map((declaration) => (
       `<li><button type="button" data-inspector-declaration="${escapeHtml(declaration.id)}">`
@@ -163,8 +164,56 @@
       </section>`;
   }
 
+  // This layer joins identities only. It never adds edges to the Lean graph.
+  const study = document.createElement("aside");
+  study.className = "lean-study-links";
+  study.hidden = true;
+  app.prepend(study);
+  let linksPromise;
+  async function showExercises(declaration) {
+    study.hidden = true;
+    if (!linksPromise) {
+      linksPromise = fetch("../data/quantumcomputingbench/study-links.json")
+        .then(response => response.ok ? response.json() : null)
+        .catch(() => null);
+    }
+    const index = await linksPromise;
+    if (!index || selectedNode !== declaration) return;
+    const guide = index.guides[declaration.id];
+    const refs = Object.entries(index.references[declaration.id] || {});
+    if (!guide && !refs.length) return;
+    const link = (href, label) => {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      return a;
+    };
+    const title = document.createElement("h3");
+    title.append(link(declaration.url, declaration.label));
+    study.replaceChildren(title);
+    if (guide) {
+      const path = "../quantumcomputingbench/study/proof-finder/" + encodeURIComponent(guide.slug) + "/index.html";
+      const row = document.createElement("p");
+      row.append(guide.step ? "Proof step " + guide.step + " · " : "Worked proof · ",
+                 link(path + (guide.step ? "#step-" + guide.step : "#argument"), guide.title),
+                 " · ", link(path + "#source", "Read Lean proof"));
+      study.append(row);
+    }
+    for (const [key, role] of refs) {
+      const q = index.questions[key];
+      const path = "../quantumcomputingbench/cores/" + encodeURIComponent(key) + "/index.html";
+      const row = document.createElement("p");
+      row.append("Exercise " + role + " · ", link(path + "#question",
+        key.replace("qcb-core-", "").toUpperCase() + " · " + q.family));
+      if (q.course) row.append(" · ", link(path + "#course", "Lean obligations"));
+      study.append(row);
+    }
+    study.hidden = false;
+  }
+
   function renderDeclarationInspector(declaration) {
     selectedNode = declaration;
+    showExercises(declaration);
     const module = nodeById.get(`module:${declaration.module}`);
     inspector.innerHTML = `
       <p class="eyebrow">Public Lean declaration leaf</p>
@@ -413,6 +462,7 @@
   trackSelect?.addEventListener("change", () => {
     selectedModule = null;
     selectedNode = null;
+    study.hidden = true;
     draw();
   });
   zoomIn?.addEventListener("click", () => setZoom(scale * 1.18));
@@ -421,6 +471,7 @@
   collapseButton?.addEventListener("click", () => {
     selectedModule = null;
     selectedNode = null;
+    study.hidden = true;
     inspector.innerHTML = `
       <p class="eyebrow">Selected branch</p><h3>Choose a module</h3>
       <p>The inspector will show imported foundations, downstream users,
