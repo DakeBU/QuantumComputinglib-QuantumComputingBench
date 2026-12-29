@@ -1,0 +1,156 @@
+{
+  "proposal_id": "61be01e4-da47-440d-bda6-727ab6b2bb73",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:61be01e4-da47-440d-bda6-727ab6b2bb73",
+  "package_id": "d60af08d-3483-44ab-8034-ca37120f8072",
+  "slot": "T4",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "335631f0a84b7b0b259e5f6a694977592c322bcc",
+  "view_kind": "derivation",
+  "family": "orthogonal-tt-truncation",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "07107d32c3eefe3342ae3ba00a4a0b5c133f3711a1bd3de4094810fee55be5e2",
+  "item_digest": "ef052be444b9703bf4dadcdbd4f0b7df866747989a1c5cba08ba924e0f98854a",
+  "proposed_contract": {
+    "assumptions": [
+      "For \\(n\\ge2\\), the real scalar-boundary train assigns \\(w^{\\sum_i s_i}(-1)^{\\sum_{i=1}^{n-1}s_i s_{i+1}}\\) to each bit word, with \\(w=1/16\\). At an internal cut the two suffix rows correspond to the previous bit 0 or 1, in that order.",
+      "Compress those rows from right to left. With no sites processed take the two suffixes to be the scalar 1. To extend the approximations by one site to the left, concatenate the suffix for 0 and the suffix for 1 multiplied by \\((-1)^b w\\), for each previous bit \\(b\\in\\{0,1\\}\\). Keep the larger-norm concatenated row, choosing row 0 on a tie, and orthogonally project the other onto its span. Repeat for \\(n-1\\) suffix sites. The first site has no previous bit and is never truncated."
+    ],
+    "conventions": [
+      "Use the real Euclidean inner product on suffix word vectors. Every rational coefficient is stored explicitly as a coprime integer numerator and positive denominator in binary. A bounded number of exact field operations need not have bounded bit cost."
+    ],
+    "question": "Write the two projected suffixes after \\(k\\) steps as \\(v_k,c_k v_k\\) with \\(c_0=1\\). Show that this convention is possible and derive a scalar recurrence without forming the suffix table. Determine the growth in \\(k\\) of the bit length of the reduced denominator of \\(c_k\\), with matching upper and lower bounds that account for cancellation.\n\nHow many rational operations suffice to compute all these coefficients? Explain the implication for explicit rank-one storage and why this argument does or does not exclude a compact representation of the original untruncated train. Verify its full squared mass independently.",
+    "family": "orthogonal-tt-truncation",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 39,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 120,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 20,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 138,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 19,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar",
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 40,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Small bonds and very large denominators",
+    "difficulty": "D4",
+    "difficulty_reason": "Analyze the effect of exact pivot choices on reduced rational heights, then distinguish numerical storage from symbolic size.",
+    "steps": [
+      {
+        "source_keys": [
+          "contract",
+          "slice",
+          "mass"
+        ],
+        "derivation": "The rows at step \\(k\\) are \\((v,wc v)\\) and \\((v,-wc v)\\), where \\(v=v_{k-1}\\ne0\\) and \\(c=c_{k-1}\\). They have the same squared length \\((1+w^2 c^2)\\|v\\|^2>0\\), so the first survives as \\(v_k\\). The projection coefficient of the second is the inner product divided by that squared length. Thus \\(c_k=(256-c^2)/(256+c^2)\\) and \\(0<c_k\\le1\\) by induction. Write \\(c=p/q\\) in lowest terms with odd positive \\(p,q\\). The next numerator and denominator are \\(256q^2-p^2\\) and \\(256q^2+p^2\\). Both are odd, and any common odd prime would divide both \\(2p^2\\) and \\(512q^2\\), impossible. This proves reduction and preserves oddness from \\(p=q=1\\).",
+        "criterion": "Prove the pivot convention, derive the recurrence and justify why the numerator and denominator remain reduced."
+      },
+      {
+        "source_keys": [
+          "contract",
+          "chainMass",
+          "gram",
+          "scalar"
+        ],
+        "derivation": "The next denominator is between \\(256q^2\\) and \\(257q^2\\), starting at \\(q_0=1\\). Iterating logarithms gives \\(8(2^k-1)\\le\\log_2 q_k\\le(\\log_2 257)(2^k-1)\\). The bit length is therefore \\(\\Theta(2^k)\\) for large \\(k\\), although the recurrence uses \\(O(n)\\) rational operations overall. Even the final rank-one product needs a large entry in an explicit rational factorization. For a common nonzero suffix, the ratio of amplitudes for first bit one versus zero is \\(wc_{n-1}\\), with reduced denominator \\(16q_{n-1}\\). This is also the ratio of two first-core entries, so their combined explicit bit length must cover that denominator. A symbolic recurrence can be short. The original train uses just two internal labels to remember the preceding bit with fixed local factors \\(1,\\pm w\\). Squaring removes every sign and summing independently over the bits gives \\((1+w^2)^n\\).",
+        "criterion": "Give matching height bounds, charge the rational operations and explain the scope of the storage obstruction. Check the original mass independently."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar"
+    ]
+  ],
+  "review": {
+    "question_digest": "007fefc2687e980be86869f7be7a621e9d7e31245fbfca3ce35bf13943023337",
+    "author_key_digest": "515f10110fb7bb9dcf0004c959b196ff349f23615e8583806869fd9f1c82657a",
+    "item_digest": "ef052be444b9703bf4dadcdbd4f0b7df866747989a1c5cba08ba924e0f98854a",
+    "reconstruction": "Take v_0 = (1). From v_k and c_k v_k the two extended rows are (v_k, ±w c_k v_k). Their squared norms both equal (1 + w² c_k²)‖v_k‖² > 0, so row 0 always wins. Let v_{k+1} = (v_k, w c_k v_k). Dividing the cross inner product by that common squared norm gives the projected row c_{k+1} v_{k+1} with\nc_{k+1} = (256 − c_k²)/(256 + c_k²).\nSince c_0 = 1, induction gives 0 < c_k ≤ 1.\n\nWrite c_k = p_k/q_k in lowest terms. Both integers start at 1. If both are odd, the next numerator and denominator 256q_k² − p_k² and 256q_k² + p_k² are odd. Any common divisor divides 512q_k² and 2p_k² by addition and subtraction. Being odd it divides both q_k² and p_k², so it is 1. Thus both stay odd and no cancellation occurs. Consequently q_{k+1} = (256 + c_k²)q_k², whence\n256^(2^k − 1) ≤ q_k ≤ 257^(2^k − 1).\nThe bit length ⌊log₂ q_k⌋ + 1 is Θ(2^k).\n\nOne square, one subtraction, one addition and one division per step suffice, at most 4(n − 1) rational operations. The first site gives the final vector (v_{n−1}, w c_{n−1} v_{n−1}), so the rank-one factors in site order are (1,w c_j) for j = n−1 down to 0. Explicitly storing these takes Θ(2^n) bits. Even rescaling cannot remove the exponential lower bound. The ratio of the first factor's two entries, bit 1 over bit 0, must be p_{n−1}/(16q_{n−1}) in lowest terms. For rational entries a/b and d/e this ratio is db/(ea), so its reduced denominator divides |ea|. The combined bit lengths of e and a must therefore be Ω(2^n). The field operation count does not bound the cost of writing the output.\n\nThe original train needs only the previous bit as a two-state bond. Start in state 0, transition from b to t on bit t with weight (−1)^(bt) w^t, and sum the terminal states. Folding the boundaries into the end cores gives O(n) explicit bits. Squaring the original amplitudes removes every sign, so the full squared mass is ∑_{j=0}^n binom(n,j) w^(2j) = (257/256)^n.",
+    "source_checks": {
+      "source_relationship": "At 86b9e677 and 335631f0, slice and contract allow the bond to record the previous bit. The selected bit t carries weight (−1)^(bt) w^t from label b. The definition of mass gives the squared row lengths. For scalar boundaries chainMass at input one and gram_scalar identify the full word sum computed by gram.",
+      "scope": "The pivot rule is supplied. The coefficient recurrence, coprimality argument and explicit storage lower bound require additional reasoning. The sum of squared amplitudes checks the original train before truncation."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Both rows have the same norm and a nonzero leading block, so the tie always retains row zero. The projected coefficient is (256−c²)/(256+c²). Addition and subtraction show that an odd common divisor would divide both previous squares, impossible beyond one. Thus each denominator lies between 256 and 257 times the square of its predecessor, giving Θ(2^k) bits. The solver’s four operations per step agree with the linear field count. Independent summation gives (257/256)^n.",
+      "rubric": "The first criterion needs the actual tie and proof of reduction. For the second, the first-bit ratio has reduced denominator 16q at the last step. For first-core values a/b and d/e the denominator divides |ea|, so rescaling still forces exponential combined bit length. The exhibited factors (1,wc_j) also give a matching storage upper bound. Credit the separate mass and compact original representation checks.",
+      "overlap": "T1 and T2 expose the projection and pivot arguments. LA111 counts scalar addresses, LA209/210 charge stored norm operations, and SP117 distinguishes rank from finite-bit preparation. G1 treats fixed-grid rounding. None of these comparisons supplies the odd-denominator argument for this exact sweep. Keep shared work public and subject to reconciliation.",
+      "uncertainty": "The storage bound applies to exact, explicitly stored rational factors for the specific truncated product. It leaves open symbolic or approximate representations and other approximants. The untruncated train admits two internal labels and constant-size local entries. No global deduplication decision follows."
+    },
+    "human_approval": false
+  }
+}

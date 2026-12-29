@@ -1,0 +1,171 @@
+{
+  "proposal_id": "0079b8d3-57b6-4e1e-a62d-359fccf05ff3",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:0079b8d3-57b6-4e1e-a62d-359fccf05ff3",
+  "package_id": "d60af08d-3483-44ab-8034-ca37120f8072",
+  "slot": "T1",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "335631f0a84b7b0b259e5f6a694977592c322bcc",
+  "view_kind": "derivation",
+  "family": "orthogonal-tt-truncation",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.absorb",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.RightCanonical",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+    "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "0fd520c793f39d4d77f4dadbb67783a23342df2897f6b1a6842a190020d7cce3",
+  "item_digest": "621317e290f20ebb4fc468f557bc5680eb63242593b6b3360718bb732459396f",
+  "proposed_contract": {
+    "assumptions": [
+      "A real binary tensor train has dimensions \\(d_0=d_n=1\\) and finite nonnegative internal dimensions. At site \\(j=0,\\ldots,n-1\\) it has two \\(d_j\\)-by-\\(d_{j+1}\\) matrices \\(A_j^t\\). The raw amplitude of word \\(s\\) is the scalar product of the matrices \\(A_j^{s_j}\\) in site order.",
+      "Start at the right with \\(D_n=U_n=[1]\\). Form \\(B_j=[A_j^0D_{j+1}\\quad A_j^1D_{j+1}]\\). The rows of \\(U_{j+1}\\) are mutually orthogonal with positive squared lengths collected in \\(h_{j+1}\\). Set \\(W_j=I_2\\otimes\\operatorname{diag}(h_{j+1})\\).",
+      "Choose any matrix \\(Q_j\\) with nonzero mutually orthogonal rows for the inner product \\(aW_j b^T\\), possibly no rows. Let \\(D_j Q_j\\) be the rowwise orthogonal projection of \\(B_j\\) onto their span in this metric. Define \\(C_j=B_j-D_jQ_j\\) and \\(U_j=Q_j(I_2\\otimes U_{j+1})\\)."
+    ],
+    "conventions": [
+      "Bits appear in site order. Columns at the current step are indexed by bit then retained bond. The empty product is the identity. A zero-dimensional span gives the zero projection. Norms of word vectors are Euclidean."
+    ],
+    "question": "For \\(P_j\\) with rows given by the original length-\\(j\\) prefix products, compare \\(Y_j=P_jD_jU_j\\) across all cuts by reading each matrix as the same ordered word vector. Prove that the recursion is well defined and derive a formula for \\(\\|Y_n-Y_0\\|^2\\) as a sum of local nonnegative terms computable without forming any word table. Justify why cross terms vanish even for unrelated local choices, and give the empty-chain and empty-retention cases.\n\nCould every local loss term use only the data of its site and later sites if each term must vanish whenever that site has zero projection residual? Construct two two-site trains differing only in their first core with identical last-site data and the same one-dimensional last-site projection, whose unweighted last-site residual is nonzero in both but whose total losses are respectively zero and positive. Keep the first-site projection exact on its input in both.",
+    "family": "orthogonal-tt-truncation",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.absorb",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.RightCanonical",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 39,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 19,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 20,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.absorb",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 58,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.RightCanonical",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 45,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 27,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar",
+        "source": "QuantumBlockEncoding/TensorTrainNormEnvironment.lean",
+        "line": 40,
+        "sha256": "e684550c248817ac77e03a23e0af86d3b2c7f3d8b09bcdb2385702624f5ebe6c",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Where discarded mass goes across a sweep",
+    "difficulty": "D4",
+    "difficulty_reason": "Relate different cut matricizations to orthogonal subspaces of one word space, then charge the original prefixes.",
+    "steps": [
+      {
+        "source_keys": [
+          "contract",
+          "slice",
+          "absorb",
+          "canonical",
+          "gram"
+        ],
+        "derivation": "Put \\(V_j=I_2\\otimes U_{j+1}\\). Its row Gram is \\(W_j\\). Thus \\(U_jU_j^T=Q_jW_jQ_j^T\\) is diagonal with positive entries on the retained indices. The projection coefficients are \\(D_j=B_jW_jQ_j^T\\operatorname{diag}(h_j)^{-1}\\), with no columns for an empty basis. Hence \\(C_jW_jQ_j^T=0\\). In the full word space define \\(L_j=\\mathbb R^{2^j}\\otimes\\operatorname{row}(U_j)\\). We have \\(L_j\\subseteq L_{j+1}\\) and \\(Y_j\\in L_j\\). Grouping the next bit beside its suffix gives \\(Y_{j+1}-Y_j=P_jC_j V_j\\) at cut \\(j\\). Its rows are orthogonal to those of \\(U_j\\), so the difference lies in \\(L_{j+1}\\cap L_j^\\perp\\). An earlier difference lies in \\(L_j\\), which kills every cross term. This also separates all differences from \\(Y_0\\).",
+        "criterion": "Verify the weighted orthogonal projection and explain orthogonality across cuts in the common word space. Accept an equivalent inductive proof."
+      },
+      {
+        "source_keys": [
+          "contract",
+          "gram",
+          "sum",
+          "scalar"
+        ],
+        "derivation": "Starting at \\(G_0=[1]\\), grouping by the next bit gives \\(G_{j+1}=\\sum_t(A_j^t)^T G_j A_j^t=P_{j+1}^TP_{j+1}\\). Consequently \\(\\|Y_n-Y_0\\|^2=\\sum_{j=0}^{n-1}\\operatorname{tr}(G_j C_jW_jC_j^T)\\). Each summand is a squared Frobenius norm of the difference just proved. Only the small matrices, row lengths and prefix Grams are needed. For \\(n=0\\) the vector is the scalar one and the sum is zero. An empty retained space forces all earlier retained spaces to be zero, so the entire original mass is lost. For two sites take last-core rows \\((1,0),(0,1)\\) and keep only the first. As matrices of first-core rows use \\(\\operatorname{diag}(1,0)\\) and \\(I_2\\). The dropped row has unit norm in both, but its prefix weights give losses zero and one respectively. At the first site project onto the surviving row itself. Any proposed first charge must then vanish and the last charges must agree, contradicting the unequal total losses. This reasoning concerns local charges. The net loss alone could instead be obtained from the difference of the two endpoint masses using right Gram contractions.",
+        "criterion": "Give the small-matrix formula with the original prefix, handle the empty cases and exhibit the requested unequal losses for identical local data."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.absorb",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.RightCanonical",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_eq_sum",
+      "declaration:QuantumBlockEncoding.TensorTrainNormEnvironment.gram_scalar"
+    ]
+  ],
+  "review": {
+    "question_digest": "e18194301cbb1f7e674a9c91f2ac40b08da38f0548db28599dec61bf9cf0baa0",
+    "author_key_digest": "9673d0d1767f0451c890a56694df46267a4fd3eed87b2afdc2d3bea574b80b37",
+    "item_digest": "621317e290f20ebb4fc468f557bc5680eb63242593b6b3360718bb732459396f",
+    "reconstruction": "Put R_j = I₂ ⊗ U_{j+1}. Starting with h_n = (1), induction gives R_j R_jᵀ = W_j. Thus H_j = Q_j W_j Q_jᵀ is diagonal with positive entries h_j, and U_j U_jᵀ = H_j. The unique projection coefficients are D_j = B_j W_j Q_jᵀ H_j⁻¹, so C_j W_j Q_jᵀ = 0. With no rows the coefficient matrix has zero columns and the projection is zero. This also covers a zero-dimensional input, where no nonzero row can be chosen.\n\nStacking P_j A_j^t by prefix then bit and regrouping into length-j prefix rows gives Y_{j+1} = P_j B_j R_j. Hence E_j = Y_{j+1} − Y_j = P_j C_j R_j. Let V_j be the word vectors whose suffix row at each length-j prefix belongs to row(U_j). Then V_j ⊆ V_{j+1} by construction, E_j ∈ V_{j+1}, and E_j ⟂ V_j since C_j R_j U_jᵀ = 0. For i < j, E_i ∈ V_{i+1} ⊆ V_j. This proves pairwise orthogonality without any compatibility assumption on the choices.\n\nCompute M_0 = [1], M_{j+1} = ∑_{t=0,1} (A_j^t)ᵀ M_j A_j^t, so M_j = P_jᵀ P_j. Telescoping gives\n‖Y_n − Y_0‖² = ∑_{j=0}^{n−1} tr(M_j C_j W_j C_jᵀ).\nEach term equals ‖M_j^{1/2} C_j W_j^{1/2}‖_F². Only the Gram matrices, h_j and local data are needed. For n = 0 both endpoints are [1] and the sum is zero. If Q_j is empty, all earlier retained spaces are zero too, Y_0 = 0 and the loss is the full raw mass M_n[1,1].\n\nNo. Under the stated vanishing condition, some term must in general depend on earlier sites. Take the last-core columns from S = I₂ and Q_1 = [1,0], giving D_1 = (1,0)ᵀ and C_1 = diag(0,1) with squared norm 1. Take the first-core rows from P = diag(1,0) or P = I₂. Both give B_0 = [1,0], exactly retained by Q_0 = [1,0]. The squared losses ‖P C_1‖_F² are 0 and 1 respectively. Since C_0 = 0 in both trains, any proposed first-site term must vanish in both. A last-site term using only last-site data would be identical for the two trains, forcing equal total losses, a contradiction.",
+    "source_checks": {
+      "source_relationship": "At 86b9e677 and 335631f0, slice, contract and absorb preserve the bit order and multiply each slice by the same right residual. RightCanonical requires Euclidean unit rows. Here gram gives the suffix row Gram, which may be diagonal with unequal entries. The prefix update follows by grouping products in contract, equivalently by applying gram_eq_sum to reversed, transposed prefix slices. At a scalar endpoint gram_scalar gives the full mass.",
+      "scope": "The weighted projection and the orthogonal decomposition across cuts require separate reasoning. The cited declarations allow empty bonds. They impose no bound on the size of an arbitrarily chosen retained basis beyond its ambient dimension."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The key and revised solution both lift the weighted residual to a difference in the larger suffix space perpendicular to the smaller one. Nesting makes these differences pairwise orthogonal. Their squared norms give the stated traces even with singular prefix Grams. The two examples have the same last residual of norm one and an exact first step, yet losses zero and one. The revised vanishing condition makes this a contradiction for local charges while still permitting a difference of endpoint masses.",
+      "rubric": "The first criterion tests uniqueness of the projection coefficients and orthogonality across cuts. The second tests the original prefix weights, empty cases and counterexample. An endpoint subtraction alone would miss the requested decomposition.",
+      "overlap": "LA002 and SP003/004 in train cover absorption and exact canonical recovery. C3 shares the Gram calculation. E1 propagates Gram errors and G2 bounds growth of approximate isometries. Neither derives orthogonal discarded losses. T2 and T4 reuse row projection, and T3 can use the endpoint projection. Treat these shared arguments as exposed.",
+      "uncertainty": "No complete equivalent appeared in the local comparison. The charge obstruction depends on requiring zero charge for an exact step. Global deduplication remains open."
+    },
+    "human_approval": false
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "proposal_id": "323fed0a-6d71-492b-a839-59fa25e29910",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:323fed0a-6d71-492b-a839-59fa25e29910",
+  "package_id": "d60af08d-3483-44ab-8034-ca37120f8072",
+  "slot": "T2",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "335631f0a84b7b0b259e5f6a694977592c322bcc",
+  "view_kind": "derivation",
+  "family": "orthogonal-tt-truncation",
+  "split": "test_public",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+    "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "5332b831972769a0a0bb3964dcc97e39e2eac45997c71b70acd44d302af66289",
+  "item_digest": "534be4250b99df1e32561bc97e46515c8a42cbacb6b6aa20f5a8bd95ede53628",
+  "proposed_contract": {
+    "assumptions": [
+      "A two-site real train with internal dimension two has word matrix \\(X=PS=\\operatorname{diag}(1,a)\\), \\(0<a<1\\). The first-core slices are rows of \\(P\\), and the last-core slices are columns of \\(S\\). All invertible real factorizations are allowed.",
+      "Keep just the line of the last-core row of greatest Euclidean norm, taking row one on ties. Project every row of \\(S\\) orthogonally onto that line and multiply on the left by the unchanged \\(P\\). No other approximation occurs."
+    ],
+    "conventions": [
+      "Flatten matrices in word order with Frobenius inner product. For nonzero outputs use squared overlap after separately normalizing target and output. An internal gauge replaces \\((P,S)\\) by \\((PG,G^{-1}S)\\) for invertible \\(G\\)."
+    ],
+    "question": "Determine the complete joint set of retained squared masses and normalized fidelities over all internal gauges. Exhibit gauges realizing every point and explain what happens on a row-norm tie.\n\nNow change the pivot rule. Among the two candidate row lines choose the one minimizing physical squared loss, breaking ties by the first row. What is the infimum of the resulting fidelity over gauges, and is it attained? Derive the exact factor by which the supremal loss of this rule exceeds the best unconstrained rank-one squared error, as a function of \\(a\\).",
+    "family": "orthogonal-tt-truncation",
+    "split": "test_public",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 39,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 138,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 20,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass",
+        "source": "QuantumBlockEncoding/TensorTrainCanonical.lean",
+        "line": 120,
+        "sha256": "b8d1eb0651708ac2496be306e2d4b6f3025f7ea4d35a8c6907de02b89d1d981f",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "How a bond gauge steers a greedy truncation",
+    "difficulty": "D3",
+    "difficulty_reason": "Vary the factorization at fixed physical amplitudes and distinguish an attained extremum from a limiting one.",
+    "steps": [
+      {
+        "source_keys": [
+          "slice",
+          "contract",
+          "mass"
+        ],
+        "derivation": "For a chosen unit row direction \\(q\\) written as a column, the result is \\(Y=Xqq^T\\). Since this is an orthogonal projection, \\(\\langle X,Y\\rangle_F=\\|Y\\|_F^2=t=q_1^2+a^2 q_2^2\\). The joint set is \\(\\{(t,t/(1+a^2)):a^2\\le t\\le1\\}\\). Choose \\(q_1^2=(t-a^2)/(1-a^2)\\), \\(q_2^2=1-q_1^2\\). Set the rows of \\(S'\\) to \\(2q^T\\) and a perpendicular unit row, and \\(P'=X(S')^{-1}\\). From any initial factors the gauge \\(G=S(S')^{-1}\\) realizes these factors. Replacing 2 by 1 ties the norms, and the prescribed rule still selects the first row. Swapping tied rows can change the output.",
+        "criterion": "Derive the complete mass and fidelity curve and realize it by invertible gauges, including a tie."
+      },
+      {
+        "source_keys": [
+          "contract",
+          "mass",
+          "chainMass"
+        ],
+        "derivation": "The second rule maximizes \\(q_1^2+a^2q_2^2\\) over the two candidate directions. Both could attain \\(a^2\\) only if both rows were parallel to the second axis, violating invertibility. Rows \\((0,1),(\\varepsilon,1)\\) with \\(\\varepsilon>0\\) approach this limit. Thus the infimum of fidelity is \\(a^2/(1+a^2)\\), unattained, and the supremum of squared loss is 1. Any nonzero rank-one matrix has a row line. Its best fit to \\(X\\) for fixed line is precisely the row projection, of retained mass at most 1, attained on the first axis. The unrestricted minimum squared loss is therefore \\(a^2\\), and the ratio is \\(1/a^2\\).",
+        "criterion": "Optimize over both lines, prove nonattainment with a limiting family, and justify the unrestricted denominator and ratio."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.slice",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.contract",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.mass",
+      "declaration:QuantumBlockEncoding.TensorTrainCanonical.chainMass"
+    ]
+  ],
+  "review": {
+    "question_digest": "4feae4ed659b98f9d8d4cd3c67677e640829e09a71b79dfff19f45cc796504ad",
+    "author_key_digest": "b8c8590bb3931c15a132e65e93b95f7d4c0aaad7e6cb7454774c017565d6b881",
+    "item_digest": "534be4250b99df1e32561bc97e46515c8a42cbacb6b6aa20f5a8bd95ede53628",
+    "reconstruction": "For a selected unit row direction u = (cos θ, sin θ)ᵀ, the output is Y = X u uᵀ. Since ⟨X,Y⟩ = ‖Y‖_F² = r = a² + (1 − a²) cos² θ, the full joint set is\n{(r, r/(1 + a²)) | a² ≤ r ≤ 1}.\nFor any such r choose cos² θ = (r − a²)/(1 − a²), and let S′ have rows 2uᵀ and (−sin θ, cos θ). Starting from any (P,S), use G = S(S′)⁻¹, giving (X(S′)⁻¹,S′). Removing the factor 2 realizes the same point on a tie. Row one wins a tie even if row two would retain more mass. Swapping tied rows can change the result.\n\nFor physical loss minimization let u_1,u_2 be the normalized row directions. Loss is 1 + a² − r, so the rule uses the larger squared first coordinate, taking row one on equality. Invertibility prevents both first coordinates from vanishing. Thus r > a², but rows (ε,1) and (−ε,1) for ε > 0 give r = (ε² + a²)/(1 + ε²) → a². The fidelity infimum a²/(1 + a²) and loss supremum 1 are both unattained. Any rank-one matrix has a unit null vector v, so its squared Frobenius error is at least ‖Xv‖² ≥ a², achieved by diag(1,0). The supremal loss factor is 1/a².",
+    "source_checks": {
+      "source_relationship": "The same slice and contract definitions at 86b9e677 and 335631f0 give the two-site product PS. With unit scalar input and scalar terminal bond, mass and chainMass sum squared entries over the four words. This supplies the squared Frobenius loss for either pivot.",
+      "scope": "The gauge construction, choice of line, overlap identity and rank-one comparison are additional real matrix arguments. The factors need only be invertible. Requiring canonical rows would change the problem."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Projection onto q gives Xqqᵀ and retained mass equal to its inner product with X. Scaling the first row realizes every direction, including ties with an orthogonal second row. For the second rule invertibility prevents two minimizing directions. Both the key’s tilted row and the solver’s symmetric pair approach the second axis. The solver’s null-vector bound and the key’s fixed-line fit agree on optimal error a², hence the ratio 1/a².",
+      "rubric": "The curve requires both endpoints and actual gauges, with row one winning a tie. The second criterion distinguishes the limiting fidelity from an attained minimum and requires justification of the rank-one denominator.",
+      "overlap": "C2 on gauges (0983ca7d) shares invariance of the exact product. Public Y2 (0b6fb7de) already exposes the fixed-line projection and the unrestricted rank-one optimum at identity second moment. SP117 in dev treats cut ranks and circuit models. The two pivot rules and their distinct attainment properties remain separate questions. Count the common projection work with T1 and T4 as exposed.",
+      "uncertainty": "The limiting family uses increasingly ill-conditioned gauges allowed by the question. The local comparison found no complete alias and gives no clearance for independent pooling."
+    },
+    "human_approval": false
+  }
+}
