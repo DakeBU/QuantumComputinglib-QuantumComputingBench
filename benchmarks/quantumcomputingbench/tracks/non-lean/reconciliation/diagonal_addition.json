@@ -1,0 +1,91 @@
+{
+  "intake": {
+    "base_intake": "8b5667acaedd84be87810ecc5afa2d7b8623588a68076b0df2687dc10222a396",
+    "commit": "cbce39efabf0a607c409a5a2369cdfa09f1f0475",
+    "package_id": "39fa70e1-4129-4ba1-b817-2a538560d5ee",
+    "package_digest": "dd327fd3ab479efda641c0a95887f1240f05ccddc5e7e83810b20375ac2f7efb",
+    "non-lean": {
+      "fb9beb48-a849-45a2-a185-f71e41eb559e": "04bd8a2316ff04ec5a8e59d648e643a1edcf35750199ccff378ca19e0cff141d",
+      "d0a2ea5b-19b9-4f82-9d2d-995352815c0a": "d25cf95404eb740a7f23987efc60a310af096ba27b7c9ddf5528b8b152066991",
+      "2b299187-d9fb-4efe-9fb7-1533b801c4ea": "752cd1252c9a1e9a3cc0760a49d303bbce3551b5ba1a3b077caa446c95e97517"
+    }
+  },
+  "comparisons": [
+    {
+      "source": "graph/branch1",
+      "target": "39fa70e1/D1",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "For at least two data words, branch1 gives success ‖Ba‖² for either clean block B and the conditional vector Ba/‖Ba‖ exactly when Ba ≠ 0. With A = D and scale β this yields ‖Da‖²/β² after X.",
+      "residual": "Compute both columns with their phases, identify both blocks and charge X. Cover the one-word and zero-table cases and optimize both measurement gaps."
+    },
+    {
+      "source": "graph/envelope2",
+      "target": "39fa70e1/D1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "The accepted sign flip in envelope2 preserves every joint computational-basis probability. Multiply its accepted pair (1,±i)/√2 by diag(√3,−i) and renormalize to obtain D1’s two conditional states (√3,±1)/2. The plus state uses absolute values and the minus state uses signed data. Their overlap is now 1/2.",
+      "residual": "Derive the columns and success law from D1’s gates. Optimize the binary test for the nonorthogonal pair, then analyze the different P fault on the unconditioned signal."
+    },
+    {
+      "source": "bec907c3/H1",
+      "target": "39fa70e1/D1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "View the two occupied data words as H1’s qubit. For amplitudes (√3,±1)/2 the Hadamard pass formula 1/2 + Re(conj(a)b) gives 1/2 ± √3/4. This exhibits a binary test with gap √3/2.",
+      "residual": "Derive the two accepted states and prove optimality over every binary effect. Compute both circuit columns and optimize the signal readout for the P fault over all inputs."
+    },
+    {
+      "source": "39fa70e1/D1",
+      "target": "graph/branch2",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "D1’s one-signal circuit after X has nonzero clean block diag(1,−1,0,0)/2. The data word |2⟩ is in its kernel, giving the requested failure of conditioning. Putting weight ε on |0⟩ and the rest on |2⟩ gives success ε/4.",
+      "residual": "Check all four implications, including the general compression bound. Derive the independent restart cost, explain the absence of a uniform bound and identify the work charged per attempt and failure."
+    },
+    {
+      "source": "3703ef46/P1",
+      "target": "39fa70e1/D2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Take P1’s supplier record to consist of the aggregate word in lane zero and all other live keys and words. P1 proves that addition preserves this record for every Y basis word. Inverting the supplier therefore clears the auxiliary registers even on superpositions with arbitrary Y.",
+      "residual": "Build the key and word networks for irregular lane counts, prove the XOR rule and count wires, CX gates and layers. Prove separate depth lower bounds and the exact modular criterion with its smallest failure."
+    },
+    {
+      "source": "b3a8eb51/G3s",
+      "target": "39fa70e1/D2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Reuse the marking rule from G3s on the pairs of wires in each CX layer. Each marked wire can reach at most one new wire per layer even without a fixed tree. Starting at one input, at most 2ᵗ wires can depend on it after t layers. Tracing from one output backwards gives the same limit on possible inputs.",
+      "residual": "Justify the dependency rule for CX and apply it separately to broadcast and independent parity. Exhibit matching schedules, explain their limited scope, prove cleanup, count resources and resolve overlap modulo 2ᵐ."
+    },
+    {
+      "source": "3703ef46/P1",
+      "target": "39fa70e1/D3",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use P1’s translation identity with q = −k and k on the two signal branches. The ideal gradient acquires phases exp(±2πik/M). Its reset proof extends to idle padding. The initial vector error ‖g−f‖ propagates unchanged through the signal circuit and the actual inverse costs at most another ‖g−f‖ in the comparison to ideal reset.",
+      "residual": "Derive the signed sine moment and the signal probability. Prove and attain the sharp fixed-ρ bound for every shift, show quadratic clean error and exhibit the two-bit family with linear full error."
+    },
+    {
+      "source": "b3a8eb51/C3s",
+      "target": "39fa70e1/D3",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Each cycle of translation by k has length ℓ = M/gcd(M,k) and unit edge weights. C3s gives the factor z^ℓ−1 per cycle. Thus the shift spectrum is real for ℓ = 1 or 2 and contains both ±i for every larger power-of-two order, providing both extremes of the sine operator.",
+      "residual": "Identify the signal operators and the ideal mode. Convert the spectrum into the sharp fixed-ρ error with attainable weights, handle padding and compare clean and full errors on the perfect-signal family."
+    }
+  ],
+  "review": {
+    "author": "/root/diagonal_contacts",
+    "reviewer": "/root/diagonal_judge",
+    "human_approval": false,
+    "method": "AI review against the actual public prompts and solutions, with a second check after revising the measurement basis and signs in the envelope comparison.",
+    "intake_digest": "644d54e2cac9a354f159f666c4fa330e82e90d9b365aaa6f86dfeb2b118a0f23",
+    "comparisons_digest": "43eaafb581e2d43b73a86fd9ec671ff0dbc4911522675e12319db1504873a650",
+    "checked": 8,
+    "verdict": "accept",
+    "findings": [],
+    "rationale": "The branch calculation supplies the conditional law. The signed diagonal gives the opposite-direction kernel example. The adjusted sign pair has overlap 1/2 and the Hadamard test attains its gap. The phase record survives addition, allowing cleanup. Matching layers bound propagation and the weighted cycles specialize to unit shifts. The remaining optimality, schedule and spectral obligations are recorded for each target."
+  }
+}
