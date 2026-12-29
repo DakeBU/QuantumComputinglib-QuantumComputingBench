@@ -1,0 +1,144 @@
+{
+  "proposal_id": "e345d5f6-905b-4d5f-bdf8-7174acc41a68",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:e345d5f6-905b-4d5f-bdf8-7174acc41a68",
+  "package_id": "9e7be1b2-42d3-44f4-92fc-e6575d471e90",
+  "slot": "F1",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "e56b9b9c1cacb3c7c8012be81a45ac341f5e08e7",
+  "view_kind": "derivation",
+  "family": "finite-phase-gradient-synthesis",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+    "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+    "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+    "declaration:QuantumBlockEncoding.xBasisAction"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "334d8d9944f5fb27c98faffa8d3d6fcbf1b4719af1400211322537fc2e96e489",
+  "item_digest": "72ebd0e19dfb0950d2849817dbe4109f773ad218f2206acafd6a8a0296ceff96",
+  "proposed_contract": {
+    "assumptions": [
+      "On a nonempty s-qubit register let δ=1+i. At level ℓ≥0 the state has Gaussian integer numerators u_j over δ^ℓ, with ∑|u_j|²=2^ℓ. Bit labels are unsigned integers.",
+      "Available reduction operations are single-coordinate multiplication by powers of i, V=exp(−iπ/4)H on any ordered pair a<b (identity elsewhere), and bit flips. H is the real normalized Hadamard. Preparation can use their actual adjoints."
+    ],
+    "conventions": [
+      "All equalities include the overall phase, as when controlling the resulting operation. Disjoint pairs in a round use the numerators at the beginning of the round."
+    ],
+    "question": "Construct an exact preparation from zero of every such state by reducing the denominator one level per round. Specify the parity test, phase choices, transformed numerators including untouched coordinates, normalization invariant, terminal correction, and a bound on pair calls. Explain how to start from Gaussian numerators v over the real denominator 2^p. Could the same one-round lowering claim always hold if each disjoint pair instead used bare H with arbitrary coordinate powers of i before and after, leaving the rest unmixed? Settle this even at ℓ=1, allowing any terminal bit permutation.",
+    "family": "finite-phase-gradient-synthesis",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+      "declaration:QuantumBlockEncoding.xBasisAction"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 24,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 470,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 41,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 87,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.xBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 123,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Descent with a literal pair phase",
+    "difficulty": "D3",
+    "difficulty_reason": "Parity alone identifies the pairs. Exact phase and denominator accounting are also needed to lower and reverse the circuit.",
+    "steps": [
+      {
+        "source_keys": [
+          "h",
+          "phase",
+          "tdg"
+        ],
+        "derivation": "At positive level the even total norm pairs off all entries of odd squared norm. Even norm means real and imaginary parts have the same parity, so divide such untouched numerators by δ. For each odd pair u,v in index order, multiply v by i if necessary to match the real parities and hence both parities. Call the result w. Since V has entries ±1/δ, the new numerators at level ℓ−1 are (u+w)/(2i) and (u−w)/(2i). These are integral by parity. All operations on amplitudes are unitary, so ∑|u′|²=2^(ℓ−1). Each round uses at most 2^(s−1) pairs, for at most ℓ·2^(s−1) in total.",
+        "criterion": "Handle every odd-norm entry in a compatible pair. Require valid phases and divisibility for every pair, including any optional even-norm pairs, and justify the untouched entries, normalization and a worst-case cost."
+      },
+      {
+        "source_keys": [
+          "dagger",
+          "x",
+          "h"
+        ],
+        "derivation": "At level zero only one Gaussian unit survives. Remove its exact phase on that coordinate and flip the bits of its index to reach zero. The reverse adjoint prepares the original vector. Since δ^(2p)=i^p 2^p, start with i^p v at level 2p. For the obstruction use s=1 and u=(1,1) at level one. With no pair the magnitudes cannot be those of a unit basis vector. To concentrate with bare H the two rephased units must agree up to sign. The survivor is a Gaussian unit times √2/δ=exp(−iπ/4), which powers of i and permutations cannot correct. A relative-phase-sensitive use can detect it.",
+        "criterion": "Require the correct initial rotation and final unit correction. Show an obstruction against all permitted bare-H choices under literal equality."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.primitiveTdgProgram"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply"
+    ]
+  ],
+  "review": {
+    "question_digest": "2fba22434446df04c77e9f4c87d72e74a14c1e544bdd334ab79c17727d36bf43",
+    "author_key_digest": "45dc3d85c134496d89be784e01f333a48c75ed776b4789855c3359e91c1f58a4",
+    "item_digest": "72ebd0e19dfb0950d2849817dbe4109f773ad218f2206acafd6a8a0296ceff96",
+    "reconstruction": "Write u=x+iy. Since u/δ=((x+y)+i(y−x))/2, divisibility by δ means x and y have equal parity. The remaining entries have odd squared norm. At each positive level their count is even because the norm sum is 2^ℓ. Pair them arbitrarily and order each pair a<b.\n\nFor each pair let A=u_a and B=i^q u_b. Choose q=0 when the real parts have matching parity and q=1 otherwise. Multiplication by i interchanges the two parity bits, so A≡B modulo 2 in both components. Apply that phase and then V. Its matrix is [[1,1],[1,−1]]/δ. In the new representation over δ^(ℓ−1) the pair numerators are (A+B)/(2i) and (A−B)/(2i), since δ²=2i. Both are Gaussian integers. Every untouched numerator becomes u_j/δ with no physical gate. Use the original round’s entries throughout. The new pair contributes (|A|²+|B|²)/2 to the norm sum, and each untouched contribution also halves. Thus the next sum is 2^(ℓ−1).\n\nAt level zero a single entry i^m remains. Multiply it by i^(−m), then flip its label’s set bits to reach |0⟩. Reverse the entire reduction with actual adjoints, including V† and the terminal correction, to prepare the state exactly. Each round at level h uses at most min(2^(s−1),2^(h−1)) pair calls, hence at most ℓ·2^(s−1) overall. For v/2^p start at level 2p with u=i^p v since δ^(2p)=i^p 2^p.\n\nBare H fails on (1,1)/δ at level one on one qubit. Without mixing, both entries survive. To concentrate the support the two prephases must agree or be opposite. The survivor then equals √2/δ times a power of i, even after postphasing. Its phase is an odd multiple of π/4, impossible for a Gaussian unit. Permuting labels cannot correct it.",
+    "source_checks": {
+      "source_relationship": "At 86b9e677 the Hadamard entries and the negative quarter-turn phase on the active T† branch give ±1/δ. The bit flip and program adjoint agree with the terminal reversal. These declarations are unchanged from e56b9b9c.",
+      "scope": "The sources specify gates and adjoints. The question supplies the selective pair operation. Gaussian divisibility, descent and the bare-H obstruction require separate arguments."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Both solutions correctly use δ²=2i on pairs, δ on untouched entries and i^p for the real denominator. I checked 3,600 odd-norm pairs and all 256 prephase and postphase choices on the one-bit witness. The solver also proves a tighter bound per round.",
+      "rubric": "The revised criterion admits divisible even-norm pairs such as (1+i,1+i), which the original restriction excluded. The exact preparation uses the adjoints in reverse order, including the final unit correction.",
+      "overlap": "G2s and LA101/103 use real rotations and reversal. B2, LA016 and BE104 share phase sensitivity. None asks for Gaussian denominator descent or proves the one-round obstruction. F3 implements a pair primitive that F1 assumes.",
+      "uncertainty": "Finite checks supplement the parity proof. The overlap review covers the inspected public records only, with no human or hidden review."
+    },
+    "human_approval": false
+  }
+}

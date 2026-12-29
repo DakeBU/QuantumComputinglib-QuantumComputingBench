@@ -1,0 +1,216 @@
+{
+  "proposal_id": "e3eb6d44-5ea5-4fb9-8162-3c06c919be48",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:e3eb6d44-5ea5-4fb9-8162-3c06c919be48",
+  "package_id": "9e7be1b2-42d3-44f4-92fc-e6575d471e90",
+  "slot": "F3",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "e56b9b9c1cacb3c7c8012be81a45ac341f5e08e7",
+  "view_kind": "derivation",
+  "family": "finite-phase-gradient-synthesis",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.primitiveCCXProgram_eval",
+    "declaration:QuantumBlockEncoding.cxBasisAction",
+    "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+    "declaration:QuantumBlockEncoding.xBasisAction",
+    "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+    "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+    "declaration:QuantumBlockEncoding.primitiveTProgram",
+    "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+    "declaration:QuantumBlockEncoding.primitiveCCXProgram",
+    "declaration:QuantumBlockEncoding.primitiveCCXMiddle"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "64ce2cb9907c5205960243937c175c939c5d1cb412be151fce80cc904caa516a",
+  "item_digest": "13e3438f6afb1b11c14315a8a73f5aa32471bf6db44e5f4f5f75fc8da8072478",
+  "proposed_contract": {
+    "assumptions": [
+      "Data are s≥2 little-endian bits. Want V=exp(−iπ/4)H on the ordered amplitudes a<b<2^s (nonnegative labels), identity on all others, with clean ancillary bits restored.",
+      "Use X,H,S,S†,T,T† and bidirectional CX. Here T=diag(1,exp(iπ/4)), S=T². A literal CCX costs 6 CX, 2 H and 7 T or T† combined. SWAP costs three CX."
+    ],
+    "conventions": [
+      "Count T and T† together. Use an unoptimized ladder with k−2 clean temporaries for a k-control X when k≥2. Negative controls are conjugated by X. For routing, move the control next to its target by adjacent swaps and undo those swaps after each CX."
+    ],
+    "question": "Choose the highest differing bit as target. Move b next to a by swapping labels along the other differing bits in increasing bit order, implement the central block with one equality flag on all nontarget bits, and undo the path. Derive an exact chronological circuit, justifying orientation, spectator phases and scratch restoration. For controlled H use a one-qubit basis change built from S,H,T and their adjoints around a CX, proving its identity. For d=popcount(a xor b), derive the clean width and the all-to-all CX and combined T counts, including s=2. Give the exact routed CX count as a sum over the resulting CX list on a line with fixed wire positions. For s=2,a=0,b=3, positions 0,1 for data and 2 for the flag, compute both CX counts and the T count. Exhibit an input revealing the error if the flag phase implementing the scalar prefactor is omitted.",
+    "family": "finite-phase-gradient-synthesis",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.primitiveCCXProgram_eval",
+      "declaration:QuantumBlockEncoding.cxBasisAction"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.primitiveTProgram",
+      "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.primitiveCCXProgram",
+      "declaration:QuantumBlockEncoding.primitiveCCXMiddle"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveCCXProgram_eval",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 611,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.cxBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 143,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+        "source": "QuantumBlockEncoding/PrimitiveBasisLE.lean",
+        "line": 33,
+        "sha256": "469c176f1f47732661d526b72de1f9906a3c335061f6a4c82766877ce5979fad",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.xBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 123,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 24,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 41,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveTProgram",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 82,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 87,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 470,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveCCXProgram",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 330,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveCCXMiddle",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 309,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "An ordered two-label rotation with spectator phases",
+    "difficulty": "D3",
+    "difficulty_reason": "A basis permutation, phase-sensitive control, restoration and a connectivity ledger all have to agree.",
+    "steps": [
+      {
+        "source_keys": [
+          "le",
+          "x",
+          "cx",
+          "h",
+          "phase",
+          "t",
+          "tdg",
+          "dagger"
+        ],
+        "derivation": "The highest different bit j is zero for a and one for b. For each lower differing bit in increasing order flip it conditioned on every other bit matching the current b, conjugating zero controls by X. This transposes exactly the intended edge and fixes a because j stays one along the path. Now compute equality with a off j into a clean flag. Apply T† there and controlled H from it to j. Uncompute equality, then reverse the path. The flag condition ignores j so it uncomputes coherently. Spectators see the identity. In chronological order on j apply S†,H,T,H,S, then controlled X, then S†,H,T†,H,S. The first block has matrix B=SHTHS†=exp(iπ/8) R_y(π/4) by multiplication, with real rotation rows (cos(π/8),−sin(π/8)) and (sin(π/8),cos(π/8)). Thus B†XB=(X+Z)/√2=H and B†B=I. Dropping T† on the flag changes the relative phase on (|a⟩+|c⟩)/√2 for any spectator c.",
+        "criterion": "Show the oriented transpositions, literal controlled block, coherent restoration and a phase-sensitive spectator witness. Verify the chronological basis change."
+      },
+      {
+        "source_keys": [
+          "ccx",
+          "middle",
+          "cx",
+          "ccxEval"
+        ],
+        "derivation": "There are 2(d−1)+2=2d calls with s−1 controls, sharing max(0,s−3) ladder wires plus one clean flag. For s≥3, each ladder uses s−3 conjunction steps, one target flip and s−3 reverse steps. Thus C=2d(2s−5) literal CCX contribute 6C CX and 7C combined T. Add one CX and three T-type gates for the flagged block, giving 6C+1 and 7C+3. At s=2 use 2d+1 CX and three T-type gates. For each CX at distance h count 1+6(h−1) adjacent CX, summed over the entire lowered list with placement restored, including all six inside each CCX. In the example d=2 and the path, equality, center, equality and undo distances are 1,2,1,2,1, giving 5 all-to-all CX, 17 line CX and 3 T-type gates.",
+        "criterion": "Count the path in both directions, charge the flag and its phase, include the single-control case and give the distance sum and numerical witness."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.primitiveTProgram",
+      "declaration:QuantumBlockEncoding.primitiveTdgProgram",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.primitiveCCXProgram",
+      "declaration:QuantumBlockEncoding.primitiveCCXMiddle",
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.primitiveCCXProgram_eval"
+    ]
+  ],
+  "review": {
+    "question_digest": "1952735075035d511954fce4cd0ca799412dfa23ece17fb564889b28a8eeb8c3",
+    "author_key_digest": "65ec53163adb8a84c0ea833f7156ec7da166541bfd7b71fa7eb23b990189c39a",
+    "item_digest": "13e3438f6afb1b11c14315a8a73f5aa32471bf6db44e5f4f5f75fc8da8072478",
+    "reconstruction": "Let t be the highest differing bit. Then a_t=0 and b_t=1. Starting at b, flip each other differing bit in increasing order by an X controlled on all remaining bits matching the current label. Conjugate zero controls by X. Each gate exchanges exactly the two consecutive path labels. The path stays at t=1, fixes a and ends at a⊕2^t. Undo these exchanges in reverse after the central block.\n\nCompute into a clean flag f the equality of all bits except t with those of a, using the same control convention. Apply T† to f. On t apply S†, H, T, H, S chronologically, then CX(f,t), then S†, H, T†, H, S on t. Uncompute f since its defining bits have not changed. Indeed B=S H T† H S† is R_y(−π/4) up to phase since S H Z H S†=Y. The circuit gives B X B†=(X+Z)/√2=H when flagged and B B†=I otherwise. The flag supplies exactly exp(−iπ/4) on that pair. Reversing the path restores spectators and gives the desired ordering. Omitting T† changes the relative phase on (|a⟩+|j⟩)/√2 for any outside j.\n\nThere are 2d controlled X gates with k=s−1 controls, including flag computation and erasure. Use ascending controls. For k≥2 accumulate prefix ANDs of lengths 2 through k−1 in clean temporaries, toggle with a final CCX (direct for k=2), then reverse the prefix ladder. This restores scratch and costs 2k−3 CCX. Total width is s+1+max(0,s−3). For s≥3 the CX and T counts are 12d(2s−5)+1 and 14d(2s−5)+3. For s=2 they are 2d+1 and 3.\n\nFor each CCX(x,y,z) one literal CX order is yz,xz,yz,xz,xy,xy with control first. Sum 6|pos(u)−pos(v)|−5 over every CX(u,v) occurrence, since each intervening wire requires two swaps. For s=2,a=0,b=3 the list is 10,02,21,02,10. Thus five CX become 1+7+1+7+1=17 routed CX, with three T gates.",
+    "source_checks": {
+      "source_relationship": "At 86b9e677 the little-endian recurrence, X, CX, Hadamard, phase, T, T† and adjoint conventions agree with the circuit. The CCX middle has six CX and seven T-type gates, bracketed by two H gates in the program. Its evaluation states exact permutation action. The cited declarations match e56b9b9c despite nearby proof edits and removal of a CX helper.",
+      "scope": "The sources support gate action and the literal CCX expansion. The ordered path, controlled H, clean ladder, flag phase and routing cost are deductions under the given model."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The solver names the adjoint of the key’s B as B. Their gate orders agree. I verified the conjugation, all eight CCX middle cases and the path action for all 2,666 ordered pairs with a<b across widths two through six. The 2d controlled flips and three central T-type gates give the stated counts. Distances 1,2,1,2,1 yield five logical and 17 routed CX.",
+      "rubric": "The criteria cover orientation, restoration, the spectator witness and the single-control case. The line sum applies to each lowered CX at restored positions. S and S† count as separate allowed gates.",
+      "overlap": "P1 shares the conjunction ladder. LA117/118 share two-label selection. LA013/014, LA017, BE102/104/111, Plan519 and B2 cover related relabeling, cleanup, phase or permutation facts. None combines an arbitrary ordered pair, flagged phase-corrected H and the routed counts.",
+      "uncertainty": "The general distance sum depends on the actual lowered list and placement. The specified two-bit example fixes both. No human or hidden review was available."
+    },
+    "human_approval": false
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "proposal_id": "50191c77-addf-4d3b-923e-90c8f3b2bb41",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:50191c77-addf-4d3b-923e-90c8f3b2bb41",
+  "package_id": "9e7be1b2-42d3-44f4-92fc-e6575d471e90",
+  "slot": "F2",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "e56b9b9c1cacb3c7c8012be81a45ac341f5e08e7",
+  "view_kind": "derivation",
+  "family": "finite-phase-gradient-synthesis",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+    "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+    "declaration:QuantumBlockEncoding.hadamardMatrix_apply"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "f46bece21165c60e5b443069cb7146d8a57ab7266457de06eac5609476164673",
+  "item_digest": "345a762ba222303e6e3b202f068e5c65d9516c7c041093ce56ffb1df2b20588d",
+  "proposed_contract": {
+    "assumptions": [
+      "The target on the low bit of a register is g=(1,exp(iθ))/√2 with θ=2π/2^k, k≥4. Additional high bits start and ideally finish zero. H and diagonal phases define the ideal state.",
+      "Use N=2^p with p≥1. You may use integer arithmetic and floor square root, and may synthesize any unit vector of Gaussian numerators divided by N exactly on a power-of-two label space."
+    ],
+    "conventions": [
+      "The first two numerators must be a and b+i c, with a,b,c nonnegative and componentwise lower approximations after division by N. Any additional nonzero numerator must be a positive integer power of two, including 1. No postselection, renormalization or phase alignment is allowed."
+    ],
+    "question": "Give a certified integer-only construction using half-angle enclosures on the grid 1/N². Bound the three component errors by 1/N, 2/N and 2/N respectively, uniformly in k. Complete normalization with the minimum number of additional occupied labels for the chosen a,b,c under the stated restriction. Prove minimality and bound the total register width. Bound |1−⟨g,0pad|prepared⟩| by 3/N and the full squared Euclidean error of a product of r such factors with separate padding. For k=4,p=2 report the integer enclosure, three numerators, deficit, minimum extra occupancy and width using your construction.",
+    "family": "finite-phase-gradient-synthesis",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 41,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+        "source": "QuantumBlockEncoding/PrimitiveBasisLE.lean",
+        "line": 33,
+        "sha256": "469c176f1f47732661d526b72de1f9906a3c335061f6a4c82766877ce5979fad",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 24,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Integer phase enclosure and minimum restricted padding",
+    "difficulty": "D3",
+    "difficulty_reason": "Combine directed integer rounding, the sensitivity of a small sine, label occupancy and a phase-sensitive product error.",
+    "steps": [
+      {
+        "source_keys": [
+          "h",
+          "phase"
+        ],
+        "derivation": "Set D=N² and bracket cos(2π/2²)=0 by L=U=0 in units of 1/D. Repeat k−3 times, replacing L by floor √(D(D+L)/2) and U by ceil √(D(D+U)/2), using integer tests for exact squares. The positive half-angle identity gives a bracket for cos(2θ). On [0,1] the half-angle map has derivative ≤1/2, so the width stays ≤4/D by induction after charging 2/D for rounding. Take a,b,c to be the floors of √(D/2), √((D+L)/4), √((D−U)/4). These approximate the H and phase amplitudes from below. The square-root inequality |√x−√y|≤√|x−y| bounds each enclosure loss by 1/N before a final floor costs at most 1/N. Only the floor affects a.",
+        "criterion": "Give integer lower and upper updates with the correct number of rounds, uniform width, correct endpoint directions and all three component bounds."
+      },
+      {
+        "source_keys": [
+          "le",
+          "phase",
+          "h"
+        ],
+        "derivation": "The deficit R=D−a²−b²−c² satisfies 0≤R<D since a≥1. For each digit at position j in base four place that many numerators 2^j on fresh labels starting at 2. This adds exactly R to the squared norm. Four equal squares can always be combined into one larger allowed square, strictly decreasing occupancy. When no such carry remains the unique base-four digits result, so their sum t is minimal. Use ceil(log₂(2+t))≤ceil(log₂(2+3p)) bits in total. At k=4,p=2 the bracket is [11,12]/16, (a,b,c)=(2,2,1), R=7, t=4 with extras 2,1,1,1, width three. The low-bit projection differs from the ideal pair by norm ≤√(1+4+4)/N. Cauchy–Schwarz gives |1−z|≤3/N for its overlap z. The ideal sees no other label. Since |z|≤1, telescoping gives |1−∏z_j|≤3r/N. Unit normalization then gives full squared error 2−2 Re ∏z_j≤min(4,6r/N).",
+        "criterion": "Check exact normalization, restricted minimum by carries or an equivalent proof, width and concrete instance. Account for all padding and complex phases in the product estimate. Accept consistent tighter rounding with its own example."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.primitiveBasisLEEquiv_succ_value",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply"
+    ]
+  ],
+  "review": {
+    "question_digest": "690c74d39892ac72b38951abc956e66bd726e794a1bf91dff1dde87c416e6a32",
+    "author_key_digest": "203299cd987b69740f13965a71ed2b399dc0c0527a2759b7aa6d543da59481e1",
+    "item_digest": "345a762ba222303e6e3b202f068e5c65d9516c7c041093ce56ffb1df2b20588d",
+    "reconstruction": "Put Q=N² and x_j=cos(2π/2^j). Start L₂=U₂=0. Up to j=k−1, obtain L_(j+1) by rounding √(Q(Q+L_j)/2) down and U_(j+1) by rounding √(Q(Q+U_j)/2) up. Use integer square roots and increment for an inexact upper root. The positive half-angle formula gives L_j≤Qx_j≤U_j. On [0,Q] the root map has derivative at most 1/(2√2). Each endpoint error therefore stays below 2 by induction since 1+2/(2√2)<2.\n\nWith final L,U choose a=⌊√(Q/2)⌋, b=⌊√((Q+L)/4)⌋ and c=⌊√((Q−U)/4)⌋, flooring the radicands first if needed. The exact scaled components use Qx_(k−1) in place of L,U by the double-angle identities. All approximations are lower bounds. Before rounding, the last two roots lose at most √(2/4) by |√x−√y|≤√|x−y|. Flooring loses less than one more, giving errors below 1/N, 2/N and 2/N after division.\n\nExpand D=Q−a²−b²−c²=∑d_j4^j in base four. Add d_j copies of numerator 2^j on distinct labels. This restores unit norm. Any representation with four equal squares can replace them by one larger square, so repeated carrying reaches the unique base-four digits and proves minimum occupancy m=∑d_j. Since a≥1, D<4^p, giving width ⌈log₂(2+m)⌉≤⌈log₂(2+3p)⌉. Fill unused labels with zero and synthesize exactly.\n\nFor overlap z with the padded ideal, orthogonal padding contributes zero. The two ideal amplitudes have magnitude 1/√2, so |1−z|≤(1+2√2)/(√2N)<3/N. Each |z|≤1. Separate registers give squared error 2 Re(1−∏z_j)≤2∑|1−z_j|≤6r/N by telescoping.\n\nFor k=4,p=2, Q=16 and √128 gives [11,12] for 16 cos(π/4). Then (a,b,c)=(2,2,1), D=7=4+1+1+1. The four extra numerators are 2,1,1,1, requiring six labels and three bits.",
+    "source_checks": {
+      "source_relationship": "The Hadamard and phase formulas at 86b9e677 produce the stated ideal vector. The little-endian recurrence puts its two clean labels at 0 and 1. All three declarations match e56b9b9c.",
+      "scope": "The sources support the target and label convention. Integer enclosures, optimal restricted padding and the tensor error estimate are derived here. Exact synthesis is an assumption."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The solver bounds each endpoint error below two grid units, consistent with the key’s four-unit width. I checked 1,020 parameter pairs and independently minimized occupancy for deficits 0 through 4,095 by dynamic programming. The example gives [11,12]/16, (2,2,1), deficit 7, four extra labels and three bits. Both proofs use the complex overlap and bound squared error by 6r/N.",
+      "rubric": "The revised criterion accepts equivalent minimality proofs. The minimum is conditional on the chosen first three integers. A different valid enclosure can yield a different example. The extra cap of four in the key is optional.",
+      "overlap": "P1 uses ideal dyadic factors and assumes a preparation error. B3 optimizes angle precision and P2 treats column errors. Plan207/209 use angle oracles and SP011/012 use inactive bond padding. None constructs these integers and minimizes occupied padding labels.",
+      "uncertainty": "The grid contraction and carry proofs cover all parameters. Numerical checks sample finite ranges. No human or hidden review was available."
+    },
+    "human_approval": false
+  }
+}
