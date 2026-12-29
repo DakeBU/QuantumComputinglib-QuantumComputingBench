@@ -1,0 +1,148 @@
+{
+  "proposal_id": "d0a2ea5b-19b9-4f82-9d2d-995352815c0a",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:d0a2ea5b-19b9-4f82-9d2d-995352815c0a",
+  "package_id": "39fa70e1-4129-4ba1-b817-2a538560d5ee",
+  "slot": "D2",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "ed4afafae7542f5955d42acb8c7d41465c88412f",
+  "view_kind": "derivation",
+  "family": "signed-diagonal-signal-and-shift",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.cxBasisAction",
+    "declaration:QuantumBlockEncoding.cxBasisAction_involutive",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+    "declaration:QuantumBlockEncoding.modularAdd3_cleanAction"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "25aee3fa857eb32f4397ea67d68d73d7e0dae41b1e6f50e9a7463dba4473ba40",
+  "item_digest": "9e1239492f8a17635a2f5a1d5597fdefe4c8a417d1ef31efd3a3209bc94f6d45",
+  "proposed_contract": {
+    "assumptions": [
+      "For each basis key z of h≥1 bits, L≥1 independent reversible tables output words vᵢ(z) of m≥1 bits. Each XOR lookup preserves its own key, works with clean scratch that it restores, and has depth at most d. For every z at most one vᵢ(z) is nonzero.",
+      "A single unitary adds the first output word into a separate m-bit register Y modulo 2ᵐ in depth a, preserving the word and cleaning its own scratch. All auxiliary key copies and table outputs start at zero. Y may be arbitrary. No direct memory oracle beyond the stated lookups is available."
+    ],
+    "conventions": [
+      "Number lanes from 0, with lane 0 holding the original key and first output word. A CX from control c to target t replaces t by t XOR c. Each layer has disjoint wire support with all-to-all connectivity. No extra wires are available outside the listed registers and subroutine scratch."
+    ],
+    "question": "Construct a coherent circuit adding ∑ᵢvᵢ(z) into Y with one use of the adder and one forward and inverse lookup per lane. Use only CX for communication. Give exact extra wire and CX counts and a depth upper bound for all L, including nonpowers of two, with O(log L) communication depth. Prove cleanup on superpositions. For the fanout and parity aggregation steps separately, prove optimal depth among CX circuits required to broadcast an arbitrary bit or aggregate arbitrary independent bits. State why this need not give a lower bound on the entire task. If the nonoverlap promise is dropped, characterize exactly when the same XOR aggregation still gives the desired modular sum and show a failure at the smallest possible width.",
+    "family": "signed-diagonal-signal-and-shift",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.cxBasisAction_involutive"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.modularAdd3_cleanAction"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.cxBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 143,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.cxBasisAction_involutive",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 147,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 449,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 470,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.modularAdd3_cleanAction",
+        "source": "QuantumBlockEncoding/ModularAdder3.lean",
+        "line": 217,
+        "sha256": "3995a7d9068322d7116e6d3852111574c3c94acc09b9927231be931d33d17002",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "How can many coherent table lookups share a single adder?",
+    "difficulty": "D3",
+    "difficulty_reason": "The transpose of a communication network accumulates parity without erasing the other lane contents. The modular criterion must also cover carries that disappear at the word boundary.",
+    "steps": [
+      {
+        "source_keys": [
+          "cx",
+          "undo",
+          "seq",
+          "dagger",
+          "add"
+        ],
+        "derivation": "Use r=⌈log₂ L⌉ rounds on the keys. At stride b=1,2,4,… below L, for i<b with i+b<L apply bitwise CX from i to i+b. These pairs are disjoint and after the layer the first min(2b,L) keys hold z. Run all forward lookups. On words, reverse layer order and reverse every arrow. Over the binary field each reversed arrow transposes its elementary matrix. The broadcast matrix has all ones in column zero, hence the new word at lane zero is the XOR. With at most one nonzero word it equals the desired sum. Apply the adder. It preserves the entire communication state on each basis input, so invert the word network, lookups and key network in this order. This gives the stated translation with no residual copy on every basis pair (z,y), hence on their arbitrary superpositions. The other outputs must stay live through the addition.",
+        "criterion": "Construct and justify reversible aggregation for general L, including the preserved registers, use of one adder and cleanup under coherent inputs."
+      },
+      {
+        "source_keys": [
+          "cx",
+          "undo",
+          "add"
+        ],
+        "derivation": "Allocate h(L−1)+mL additional wires beyond the source key and Y, of which (h+m)(L−1) are additional to one lane. Add the unspecified lookup and adder scratch according to their actual allocation. Each nonroot joins once, giving 2(L−1)(h+m) communication CXs with inverses and total depth at most 4r+2d+a with separate lookup scratch. For L=1 communication vanishes. A changed bit can affect at most twice as many wires per layer. Backwards from one output the possible input cone at most doubles per layer too. Thus each general broadcast and parity step needs r layers. A known all-zero family, for instance, needs neither. Without disjointness let nⱼ count set bits in position j across words at a fixed key. Replacing nⱼ by its parity discards 2⌊nⱼ/2⌋. Require ∑ⱼ 2^(j+1)⌊nⱼ/2⌋ ≡ 0 mod 2ᵐ at every key, which is also sufficient. Width one always works. Two lanes both giving 1 at width two produce zero instead of two.",
+        "criterion": "Charge both communication directions, give separate sharp depth arguments and their scope, and justify an iff modular criterion with the smallest failing width."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.cxBasisAction_involutive",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.modularAdd3_cleanAction"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.cxBasisAction_involutive",
+      "declaration:QuantumBlockEncoding.modularAdd3_cleanAction"
+    ]
+  ],
+  "review": {
+    "question_digest": "10e32667f7bc7a532722c45ff099639f589bf1d72cf0c742b38571e8e6ea2630",
+    "author_key_digest": "18b64391cb07459563bc20a94fdd38166a4c936bfa918fb869eb5fec74d1384b",
+    "item_digest": "9e1239492f8a17635a2f5a1d5597fdefe4c8a417d1ef31efd3a3209bc94f6d45",
+    "reconstruction": "Let r=⌈log₂ L⌉. At level t=0,…,r−1, use parallel bitwise CXs from key i to key i+2ᵗ for 0≤i<min(2ᵗ,L−2ᵗ). These disjoint pairs double the populated prefix up to L. Run all lookups concurrently. Traverse the levels backwards on output words with reversed arrows. Each child sends its accumulated subtree XOR to its parent, leaving the total XOR in lane 0. By nonoverlap this equals the sum. Add it once into Y, undo the output network, invert all lookups concurrently, then undo key copying. Each basis input thus retains its key, gets the desired modular translation on Y and restores all auxiliaries. Linearity proves coherent cleanup even for entangled inputs.\n\nBeyond key and Y use (L−1)h+Lm wires, or (L−1)(h+m) beyond one lane, excluding unspecified subroutine scratch. Each tree has L−1 edges. Including inverses costs exactly 2(L−1)(h+m) communication CXs. Depth is at most 4r+2d+a, with no communication for L=1.\n\nA bit can influence at most 2ᵗ wires after t disjoint layers. Conversely one output depends on at most 2ᵗ initial bits by tracing backwards. Broadcast and independent parity therefore each need r layers. The overall task need not perform either operation, for instance with identically zero tables.\n\nFor each key let nⱼ count ones in bit j. Sum minus XOR equals ∑ⱼ2ʲ⁺¹⌊nⱼ/2⌋. The circuit is correct exactly when this difference is divisible by 2ᵐ for every key. Width one always works. At width two, 01 and 01 give XOR 00 versus sum 10.",
+    "source_checks": {
+      "source_relationship": "The supplied spans match their recorded digests. cxBasisAction and cxBasisAction_involutive give a controlled flip and its inverse on distinct wires. evalPrimitiveProgram_seq fixes composition order and evalPrimitiveProgram_dagger gives the adjoint semantics. modularAdd3_cleanAction exemplifies preserving the addend and restoring scratch for a three-bit sum modulo eight.",
+      "scope": "The question supplies arbitrary-width exact addition and reversible lookups. The cited three-bit result supplies neither an m-bit circuit nor a depth bound. The tree schedule, parity argument, resource counts, lower bounds and carry condition must be proved separately."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "After stride b the populated prefix has length min(2b,L). Each nonroot joins exactly once. Transposing the broadcast matrix gives the all-ones first row, implemented by reversing both order and arrows on the words. The adder preserves those words, so reversing the aggregation, lookups and key copies restores every auxiliary for each (z,y), hence also for entangled inputs. The counts beyond key and Y are h(L−1)+mL wires excluding scratch and 2(h+m)(L−1) communication CX gates. With disjoint lookup scratch the depth bound is 4⌈log₂L⌉+2d+a. For L=1 only the output word remains beyond the inputs. Forward and backward dependencies each grow by at most a factor of two per layer. Constant zero tables show why these separate optima cannot be charged to all implementations. At every key the ordinary sum exceeds or equals XOR by ∑ⱼ2^(j+1)⌊nⱼ/2⌋. Divisibility by 2ᵐ is exact, allowing dropped top carries. Width one always passes, and two copies of 01 fail at width two.",
+      "rubric": "The first criterion checks construction for a ragged last layer, preservation through the adder and coherent reversal. The second checks both traversal costs, independent fanout and parity lower bounds, their limited scope, and necessity as well as sufficiency of the modular test. The two wire baselines in the references are consistent.",
+      "overlap": "plan-209 discusses charging a bit lookup and inverse. 3703ef46/P1 constructs an adder and a phase supplier. Here addition is supplied and the work is to aggregate parallel records, prove two separate depth optima and characterize when XOR survives overlapping outputs. 164462f7/R3 groups parity characters for angle errors. Its parity calculation does not give this communication schedule. The stated PR #114 Plan-208 topics concern signal amplitudes and columns, outside this arithmetic problem.",
+      "uncertainty": "Exact wire and CX totals are for the extra registers and communication. Internal gate counts and scratch sizes of the supplied routines cannot be inferred. The depth bound uses the stated independence of lanes. The overlap review is limited to the supplied prompts and reservation description."
+    },
+    "human_approval": false
+  }
+}

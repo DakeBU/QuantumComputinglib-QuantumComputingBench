@@ -1,0 +1,172 @@
+{
+  "proposal_id": "2b299187-d9fb-4efe-9fb7-1533b801c4ea",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:2b299187-d9fb-4efe-9fb7-1533b801c4ea",
+  "package_id": "39fa70e1-4129-4ba1-b817-2a538560d5ee",
+  "slot": "D3",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "ed4afafae7542f5955d42acb8c7d41465c88412f",
+  "view_kind": "derivation",
+  "family": "signed-diagonal-signal-and-shift",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.modularAdd3_cleanAction",
+    "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+    "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+    "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+    "declaration:QuantumBlockEncoding.xBasisAction",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "e176673aee4651eddd97cdad57511eb78be3c3375f82db9b7cc9a4e46d70af11",
+  "item_digest": "815ab11a545fd57f230bc1bc9e154718c7684a075181194f74917df87020704c",
+  "proposed_contract": {
+    "assumptions": [
+      "Let M=2ᵐ with m≥2, Tₖ|y⟩=|y+k mod M⟩ on Y, and Tₖ act trivially on a finite nonzero padding space. The unit vector f is the positive Fourier gradient M^(−1/2)∑ᵧ exp(2πiy/M)|y⟩ with a fixed zero padding word.",
+      "A unitary V acts on Y and padding, with V|0⟩=g. Let ρ=1−|⟨f,g⟩|². Start all wires at zero. Apply V, then H on a signal, T₋ₖ for signal zero and Tₖ for signal one, H on the signal, then diag(1,−i) and X on the signal. Apply V† to Y and padding."
+    ],
+    "conventions": [
+      "Use complex column vectors with conjugate-linear first inner product slot. H is the standard Hadamard. The signed clean amplitude is the amplitude of the all-zero word. Treat k as a fixed integer, without assuming it is odd."
+    ],
+    "question": "Derive the clean amplitude and the probability obtained by checking the signal alone. For fixed k and ρ in [0,1], determine the sharp maximum absolute clean-amplitude error relative to g=f over all unit vectors g with that ρ, and exhibit extremizers. Include every degenerate shift. Infer a bound in terms of ‖g−f‖ and compare its order with the full output vector error (distance to the final all-register vector with ideal preparation and its own inverse) for small ‖g−f‖. Give an explicit family at m=2 for which the signal-only success stays one but the clean amplitude vanishes at some ρ. Compute both errors on this family.",
+    "family": "signed-diagonal-signal-and-shift",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.modularAdd3_cleanAction",
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.modularAdd3_cleanAction",
+        "source": "QuantumBlockEncoding/ModularAdder3.lean",
+        "line": 217,
+        "sha256": "3995a7d9068322d7116e6d3852111574c3c94acc09b9927231be931d33d17002",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+        "source": "QuantumBlockEncoding/CircuitSemantics.lean",
+        "line": 753,
+        "sha256": "761ac3a98ea5a82ad5030e280e3810821081d10cec3d0a0a1d3c2add3fcd4666",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 24,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 41,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.xBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 123,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 470,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 449,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "How much gradient error is visible to a clean readout?",
+    "difficulty": "D4",
+    "difficulty_reason": "The clean overlap and a signal-only probability measure different moments. The exact extremum requires the spectrum for every shift order and a joint-output comparison with a different preparation inverse.",
+    "steps": [
+      {
+        "source_keys": [
+          "proj",
+          "add",
+          "h",
+          "phase",
+          "x",
+          "dagger"
+        ],
+        "derivation": "Let φ=2πk/M and let fᵣ denote Fourier mode r with the specified padding. On each such mode Tₖ acts by exp(−irφ) by reindexing. The same holds at every padding label. After the signal gates the two branch operators are S=(T₋ₖ−Tₖ)/(2i) and C=(T₋ₖ+Tₖ)/2. In the Fourier basis these have entries sin(rφ) and cos(rφ). The final work vectors are V†Sg and V†Cg for signals zero and one. Clean amplitude is ⟨g,Sg⟩, whereas signal-zero probability is ‖Sg‖². The amplitude is an average of the sine values, with mass 1−ρ fixed at f. When 2k≡0 mod M every sine vanishes. Otherwise the order M/gcd(M,k) is divisible by four. The available phases then include both quarter turns. The largest change is ρ(1+|sin φ|), attained by placing the remaining mass ρ on a mode with sine of magnitude one opposite to sin φ. Take square roots of these weights as amplitudes. This works also at ρ=0 or 1.",
+        "criterion": "Compute both readouts, separating the moment and squared moment. Establish and attain the exact extremum for all shift orders, with padding allowed."
+      },
+      {
+        "source_keys": [
+          "add",
+          "dagger",
+          "proj",
+          "seq"
+        ],
+        "derivation": "With ε=‖g−f‖ the squared distance to span(f) is ρ≤ε². Thus the clean amplitude error is at most 2ε². The ideal final work vector is zero-register basis |0⟩ on both branches, scaled by sin φ and cos φ respectively. Apply V to both final outputs to compare them. The squared distance becomes ‖(S−sin φ I)g‖²+‖(C−cos φ I)g‖². In each mode the weight is multiplied by a squared chord at most four, zero at f, giving distance ≤2√ρ≤2ε. Take M=4, k=1, g=√(1−ρ) f₁+√ρ f₃. Then Cg=0, so the signal always passes. The clean amplitude 1−2ρ vanishes at ρ=1/2. The amplitude error is 2ρ and the full distance 2√ρ. Since ε²=2−2√(1−ρ), these scale quadratically and linearly in ε near zero. Any chosen g extends to a unitary first column.",
+        "criterion": "Compare against the correct ideal reset state, bound both errors in terms of preparation distance and demonstrate the differing orders with a perfect-signal example."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+      "declaration:QuantumBlockEncoding.modularAdd3_cleanAction",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.modularAdd3_cleanAction",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq"
+    ]
+  ],
+  "review": {
+    "question_digest": "b1e9b22d1c15d2ee39cb322a13ea803727daf7c8ae0def997328c42233a1d4d0",
+    "author_key_digest": "fd77922a4ba7161937bca0e55d134f92dce42b269395e5a4bb8c4f8236a23c1e",
+    "item_digest": "815ab11a545fd57f230bc1bc9e154718c7684a075181194f74917df87020704c",
+    "reconstruction": "Set φ=2πk/M, S=(T₋ₖ−Tₖ)/(2i), C=(T₋ₖ+Tₖ)/2. The second Hadamard gives branches Cg and iSg. The final signal gates and inverse give (V†Sg,V†Cg)ᵀ. Thus the clean amplitude is ⟨g,Sg⟩ and signal-zero probability is ⟨g,S²g⟩. Positive Fourier modes fᵣ with any padding diagonalize S,C with eigenvalues sin(rφ),cos(rφ), since Tₖ contributes exp(−irφ). The ideal output has branches sin φ|0⟩ and cos φ|0⟩.\n\nWrite g=a f+√ρ u with u unit and orthogonal to f. The absolute amplitude error is ρ|⟨u,Su⟩−sin φ|. If M divides 2k, S=0 and every g attains zero error. Otherwise M/gcd(M,k) is divisible by four, so some r give each of rφ≡±π/2 modulo 2π. Choose u=fᵣ with sine opposite in sign to sin φ. This attains the sharp maximum ρ(1+|sin φ|), since ‖S‖≤1.\n\nFor δ=‖g−f‖, ρ=δ²−|1−a|²≤δ². Clean error is at most 2δ². By unitarity full distance squared equals ‖(S−sin φ I)g‖²+‖(C−cos φ I)g‖²≤4ρ, since f contributes zero and unit-circle chords have length at most two. Hence full distance is at most 2δ, with linear order attained below.\n\nAt m=2, k=1 take g=√(1−ρ)f₁+√ρ f₃ with zero padding. Signal success stays one while amplitude 1−2ρ vanishes at ρ=1/2. Clean error is 2ρ and full distance 2√ρ, with δ²=2−2√(1−ρ).",
+    "source_checks": {
+      "source_relationship": "The supplied spans match their recorded digests. hadamardMatrix_apply, phaseMatrix_apply at −π/2, xBasisAction and evalPrimitiveProgram_seq fix the signal operations and their order. evalPrimitiveProgram_dagger gives the inverse convention for unitary programs. signalSystemBlockProjection illustrates matching signal indices. modularAdd3_cleanAction gives a three-bit instance of modular translation with the other operand preserved.",
+      "scope": "The problem defines the arbitrary shifts, padding and preparation V. Projection onto the entire zero word additionally tests the work register. The Fourier spectrum, sharp fixed-infidelity bound and full-vector comparison are mathematical deductions beyond the cited ingredients."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "Positive mode r acquires exp(−irφ) under Tₖ, with φ=2πk/M. The signal branches after the inverse are V†Sg,V†Cg for sine and cosine eigenvalues. Thus the clean readout averages sine and signal-zero probability averages its square over mode and padding weights. If M divides 2k every sine vanishes, covering identity and half-period shifts. Otherwise the shift order is a multiple of four and both extreme sines occur. Placing weight ρ on the opposite extreme gives precisely ρ(1+|sin φ|), including ρ=0,1. This remains sharp with padding because the opposite mode is orthogonal to f even at zero padding. Applying the actual V to both outputs yields squared chord distances weighted by mode probabilities. These vanish at f and are at most four elsewhere. Since ρ≤‖g−f‖², the two error bounds follow. For M=4,k=1 the modes 1 and 3 have opposite sines and zero cosines. Their mixture gives unit signal probability, amplitude 1−2ρ, clean error 2ρ and full distance 2√ρ.",
+      "rubric": "The first criterion separates the two moments and requires the fixed-ρ extremum with attainment at every shift order. The second requires comparison to the ideal circuit after its own inverse and a family witnessing different small-error orders. The full distance bound can be strict or zero for individual shifts or directions, so linear growth is a worst-case example.",
+      "overlap": "3703ef46/P1 shares the positive gradient, modular translation and use of the actual inverse. Its tasks concern supplier construction, reuse and full-output stability. 9e7be1b2/F2 addresses integer synthesis with padding. be-002 and 1b8f4a7e/L2 illustrate the limitations of marginal tests. Here the assessed calculation is the sharp two-shift sine moment at fixed infidelity, including all degenerate shifts and a matching error-order comparison. The stated PR #114 Plan-208 phase and column topics intersect the signal convention but do not describe that extremal problem.",
+      "uncertainty": "This check concerns exact finite-dimensional vectors and an actual inverse. It supplies no implementation estimate for V or the translations. Comparisons with PR #114 use only the stated reservation, without access to an unpublished assessment."
+    },
+    "human_approval": false
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "proposal_id": "fb9beb48-a849-45a2-a185-f71e41eb559e",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:fb9beb48-a849-45a2-a185-f71e41eb559e",
+  "package_id": "39fa70e1-4129-4ba1-b817-2a538560d5ee",
+  "slot": "D1",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "ed4afafae7542f5955d42acb8c7d41465c88412f",
+  "view_kind": "derivation",
+  "family": "signed-diagonal-signal-and-shift",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+    "declaration:QuantumBlockEncoding.standardRzMatrix",
+    "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+    "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+    "declaration:QuantumBlockEncoding.xBasisAction",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "66a3ec84e304aeab20f83b26e1588e6f4c2bcb11534f1bd3998bc1bb2de8b658",
+  "item_digest": "44a5c3318cefc99a03d89ffa8be8599f791755faf2b157b9dca2e443b0b29aa5",
+  "proposed_contract": {
+    "assumptions": [
+      "Use n≥0 data qubits with N=2ⁿ basis words. D has real diagonal entries dⱼ, M=maxⱼ |dⱼ|>0, α≥1, β=αM and θⱼ=arcsin(dⱼ/β) on the principal branch.",
+      "For each unchanged word j, act on a signal qubit in chronological order by the standard Hadamard H, diag(exp(iθⱼ),exp(−iθⱼ)), H and P=diag(1,−i). There is no other work."
+    ],
+    "conventions": [
+      "Use complex column vectors with signal first. Basis |b,j⟩ has integer index bN+j. The signal starts at zero for block use. The clean block reads zero on output. Equality of matrices retains phase."
+    ],
+    "question": "Compute both columns on every word. Identify the block before and after one final signal X, count the extra gate, and derive the success probability and the conditional vector for any normalized data input. Handle the kernel and specify a positive-scale extension for the all-zero table. For d=(1,−1,0,0), α=2 and data amplitudes (√3,1,0,0)/2, determine the largest absolute gap in one binary outcome probability on the accepted data between the specified circuit and the replacement d↦|d|. Exhibit an optimal measurement and decide if perfect distinction is possible. Next replace only P by diag(−i,−i). Can success and the entire accepted vector detect that change after X? For this same signed table and α, optimize the absolute difference in the probability of one signal measurement outcome over all normalized data inputs and all binary signal measurements, still starting the signal at zero. Is perfect distinction possible? Measure the signal before any postselection.",
+    "family": "signed-diagonal-signal-and-shift",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+      "declaration:QuantumBlockEncoding.standardRzMatrix"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+        "source": "QuantumBlockEncoding/CircuitSemantics.lean",
+        "line": 753,
+        "sha256": "761ac3a98ea5a82ad5030e280e3810821081d10cec3d0a0a1d3c2add3fcd4666",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.standardRzMatrix",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 232,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 24,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 41,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.xBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 123,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 449,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Which phase faults survive the signal projection?",
+    "difficulty": "D3",
+    "difficulty_reason": "The projection can hide an error that is visible before measurement. The last optimization allows general binary effects and arbitrary data amplitudes.",
+    "steps": [
+      {
+        "source_keys": [
+          "proj",
+          "rz",
+          "h",
+          "phase",
+          "x",
+          "seq"
+        ],
+        "derivation": "On the span of indices j,N+j put s=dⱼ/β and c=√(1−s²). The principal angle has nonnegative cosine. After the second H the two columns are (c,is) and (is,c), written top to bottom. P multiplies the bottom row by −i, giving (c,s) and (is,−ic). The additional single X gives (s,c) and (−ic,is). Thus the two clean matrices in order are C=diag(cⱼ) and S=D/β. For either matrix B, projecting a unit input a gives probability ‖Ba‖², followed by Ba/‖Ba‖ when positive. For S this is ‖Da‖²/β² and Da/‖Da‖. If Ba=0 there is no conditional vector. Extend the zero table using β=1 and all angles zero, so S=0.",
+        "criterion": "Obtain both phase-sensitive columns, the cost and effect of the row swap, the normalized measurement law and both zero cases."
+      },
+      {
+        "source_keys": [
+          "proj",
+          "h",
+          "phase",
+          "x"
+        ],
+        "derivation": "Each version has success probability 1/4. On the first two data words the conditional vectors are (√3,−1)/2 and (√3,1)/2. Subtracting the signed density from the absolute-value density gives (√3/2)X on that span and zero elsewhere. The optimal outcome gap is √3/2, attained by the plus projector on those words. It is strictly below one. The eigenvalue argument below applies with two extra zero eigenvalues. The P fault instead leaves Sa unchanged and replaces Ca by −iCa. With b=⟨Ca,Sa⟩ real, the two reduced signal matrices differ only in the upper off-diagonal entry (1−i)b and its conjugate below. Their difference has eigenvalues ±√2|b|. The difference for a binary effect is a weighted sum of these eigenvalues with each weight in [0,1], so a projector onto one eigenvector attains the maximum absolute gap. Since b=(√3/4)(|a₀|²−|a₁|²), word 0 attains the optimum √6/4<1. Perfect distinction by the specified measurement is impossible.",
+        "criterion": "Derive and attain both optimal measurement gaps, explain which readout hides the P fault and rule out perfect distinction for each specified experiment."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+      "declaration:QuantumBlockEncoding.standardRzMatrix",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.xBasisAction",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.signalSystemBlockProjection",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.xBasisAction"
+    ]
+  ],
+  "review": {
+    "question_digest": "3b1ab91808d52ddcb6edfdbb6fe7a2d304e45795156a0c7994a872438ba06ad4",
+    "author_key_digest": "c583688eae1265fe0418ca2507640c9df15b64ae92e270c512d0bf2fe67c0b5c",
+    "item_digest": "44a5c3318cefc99a03d89ffa8be8599f791755faf2b157b9dca2e443b0b29aa5",
+    "reconstruction": "Write sⱼ=dⱼ/β and cⱼ=√(1−sⱼ²), with diagonal matrices S,C. On word j the Hadamards sandwich the phase to give cⱼI+i sⱼX. Applying P gives columns (cⱼ,sⱼ)ᵀ and (i sⱼ,−i cⱼ)ᵀ. One extra signal X swaps their rows, changing the clean block from C to S=D/β. For either block B and normalized ψ the probability is ‖Bψ‖² and conditional vector Bψ/‖Bψ‖ when positive. After X these are ‖Dψ‖²/β² and Dψ/‖Dψ‖. On ker D acceptance after X is impossible and conditioning undefined. For D=0 take β=1 and all angles zero.\n\nFor the specified input both tables succeed with probability 1/4. The signed and absolute tables respectively yield accepted vectors (√3|0⟩∓|1⟩)/2. Their density difference is −(√3/2)X on this two-word span and zero elsewhere. For eigenvalues ±λ and otherwise zeros, any binary effect gives absolute gap at most λ since its diagonal entries lie in [0,1]. Projecting onto (|0⟩−|1⟩)/√2 gives probabilities (2±√3)/4 respectively, attaining √3/2<1. Perfect distinction is impossible.\n\nReplacing P by −iI changes (Sψ,Cψ)ᵀ after X to (Sψ,−iCψ)ᵀ, preserving success and even the unnormalized accepted vector. Tracing out data, the original minus modified signal density has zero diagonal and upper off-diagonal (1−i)b, where b=∑ⱼ|ψⱼ|²sⱼcⱼ. Its eigenvalues are ±√2|b|. Here |b|≤√3/4, so the same argument bounds the gap by √6/4<1. Word 0 and projection onto (|0⟩+exp(iπ/4)|1⟩)/√2 attain this bound. Perfect distinction is again impossible.",
+    "source_checks": {
+      "source_relationship": "The supplied spans and their recorded digests agree. standardRzMatrix at −2θ gives the stated pair of phases. hadamardMatrix_apply and phaseMatrix_apply at −π/2 supply the two signal gates, evalPrimitiveProgram_seq fixes chronological composition, and xBasisAction supplies the last flip. signalSystemBlockProjection selects matching signal indices, with the j,N+j convention given in the question.",
+      "scope": "These declarations supply gate and block conventions. The arcsine scaling, exact column products, measurement laws, reduced signal comparison and discrimination optimum require independent arguments. No lookup or finite-precision implementation follows from those spans."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "For s=dⱼ/β and c=√(1−s²) the pre-X rows are (c,is) and (s,−ic). The single X exchanges them. The clean blocks C then S remain valid for n=0 and |s|=1. A zero projected vector gives zero probability and no conditional state. β=1 works for the zero table. The revised input (√3,1,0,0)/2 gives success 1/4 in both sign experiments. The accepted vectors have inner product 1/2 and their density difference has eigenvalues ±√3/2 and two zeros. The plus projector in the key and minus projector in the solution both attain the absolute gap √3/2. The P fault preserves Sψ but changes the rejected vector to −iCψ. Tracing out the data gives upper off-diagonal difference (1−i)√3(|ψ₀|²−|ψ₁|²)/4 with zero diagonal. The positive eigenvalue bounds every binary gap by √6/4, attained on word 0 with the phase π/4 projector. Both gaps are strictly below one.",
+      "rubric": "The first criterion checks the phase of both columns, the extra X, the normalization domain and the all-zero extension. The revised second criterion requires a bound and an attaining measurement for each experiment, with explicit attention to why the accepted vector is unchanged by the P fault and the limits of perfect distinction. The opposite subtraction orders used by the key and solution do not change either optimum.",
+      "overlap": "graph/branch1 and graph/branch2 share the conditioning law. graph/envelope2 shares an accepted sign fault, but its two conditional states are orthogonal. The revised unequal weights require an optimal test between nonorthogonal states, followed by a different optimization over inputs and measurements on the unconditioned signal. The stated PR #114 Plan-208 reservation covers signs, amplitude phase and the distinction between a full unitary and one column. Those ingredients overlap, while neither the supplied topic description nor the listed peers give this pair of discrimination calculations.",
+      "uncertainty": "The overlap check covers only the supplied peers and the stated Plan-208 topics. It cannot exclude overlap with unpublished assessment details. Perfect distinction here concerns a single use with the measurements specified in each experiment."
+    },
+    "human_approval": false
+  }
+}
