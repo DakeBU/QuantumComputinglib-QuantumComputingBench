@@ -1,0 +1,498 @@
+{
+  "tensors": [
+    {
+      "source": "3703ef46/E1",
+      "target": "99e830bd/A2",
+      "material": "prompt",
+      "kind": "supplies",
+      "transfer": "E1 explicitly grants the bound 2‖u−v‖/‖u‖ on normalized distance for all nonzero real or complex vectors. Renaming u,v as x,y gives A2’s first claim.",
+      "residual": "Prove the inequality, justify nonvanishing under a strict margin, derive the uniform bound and give the shrinking-norm example."
+    },
+    {
+      "source": "99e830bd/A3",
+      "target": "99e830bd/A2",
+      "material": "prompt",
+      "kind": "supplies",
+      "transfer": "A3 grants both the normalized distance bound 2‖x−y‖/‖x‖ and the implication ‖x−y‖ ≤ δ < ‖x‖ ⇒ y ≠ 0.",
+      "residual": "Derive both statements, add the unit-vector cap and uniform lower-norm result, and verify the counterexample and boundary cases."
+    },
+    {
+      "source": "99e830bd/C4",
+      "target": "99e830bd/A2",
+      "material": "prompt",
+      "kind": "supplies",
+      "transfer": "C4 states A2’s general normalization inequality and strict-margin nonvanishing test before applying them to sampled polynomials.",
+      "residual": "Prove the general statements, pass to a uniform norm floor and exhibit two vectors refuting a bound from absolute error alone."
+    },
+    {
+      "source": "99e830bd/A2",
+      "target": "99e830bd/C4",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use A2’s vectors (t,0) and (t,t/2) as degree-one Bernstein coefficients sampled at 0 and 1. The normalized distance stays √(2−4/√5) as t decreases to zero.",
+      "residual": "Verify endpoint interpolation and η√2 < √m for η = t/2 and m = t². Derive the general sample and precision bounds and treat empty samples."
+    },
+    {
+      "source": "99e830bd/A3",
+      "target": "3703ef46/E1",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "Apply A3’s clean projection argument to Ω. With z = J†Ω and ℓ = (I−JJ†)Ω it gives Ω = Jz + ℓ, ‖z‖² + ‖ℓ‖² = 1 and p = ‖z‖².",
+      "residual": "Propagate the Gram and circuit errors, then use real overlap at least 1−τ²/2 to prove positive success and conditional error at most τ."
+    },
+    {
+      "source": "3703ef46/E1",
+      "target": "3703ef46/G1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Reuse E1’s scalar backward induction after proving G1’s entrywise bounds. Substituting ε_j = uR_j gives e₀ ≤ u times the sum of R_j weighted by the product of L_k for k < j.",
+      "residual": "Derive R_j and L_j in the maximum-entry norm for both rounded passes. Bound intermediate ranges, certify the rounded square root and precision, and give the zero-rounding witness."
+    },
+    {
+      "source": "3703ef46/G2",
+      "target": "sp-004",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Stack the transposed real bit slices as G2’s column map. Orthonormal rows give zero Gram defect, so the exact-isometry case preserves the squared norm of the transposed residual boundary vR through every suffix.",
+      "residual": "Identify the residual factor R in the canonicalization, infer unit mass at vR and state the reduced initial rank and unchanged scalar terminal dimension."
+    },
+    {
+      "source": "99e830bd/C3",
+      "target": "d60af08d/T3",
+      "material": "prompt",
+      "kind": "supplies",
+      "transfer": "C3 states the mixed suffix update H_prev = Σ_t A_t H B_tᵀ from terminal identity and its matching-word sum. Scalar endpoints give T3’s overlap even with unequal internal bonds.",
+      "residual": "Justify the mixed dimensions and invariant, contract both self-pairs and check positive masses. Derive and attain the sharp infidelity bound and test raw-error additivity."
+    },
+    {
+      "source": "99e830bd/C3",
+      "target": "164462f7/Y1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Set both trains equal and both incoming vectors to Sz in C3. Its full word and terminal-label sum gives ‖TSz‖² = zᵀKz, so two outputs agree exactly when the coordinate difference lies in ker K.",
+      "residual": "Prove the intermediate rank bound, construct an optimal isometric decoder and give a singular example that kills the allowed inputs. Resolve the empty train and inner products."
+    },
+    {
+      "source": "164462f7/Y1",
+      "target": "164462f7/Y3",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Apply Y1’s positive-eigenvalue factorization to the failure Gram I−K/α² once it is positive semidefinite. The square-root eigenvalue rows realize it with exactly its rank many rows.",
+      "residual": "Derive the failure Gram and allowed scales from isometry. Work out multiplicities, budget feasibility and worst-input success, and refute coordinate-only checks."
+    },
+    {
+      "source": "164462f7/Y3",
+      "target": "bec907c3/M3",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use Y3’s one-step defect argument with successful map A and scale one. Here I−A†A projects onto the first six coordinates, so every unitary completion needs at least six failure dimensions.",
+      "residual": "Prove the h images of the kernel are mutually orthogonal, construct the matching 6h-dimensional workspace, round to signal qubits and address unbounded horizons."
+    },
+    {
+      "source": "d60af08d/T2",
+      "target": "99e830bd/C2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Take T2’s first-axis gauge with S = I and new rows (2,0),(0,1). Normalize P = diag(1,a)/√(1+a²) so the initial train is canonical. The gauge diag(1/2,1) keeps PS fixed and changes the last row Gram to diag(4,1).",
+      "residual": "Verify the two core conditions, prove general prefix cancellation and the transformed Gram formula, and establish orthogonality in both directions including the boundary cases."
+    },
+    {
+      "source": "d60af08d/T1",
+      "target": "d60af08d/T2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Keep a single unit row qᵀ at T1’s last cut and use an exact first step. The projection gives Y = PSqqᵀ and orthogonality gives ⟨X,Y⟩ = ‖Y‖², reducing fidelity to the retained mass fraction.",
+      "residual": "Compute the full range for diagonal X, realize the gauges and ties, then analyze the loss-based rule, its unattained limit and the unrestricted rank-one comparison."
+    },
+    {
+      "source": "164462f7/Y2",
+      "target": "d60af08d/T2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Set Y2’s map TS to X = diag(1,a) using a one-site train and identity input basis. With second moment I and rank one, mean loss is Frobenius loss and the discarded eigenvalue of XᵀX is a².",
+      "residual": "Derive the gauge-dependent fidelity curve and tie behavior. Prove the supremal loss under the two candidate lines and divide by the unrestricted minimum."
+    },
+    {
+      "source": "d60af08d/T1",
+      "target": "d60af08d/T4",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Apply T1’s weighted projection with the single retained suffix v. The metric is ‖v‖²I₂ on coefficient rows (1,wc) and (1,−wc), giving the projection coefficient (1−w²c²)/(1+w²c²).",
+      "residual": "Prove the pivot tie and nonvanishing at each step, control cancellation in reduced fractions, establish denominator growth and storage cost, and check the original mass."
+    },
+    {
+      "source": "99e830bd/C3",
+      "target": "d60af08d/T1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Reverse a length-j prefix and transpose each slice in C3’s identical-train contraction. Summing over reversed words gives P_jᵀP_j, starting from scalar one and updating by Σ_t A_tᵀG A_t.",
+      "residual": "Combine this prefix Gram with the weighted residual, prove cross-cut orthogonality and handle empty retention. Exhibit identical suffix data with different physical losses."
+    }
+  ],
+  "circuits": [
+    {
+      "source": "bec907c3/W1",
+      "target": "99e830bd/B2",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "Use wire 0 as the retained label and wire 1 as data. The flat diagonal (1,−1,1,−1) gives I and −I on equal data states. Equal label weights take |+⟩ to |−⟩, distinguished by the plus projector.",
+      "residual": "Derive the weighted error for arbitrary common phase, prove both support tests and justify the inverse phase table and its access requirements."
+    },
+    {
+      "source": "bec907c3/W1",
+      "target": "164462f7/R2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "With s=1, deleting the only control requires identical blocks by W1. The blocks I and −I are R(0) and R(2π), so this antipodal pair rules out a zero-error replacement.",
+      "residual": "Derive the 4π circular metric and prove the sharp minimax error, including √2 at the antipodes, both midpoints and the pair (0,3π)."
+    },
+    {
+      "source": "bec907c3/W2",
+      "target": "164462f7/R2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Fix the surviving controls. W2 centers the two blocks at M=(R(u)+R(v))/2. For any rotation B the squared Frobenius residual is twice the sum of squared block operator errors, so one quarter of it bounds the worst squared error from below.",
+      "residual": "Minimize over rotations and prove equal block errors at a shortest-arc midpoint. Combine pairs by a maximum and treat ties and wraparound."
+    },
+    {
+      "source": "bec907c3/W3",
+      "target": "164462f7/R2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Choose lifts u,v separated by the shortest distance d≤2π. Their mean is cos(d/4)R((u+v)/2), so W3’s polar fit gives the midpoint for d<2π. At d=2π the mean vanishes and every unitary minimizes Frobenius error.",
+      "residual": "Prove the operator minimax value 2 sin(d/8) per pair and select the two optimal rotation midpoints at antipodes. Justify the global maximum and the wrapped example."
+    },
+    {
+      "source": "99e830bd/B3",
+      "target": "la-015",
+      "material": "prompt",
+      "kind": "supplies",
+      "transfer": "B3 grants ‖R(a)−R(b)‖=2|sin((a−b)/4)|≤|a−b|/2 on any fixed target with arbitrary untouched spectators. This states all three public-test conclusions.",
+      "residual": "Derive the trigonometric factorization, prove the linear bound and justify spectator invariance under tensoring and wire permutations."
+    },
+    {
+      "source": "99e830bd/B3",
+      "target": "164462f7/R3",
+      "material": "prompt",
+      "kind": "supplies",
+      "transfer": "B3 gives the exact single-rotation distance. Insert the physical angle error Δₓ on each assignment to obtain 2|sin(Δₓ/4)| for that block.",
+      "residual": "Justify the maximum over blocks, fold repeated parities, prove the sharp mean-square ratio and equality cases, and attain the operator bound through saturation. Show that zero real error requires all grouped sums to vanish, with nontrivial solutions exactly for k>s, while zero operator error requires physical errors in 4πℤ."
+    },
+    {
+      "source": "164462f7/R1",
+      "target": "la-016",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "R1 states R(θ+2π)=−R(θ) for the same literal half-angle convention. The difference is −2R(θ), with norm 2 by unitarity.",
+      "residual": "Explain why the sign preserves isolated probabilities and becomes relative under coherent control. Distinguish the two error conventions."
+    },
+    {
+      "source": "99e830bd/B2",
+      "target": "la-016",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use B2’s I and −I branches after factoring out the common R(θ). The label interference example gives the operational effect of changing only the active branch sign and explains isolated probability agreement.",
+      "residual": "Show that adding 2π flips both half-angle functions and compute the full operator distance 2."
+    },
+    {
+      "source": "99e830bd/B2",
+      "target": "3703ef46/P2",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "B2 kills every cross term by retaining orthogonal labels. For columns |j⟩⊗(vⱼ−uⱼ) the same calculation makes the error Gram matrix diagonal, giving the maximum column norm.",
+      "residual": "Find the sharp bound without retained labels, attain it with square unitaries for all tolerances and verify the reflection example with both distance measures. Derive ‖E‖²=λ_max(E†E) in general and identify the uniform cap threshold 2/√N."
+    },
+    {
+      "source": "3703ef46/P1",
+      "target": "plan-519",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Take m=1 in the translation identity. The gradient is |−⟩ and translation by f(x) contributes (−1) raised to f(x) while returning the same factor for each x.",
+      "residual": "Identify the given bit oracle itself as this controlled translation. Count one query per reflection and one reusable preparation, omitting the separate supplier circuit."
+    },
+    {
+      "source": "3703ef46/P1",
+      "target": "99e830bd/B2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "If φₓ=2πqₓ/2ᵐ and a reversible supplier is given, P1 implements the correcting diagonal with phase exp(−iφₓ) and restores the supplier record. The other branch registers can be left untouched.",
+      "residual": "Construct the abstract correction for general real phases, identify access limits, prove the weighted norm and support tests and give the interference witness."
+    },
+    {
+      "source": "9e7be1b2/F2",
+      "target": "3703ef46/P1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "For gradient bit j set k=m−j. Approximate the r=max(m−3,0) factors with k≥4 using F2 and keep the rest exact. With separate padding the initial vector error is at most √(6r/N) against the zero-padded ideal.",
+      "residual": "Include extra padding in the modified circuit. Prove the reuse and inverse-reset bounds by unitarity and account separately for exact arithmetic, garbage cleanup and gate costs."
+    },
+    {
+      "source": "3703ef46/P1",
+      "target": "9e7be1b2/F3",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "P1 computes a conjunction, flips the target and reverses the chain. For k=s−1≥2 this gives 2s−5 CCX and s−3 clean temporaries per call. One control costs one CX.",
+      "residual": "Prove the oriented path and flag logic, implement the phased controlled H, show the phase witness and count all lowered and routed gates."
+    },
+    {
+      "source": "9e7be1b2/F1",
+      "target": "3703ef46/P1",
+      "material": "solution",
+      "kind": "context",
+      "transfer": "Both use a reversed adjoint circuit. F1 reverses Gaussian-integer reduction to prepare a vector. The shared adjoint convention gives no supplier transcript or catalyst stability estimate.",
+      "residual": "Verify the inverse on the preserved word and garbage, derive modular kickback, build and count the adder and prove both preparation-error bounds."
+    },
+    {
+      "source": "b3a8eb51/C1s",
+      "target": "99e830bd/B4",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "C1s characterizes exact invariance by constancy on permutation cycles. Use the bit reversal permutation and encode each real sample t by the injective phase exp(i arctan t). The cycle test becomes f(rev(j))=f(j).",
+      "residual": "Prove the all-width index recurrence, derive both vector coefficients and their permutation, and check normalization, boundary cases and the three-bit discriminator. Distinguish wire relabeling from reversing the ordered core product and account for physical routing separately."
+    },
+    {
+      "source": "b3a8eb51/C2s",
+      "target": "3703ef46/P1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use C2s’s edge equation on p(y)=y+q mod M with dᵧ=exp(2πiy/M). It gives D T_q D†=exp(2πiq/M)T_q. Applying this to D times the uniform state yields the negative kickback phase.",
+      "residual": "Show the complete supplier and scratch cleanup, construct the adder and gradient, count repeated uses and bound approximate preparation and reset errors."
+    },
+    {
+      "source": "b3a8eb51/C3s",
+      "target": "bec907c3/W1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Restrict C3s’s first weighting to its two transpositions. Relabel (3,4) as flat (0,2) and (5,6) as (1,3). The blocks XZ and X have identical transition probabilities. Input (|2⟩+|3⟩)/√2 gives a relative minus sign against a common X.",
+      "residual": "Exhibit the distinguishing projection, prove the general block test in both directions and handle one wire."
+    },
+    {
+      "source": "la-101",
+      "target": "b3a8eb51/G1s",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Eliminate a signed input pair and the desired nonnegative square roots to the same (ρ,0) using la-101. Compose the first rotation with the inverse of the second to obtain one rotation, with identity at zero mass.",
+      "residual": "Prove that all unchanged cuts except one force equal pair mass and fixed outside populations. Classify every possible edge and diagnose both reports."
+    },
+    {
+      "source": "b3a8eb51/G2s",
+      "target": "la-016",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "G2s uses R(2π)=−I on an incident edge to prepare the negative singleton. The angle addition law extends this to R(θ+2π)=−R(θ).",
+      "residual": "Prove that extension, compute the induced norm 2 and distinguish isolated global phase from a controlled relative sign."
+    },
+    {
+      "source": "b3a8eb51/G3s",
+      "target": "la-104",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Root a path window at its top row and reach successive rows in order. G3s reverses first contacts to merge each child into its parent. This gives the bottom-up elimination and keeps previously cleared coordinates zero.",
+      "residual": "Apply the argument to an arbitrary column including a zero window. Check every step leaves whole rows outside the window unchanged and include the empty sweep."
+    }
+  ],
+  "blocks": [
+    {
+      "source": "bec907c3/H1",
+      "target": "bec907c3/H2",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "The feasible pass pairs form the disk centered at (1/2,1/2) of radius 1/2. Its upper diagonal endpoint has a unique pure ray. Convexity keeps private ensemble averages in that disk.",
+      "residual": "Optimize the lesser rate at the diagonal endpoint, then relate the mean deficit to population outside the optimal ray and attain the √2 ε bound for small positive ε."
+    },
+    {
+      "source": "bec907c3/H2",
+      "target": "bec907c3/H3",
+      "material": "prompt",
+      "kind": "context",
+      "transfer": "Both questions use H and X followed by a zero test. Choosing between two tests on one qubit gives no joint law for failures on different wires.",
+      "residual": "Derive the sharp union bounds, realize each feasible all-pass probability by a pure input, identify squared product overlap and justify when pass rates multiply."
+    },
+    {
+      "source": "be-012",
+      "target": "bec907c3/M1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use a two-label ancilla and eight system labels in the finite injection result at unit scale. The two clean ones fix 6→0 and 7→1. Each zero clean column must exit to a distinct failure label.",
+      "residual": "Count the injections and remaining bijections with all labels distinguished, repeat independently in both spectator sectors and rule out an involution."
+    },
+    {
+      "source": "bec907c3/M1",
+      "target": "bec907c3/M2",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "The one-step completion fixes the two clean arrows and injects inputs 0 through 5 into six of eight failure positions. The remaining bijection must send six failure inputs to clean outputs 2 through 7.",
+      "residual": "Intersect the exit and return sets, realize every partial injection of ranks four through six and explain the zero branch when success is selected twice."
+    },
+    {
+      "source": "be-010",
+      "target": "bec907c3/M2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Apply the shared-ancilla return argument with both factors equal to U. Insert I=P_C+P_D between factors. The square block is A² plus the return term P_C U P_D U restricted to C.",
+      "residual": "The scalar bit-flip example gives no rank bound for this fixed eight-dimensional block. Determine the forced returns and construct all allowed patterns."
+    },
+    {
+      "source": "bec907c3/M3",
+      "target": "bec907c3/M2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Set the horizon to two. A correct square would place U ker A and U² ker A in orthogonal six-dimensional subspaces of D. The required twelve dimensions exceed the eight available even for a general unitary.",
+      "residual": "Classify the actual square blocks for permutations, prove sufficiency for each rank and distinguish the projected two-stage experiment."
+    },
+    {
+      "source": "sp-111",
+      "target": "bec907c3/C3",
+      "material": "prompt",
+      "kind": "specializes",
+      "transfer": "The revised question states the exact weighted power-sum identity with a degree upper bound. Set q(x)=x³, start=0, step=1/N and D=6. The first t samples have mass P₆(t)/N⁶, so subtract endpoint values for each prefix interval.",
+      "residual": "Give an explicit integer evaluation with operand sizes, justify a positive denominator, take the fixed-prefix limit and exhibit a finite empty child."
+    },
+    {
+      "source": "bec907c3/C3",
+      "target": "bec907c3/C1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Evaluate the verified sixth-power sum F at the whole grid. Dividing by N⁷ gives S_N/N = 1/7 − 1/(2N) + O(N⁻²), including the correction needed before inversion.",
+      "residual": "Invert with a controlled remainder, derive both geometric restart costs and their ratio, give a uniform small-grid bound and account for the cost per trial."
+    },
+    {
+      "source": "bec907c3/C2",
+      "target": "bec907c3/C1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "The repaired block succeeds with probability |x₀|² S_N/N. On the zero basis state this gives S_N/N for any exact encoding at scale √N, independent of C2’s extra flag assumption.",
+      "residual": "Treat scale N, convert probabilities to independent restart counts, bound the smaller count at all widths and derive its finite-size correction and gate-cost caveat."
+    },
+    {
+      "source": "be-112",
+      "target": "3703ef46/E2",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "The selector example with P=I and a diagonal sign flip gives I₂ and diag(1,−1). They share the clean column and differ by norm two on the other basis vector, exactly the completion witness E2 requests.",
+      "residual": "Prove invariance for arbitrary fixed implemented SELECT using both prepared columns. Derive the complex coefficients, scaled perturbation estimates, relative phase correction and boundary cases."
+    },
+    {
+      "source": "3703ef46/E2",
+      "target": "1b8f4a7e/L1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Left multiply E2’s completions I₂ and Z=diag(1,−1) by X. With J=|0⟩, Q=X and D=XZ, the clean columns DJ and Q†J agree while the clean rows are opposite, giving maximal f=2.",
+      "residual": "Prove and attain f=e for unitaries and the sharp bound f≤√(2e) for contractions. Replace R by R₀ before using the SELECT estimate available only on R₀, then scale the error."
+    },
+    {
+      "source": "1b8f4a7e/L1",
+      "target": "3703ef46/E2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Take Q=Q_L⊗I and D=Q† so e=0. Tensor the actual and ideal selector columns with the system identity. Their errors are bounded by δ_L and δ_R, and the global SELECT bound gives h=η on R₀. L1 yields the capped scaled estimate.",
+      "residual": "Identify the ideal block as A/α, prove the coefficient ℓ¹ estimate and phase-shifted target, and verify completion freedom, examples and zero-coefficient cases."
+    },
+    {
+      "source": "3703ef46/E2",
+      "target": "1b8f4a7e/L2",
+      "material": "prompt",
+      "kind": "specializes",
+      "transfer": "E2 displays the conjugated left coordinate times the right coordinate for ideal SELECT. Refine the selector to (j,w) with physical work word w and repeat U_j over w. Summing those products gives p_j ω_j ⟨l_j,r_j⟩.",
+      "residual": "Prove the placement and intersection formula in both local orders, maximize over unitary families, show fixed-family cancellation and disjoint-wire failure, and obtain sharp distance bounds."
+    },
+    {
+      "source": "1b8f4a7e/L2",
+      "target": "1b8f4a7e/L3",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Pull the permutation into the left bra. Use addresses a as L2 labels of weight 1/N and phase one, with unit records |g(π(a))⟩ and |f(a)⟩. On each populated right branch the action is U_{f(a)}. Grouping matching addresses gives t_j/N. Repeated unitaries pose no obstacle since I aligns all deficits.",
+      "residual": "Optimize matches by pairing fibers, extend to a full permutation, prove both exchange budgets, evaluate the example and analyze disjoint registers with and without SWAP."
+    },
+    {
+      "source": "9e7be1b2/F3",
+      "target": "1b8f4a7e/L3",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use F3’s h−1 equality-controlled edge swaps to bring one word next to the other. Replace the central rotation by a single edge exchange, then undo the path. This restores interior labels and clean scratch in 2h−1 exchanges.",
+      "residual": "Handle the one-bit flip and zero-bit identity separately, obtain at most N−1 transpositions from cycles, and solve the sampler matching and register-placement problems."
+    }
+  ],
+  "graph": [
+    {
+      "source": "graph/product1",
+      "target": "be-010",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "Set a=b=1. The second unitary acts trivially on R, so no rejected component from V can reenter the clean output. The surviving term is ABψ in that order.",
+      "residual": "Give a failure with a shared register and assess proposed reset and inverse operations as coherent repairs."
+    },
+    {
+      "source": "graph/product2",
+      "target": "bec907c3/M2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Set V=U and identify the two sectors with C and D. The clean square is A²+U₀₁U₁₀. Requiring intermediate success deletes precisely the returning path.",
+      "residual": "Use the fixed partial permutation to characterize all attainable returns, construct the completions and decide which ranks and equality cases occur."
+    },
+    {
+      "source": "be-112",
+      "target": "graph/lift1",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "The three lift certificates follow from orthogonal selector sectors, coefficient direct sums and tensoring with identities. Closure gives the product, executed P, A, S, P†.",
+      "residual": "Match the certificates to the four labels and explain the freedom to reorder independent proof steps."
+    },
+    {
+      "source": "graph/lift2",
+      "target": "1b8f4a7e/L1",
+      "material": "solution",
+      "kind": "context",
+      "transfer": "With preparation H and final ZH the clean input returns exactly while the global action is Z. A global inverse can fail even when the return is perfect.",
+      "residual": "Derive sharp row-error bounds from the return error for unitaries and contractions, test the substitute column condition and propagate the errors through SELECT."
+    },
+    {
+      "source": "graph/branch1",
+      "target": "99e830bd/A3",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "Identify the exact compressed operator with B at scale one. The projection is JBψ, success has probability ‖Bψ‖² and the accepted vector is Bψ/‖Bψ‖ when this norm is positive.",
+      "residual": "Prove positivity from the approximate promise on A. Bound probability and state errors, analyze restarts and supply the threshold example."
+    },
+    {
+      "source": "graph/branch2",
+      "target": "99e830bd/A3",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "Independent fresh attempts have tail (1−p)^k and expected count 1/p for p>0. This count applies to each once-per-trial operation.",
+      "residual": "Use the actual compressed probability, justify the lower bound from s>ε, and distinguish the nominal squared amplitude from a probability."
+    },
+    {
+      "source": "graph/envelope1",
+      "target": "graph/envelope2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "For the displayed tables and C=1 the ideal accepted amplitude f/(CG) gives p=F²/G²=1/2. The two nonzero target labels lie in the support and both ratios have modulus at most one.",
+      "residual": "Track the single sign reversal through acceptance and rejection, identify invariant statistics and construct a distinguishing measurement."
+    },
+    {
+      "source": "graph/envelope2",
+      "target": "99e830bd/B2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use the first two accepted coordinates as label amplitudes (1,±i)/√2. With the same data state on both branches and branch unitaries I and −I, the orthogonality and distinguishing projector carry over.",
+      "residual": "Give the general phase-dependent distance and equality conditions on populated labels, then derive the correction and its access requirements."
+    },
+    {
+      "source": "sp-005",
+      "target": "graph/merge1",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "Squaring each sibling length and summing over the prefix and last bit counts every word exactly once. This proves the norm identity.",
+      "residual": "Classify all listed implications, give a signed counterexample to linearity and explain what a module import establishes."
+    },
+    {
+      "source": "graph/merge1",
+      "target": "graph/merge2",
+      "material": "solution",
+      "kind": "context",
+      "transfer": "Preservation of the norm of a single table does not settle distances between two tables. Nonadditivity prevents applying the identity to a difference as if the marginal were linear.",
+      "residual": "Prove contraction pairwise and characterize equality by positive collinearity of nonzero pairs, treating zero pairs separately. Test the signed cases."
+    }
+  ]
+}

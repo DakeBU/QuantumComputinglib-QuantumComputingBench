@@ -1,0 +1,55 @@
+{
+  "schema_version": "qcb.transfer_review.v1",
+  "method": "Independent AI comparison against public prompts and reference solutions, with recheck after revision. This covers the recorded transfers only.",
+  "human_approval": false,
+  "intake_digest": "8b5667acaedd84be87810ecc5afa2d7b8623588a68076b0df2687dc10222a396",
+  "groups": {
+    "tensors": {
+      "author": "/root/transfer_tensors",
+      "reviewer": "/root/validate_tt_links",
+      "transfer_digest": "01dafed8a5e8a58219433cf0e0c9dfda3ee721ce663938658a46a70d49ca28ce",
+      "verdict": "accept",
+      "checked": 16,
+      "findings": [],
+      "rationale": "E1 explicitly grants the normalization inequality, while A3 and C4 also state the strict-margin implication. The shrinking-mass vectors come from A2’s solution and satisfy C4’s margin at the two endpoints. C3’s displayed backward contraction computes T3’s scalar overlap even though T3’s reference runs forward, and reversing and transposing the prefix gives T1’s update Σₜ AₜᵀG Aₜ. E1’s backward induction weights each G1 residual by preceding factors once the entrywise estimates are proved, and Y3’s rank-six defect covers only one step of M3, leaving the orthogonality proof for all h images."
+    },
+    "circuits": {
+      "author": "/root/transfer_circuits",
+      "reviewer": "/root/validate_circuit_links",
+      "transfer_digest": "ddeab0a64831c1f17fd04d3f718458fce47f8e7345c980b5cc7c37292e1f5428",
+      "verdict": "accept",
+      "checked": 20,
+      "findings": [],
+      "rationale": "F1 and P1 now share only the adjoint construction, and the C1s comparison leaves core order and routing to B4. The R3 residual distinguishes zero parity sums from physical angles in 4πℤ, and P2 retains the general Gram formula and uniform threshold 2/√N. The C3s witness sends the equal superposition of labels 2 and 3 to (−|0⟩+|1⟩)/√2, orthogonal to the common-X output. For Y rotations, one quarter of the squared two-block Frobenius error equals the mean of the squared operator errors, giving a tight lower bound at the midpoint even though the antipodal Frobenius fit alone cannot select it.",
+      "previous_digest": "d648924c30ee0ff2add4479e03039643196ede43da92e308e40a0b69b35de5a7",
+      "resolved_findings": [
+        "F1 → P1. Replace “Both cite evalPrimitiveProgram_dagger” with “Both use an actual reversed adjoint circuit.” Only F1 names that declaration in the supplied evidence. P1 describes reversing the supplied list of self-inverse gates. Keep this link as context.",
+        "B3 → R3. Add the two zero-error tests to the residual. Real angle errors vanish when all grouped sums vanish, with nonzero invisible vectors exactly when k>s. Operator error vanishes when each physical error is a multiple of 4π.",
+        "B2 → P2. Include the general identity ‖E‖²=λ_max(E†E) and the uniform-tolerance threshold 2/√N among the remaining tasks. The retained-label argument covers only the diagonal Gram case.",
+        "C1s → B4. Include the distinction between relabeling physical wires and reversing the ordered core product, and the separate cost of physically routing wires, in the residual."
+      ]
+    },
+    "blocks": {
+      "author": "/root/transfer_blocks",
+      "reviewer": "/root/validate_block_links",
+      "transfer_digest": "0adc6d4815f3020ff906cb043f9488d4c088bbabeeb8c5cb6b043ad8ef5bb584",
+      "verdict": "accept",
+      "checked": 15,
+      "findings": [],
+      "rationale": "H1 supplies the feasible disk, and H2’s mean-effect gap 1/√2 gives w ≤ min(1, √2 ε), with the revised attainment claim limited to small ε. In M2, two sets of six failure positions among eight give ranks four through six, while the M3 argument rules out an exact square even for a general unitary. The sp-111 prompt states the power-sum identity, and C3’s solution gives the polynomial yielding S_N/N = 1/7 − 1/(2N) + O(N⁻²). The E2 completion pair yields f = 2 after multiplication by X, and the revised L2 specialization uses unit records with overlap 1[f(a) = g(π(a))], so the coefficients are t_j/N and the identity family attains all deficits.",
+      "previous_digest": "a30ea8fa74ad1869feb3d8674a6524b03fbdb1f0f0ad5578f2f9017996f2ce7a",
+      "resolved_findings": [
+        "In bec907c3/H1 → bec907c3/H2, qualify the attainment of √2 ε as applying to small ε or state w ≤ min(1, √2 ε), since w is a population and the uncapped expression exceeds one for ε > 1/√2."
+      ]
+    },
+    "graph": {
+      "author": "/root",
+      "reviewer": "/root/validate_graph_links",
+      "transfer_digest": "8e51dd378c68d9834fd43085adecad521140bd80bbab4220619c2d3766e23ac8",
+      "verdict": "accept",
+      "checked": 10,
+      "findings": [],
+      "rationale": "The solutions justify the stated transfers, including the disjoint-register block AB and the shared-register term U₀₁U₁₀, whose attainable ranks 4 through 6 still need the permutation argument. The lift certificates and execution order transfer directly, while the product (ZH)H = Z and illustrates only the gap between clean return and global inversion. Projection and geometric waiting give p = ‖Bψ‖² and 1/p, leaving positivity under s > ε to the target, and the envelope calculation gives p = 1/2 before the sign change yields orthogonal label vectors (1, ±i)/√2. Reindexing proves the one-table norm identity, while distance equality requires a separate Cauchy–Schwarz argument for each sibling pair."
+    }
+  }
+}
