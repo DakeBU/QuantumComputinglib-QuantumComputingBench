@@ -1,0 +1,78 @@
+{
+  "parent": "c02765b480a10470139e8074560f2399e75e0aba62ef67bd0dc5dfd9167647ac",
+  "question_first": {
+    "branch2": {
+      "valid": [
+        "G",
+        "H"
+      ],
+      "reasoning": "Compression by the isometry J gives ‖Aψ‖/α=‖J†UJψ‖≤1. Thus p=‖Aψ‖²/α² and only p>0 gives the conditional vector Aψ/‖Aψ‖. Fresh trials have Pr(N>k)=(1−p)^k, so E[N]=1/p for p>0, including p=1. Charge signal initialization, input preparation, U and measurement per trial, and disposal or reset on the expected (1−p)/p failures. For d=2 take Π=|0⟩⟨0| and U=I⊗Π+X⊗(I−Π), a unitary by orthogonality, with A=Π and α=1. Input |1⟩ gives zero success despite A≠0. Input ε|0⟩+√(1−ε²)|1⟩ gives ε⁻² expected trials for 0<ε≤1, unbounded even with this fixed gate. Tensoring with idle system qubits and taking ε=1/√d also yields growth with d.",
+      "omission": "The compression and restart law come from the stem. The same fixed circuit tests either failed implication independently. The zero-success witness and effort accounting remain required after any deletion."
+    },
+    "envelope2": {
+      "valid": [
+        "X",
+        "Z"
+      ],
+      "reasoning": "G=2, F=√2 and r₁=(−1+i)/2. The good and faulty accepted vectors before normalization are (1,±i,0,0)/2 respectively. In both cases p=1/2 and the joint probabilities, with rows ordered by flag, are (1,1,0,0)/4 and (0,1,1,0)/4. The conditional vectors v±=(1,±i,0,0)/√2 are orthogonal, hence distinct even modulo global phase. Measuring {Π,I−Π} with Π=|v+⟩⟨v+| gives the first outcome with probabilities 1 and 0, respectively.",
+      "omission": "Both complete probability rows and the inner product follow from the amplitudes alone. The question still requires success, conditional vectors and a distinguishing measurement even if a related choice disappears."
+    },
+    "lift2": {
+      "valid": [
+        "K",
+        "T"
+      ],
+      "reasoning": "For P=H=H†, (QH)†QH=I, and QH=I gives Q=H by multiplying on the right by H. Take Q=I₂ for a unitary product whose top-left entry is 1/√2. Instead take Q=diag(1,−1)H=[[1,1],[−1,1]]/√2. Then QH=diag(1,−1) has top-left entry 1 although Q≠H.",
+      "omission": "The examples and inverse identity use the fixed H and the hypothesis of each implication separately. Deleting any one implication leaves the requested single-entry versus inverse comparison well-defined."
+    },
+    "merge1": {
+      "valid": [
+        "R",
+        "T"
+      ],
+      "reasoning": "Squaring gives ‖m(f)‖²=Σ_b Σ_{t∈{0,1}} f(bt)²=Σ_{w∈{0,1}^{n+1}} f(w)² since splitting off the last bit uniquely recovers (b,t), even for the empty prefix. Principal roots are nonnegative. At n=0, x=(1,0) gives m(x)+m(−x)=2 but m(0)=0, disproving additivity. The sum proof uses only reindexing and real arithmetic, so an available import cannot force a lemma call.",
+      "omission": "The bijection, square-root sign, signed example and import convention are independent evidence from the stem. If the additivity proposal is dropped, the conditional request about proposed linearity claims becomes vacuous. Keeping the example still demonstrates the limitation."
+    },
+    "merge2": {
+      "valid": [
+        "D",
+        "G"
+      ],
+      "reasoning": "The squared distance deficit ‖f−h‖²−‖m(f)−m(h)‖² equals 2Σ_b(‖f_b‖‖h_b‖−⟨f_b,h_b⟩)≥0 by Cauchy–Schwarz, proving contraction. Equality requires and suffices that every term vanish. This holds for any zero pair and otherwise exactly when the two unit directions u,v coincide, since ‖u−v‖²=2−2⟨u,v⟩. Thus the nonzero vectors must be positive multiples. At n=0 take f=(1,0) and h=(−1,0). Dependence and equal norms both hold but the distances are 0 and 2. Taking h=(2,0) gives equality with unequal norms.",
+      "omission": "The termwise equality test and its geometric characterization each follow from the deficit, without treating either choice as a premise. The same signed example still tests each remaining distractor."
+    },
+    "product1": {
+      "valid": [
+        "F",
+        "H"
+      ],
+      "reasoning": "After V the R=0 component carries Bψ/b. Since U acts trivially on R, every orthogonal R sector is killed by final projection. Projecting L=0 leaves (A/a)(B/b)ψ. At d=2 and a=b=1, system-only U=X and V=Z have XZ=−ZX despite separate flags. At d=1, Hadamards on the two flags give a nonzero block 1/2 and joint clean probability 1/4, disproving deterministic cleanup.",
+      "omission": "Each projection follows directly from register locality and order. The order and cleanup witnesses are independent of the list. If a rejected claim is omitted, its discussion is no longer forced by the conditional wording, but including it remains sound."
+    },
+    "product2": {
+      "valid": [
+        "F",
+        "H"
+      ],
+      "reasoning": "The shared block is U₀₀V₀₀+U₀₁V₁₀. Equality to the independent block requires and suffices that U₀₁ annihilate the range of V₁₀. For d=2 write (ij,kl) for a swap of two flag-system basis states fixing all others, and Eij=|i⟩⟨j|. U=(00,10), V=(00,11) give U₀₁=E00, V₁₀=E10, hence zero forward product and nonzero reverse product with both factors nonzero. U=(01,10), V=(00,10) give U₀₁=E10, V₁₀=E00, hence failure despite a zero reverse product. In d=1 scalar multiplication makes both distractors equivalent locally, which does not extend to all d. Two flag flips already give failure in d=1.",
+      "omission": "Direct block multiplication gives either correct criterion independently. The two swaps in each example define actual unitaries and keep both requested examples available after any single omission. The all-d quantifier must remain."
+    }
+  },
+  "common_criterion": "Give a sound reason for each displayed claim, with witnesses where needed. Accept other correct proofs. Do not require a refutation or proof of any omitted choice unless the stem itself asks for it.",
+  "stem_criteria": {
+    "branch2": "Give a one-signal-qubit unitary with a nonzero clean block and a kernel input. For p>0 derive 1/p with independent fresh attempts, including preparation, calls, cleanup, measurement and failure handling. At p=0 success never occurs.",
+    "envelope2": "Compute the success probability and both conditional vectors, then give and justify a perfect distinguishing measurement. A complete derivation may use the ideal coefficients (1, (−1+i)/2, 0, 0).",
+    "lift2": "Use explicit 2×2 examples with the given Hadamard to distinguish (QH)₀₀=1 from QH=I.",
+    "merge1": "Prove the norm identity with explicit reindexing, including the empty prefix. Require a linearity counterexample only if a linearity implication appears among the displayed choices.",
+    "merge2": "Prove contraction first, characterize equality for all prefixes including either or both vectors zero, and include a signed example.",
+    "product1": "Derive the clean block in the correct order and explain the role of independent flag sectors. Require refutation only for invalid claims actually displayed.",
+    "product2": "Derive the shared-flag block and its exact agreement condition. Give realizable unitary examples both of failure and of agreement with nonzero off-diagonal blocks."
+  },
+  "review": {
+    "question_first_solver": "/root/panel_blind",
+    "key_and_source_check": "/root/panel_refcheck",
+    "scope": "Independent AI review of seven public stems and the effect of each single omission. The solver saw questions first. A second reviewer checked source anchors, original keys, proofs and remaining obligations.",
+    "human_approval": false,
+    "admissions": 0
+  }
+}
