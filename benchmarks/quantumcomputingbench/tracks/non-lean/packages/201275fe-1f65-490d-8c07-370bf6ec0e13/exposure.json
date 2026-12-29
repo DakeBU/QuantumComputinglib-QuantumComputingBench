@@ -1,0 +1,79 @@
+{
+  "review": {
+    "author": "/root/v_transfer",
+    "reviewer": "/root/v_transfer_review",
+    "verdict": "accept",
+    "human_approval": false,
+    "checked": 8,
+    "rationale": "A distinct AI reviewer checked eight public comparisons against the prompts and worked solutions. This included the revised group-average comparison. Both that claim and the invariance in the transpose exercise can be seen before reading solutions. The Pauli twirl supplies context only.",
+    "transfers": "36238baad6defd0b8d81d1c7b1814b6f2b193b70e8103ac253544275ba3a1cca",
+    "parent": "6da187685caf066c4b975a63728e55680f32c19078e9d73653cd21b10271b810",
+    "manifest": "18e04fe5985f682b2d0a092b8bad2751505c1f136e077becd9347271c4a6c1df"
+  },
+  "comparisons": [
+    {
+      "source": "bec907c3/H3",
+      "target": "201275fe/V1",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Use H3’s union bound on the joint outcomes of XX and ZZ. Count a mismatch with each preferred sign as failure, choosing either sign at zero. The failure rates (1−|x|)/2 and (1−|z|)/2 give weight at least (|x|+|z|)/2 on the preferred Bell line.",
+      "residual": "Verify the common Bell basis and turn this weight into a trace norm bound. Construct minimizing mixtures, prove the separability criterion and attain the universal upper bound with a pure maximally entangled state for every pair."
+    },
+    {
+      "source": "plan-005",
+      "target": "201275fe/V1",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "The equal mixture of |00⟩ and |11⟩ in plan-005 is exactly (I+ZZ)/4. It gives a separable vertex with (x,z)=(0,1), since XX interchanges the two basis vectors. Flipping one bit and changing both bases by H generate the other three vertices.",
+      "residual": "Show which correlations the convex hull covers and exclude separability outside it. Prove sharp negativity bounds on the whole square and construct states for both extrema."
+    },
+    {
+      "source": "plan-320",
+      "target": "201275fe/V1",
+      "material": "solution",
+      "kind": "supplies",
+      "transfer": "The current plan-320 solution computes the partial transpose of the standard Bell projector as swap divided by two, with eigenvalues 1/2, 1/2, 1/2, −1/2. Its sandwich identity takes local conjugation by U⊗V to conjugation by U⊗conj(V) after partial transpose. Thus the operator norm 1/2 and trace norm 2 carry over to every local unitary image.",
+      "residual": "Bound the Bell weight from the two data and use trace norm duality for arbitrary inputs. Establish both extrema, including the correlation-dependent phases for pure maximizers and the exact separable region."
+    },
+    {
+      "source": "bec907c3/H3",
+      "target": "201275fe/V2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "Apply H3 to the two flip events at a fixed setting with both failure rates 1/8. Its sharp all-pass interval [3/4,7/8] gives the probability of neither flip. Subtracting 3/4 yields the double-flip probability h in [0,1/8], so the probability of exactly one flip is 1/4−2h.",
+      "residual": "Convert the error law to a multiplier on each ideal mean. Impose joint feasibility of all three means on one state, attain the entire fidelity interval with compatible laws and test the independent-flip hypothesis."
+    },
+    {
+      "source": "plan-411",
+      "target": "201275fe/V2",
+      "material": "prompt",
+      "kind": "specializes",
+      "transfer": "The prompt states the U⊗conj(U) invariance of the standard maximally entangled vector as a claim to prove. Taking U=X,Y,Z gives XX, −YY and ZZ. Conjugating by diag(1,i) on the first qubit maps the vector to V2’s target and those stabilizers to YX, XY and ZZ.",
+      "residual": "Prove the target projector formula and the common probability constraints. Derive the setting-dependent attenuation range, certify and realize the sharp fidelity interval and decide whether independent flips fit."
+    },
+    {
+      "source": "plan-113",
+      "target": "201275fe/V3",
+      "material": "prompt",
+      "kind": "specializes",
+      "transfer": "The plan-113 prompt asks to prove idempotence and identify the image of a group average with the invariant subspace. Set P₀=I and represent the binary words under XOR by s ↦ Pₛ. Each Pₛ is Hermitian, so the average projects orthogonally. In the basis U|y⟩ the eigenvalues are (−1)^(s·y), so the common fixed space is the line spanned by U|0ⁿ⟩. This gives the target projector 2⁻ⁿ(I+Σₛ≠₀ Pₛ).",
+      "residual": "Compute the signed Pauli factors and local readout. Derive the constraints on every unbiased score, prove minimax optimality and uniqueness, identify a worst-case state and construct the setting-dependent source."
+    },
+    {
+      "source": "plan-107",
+      "target": "201275fe/V3",
+      "material": "solution",
+      "kind": "context",
+      "transfer": "In the corrected single-qubit twirl, a Pauli product’s scalar phase cancels against its conjugate in a term of the form QρQ†. V3 measures a signed observable directly. Replacing Pₛ by −Pₛ reverses the ideal parity mean, so the twirl’s phase cancellation cannot determine the readout sign.",
+      "residual": "Track the controlled signs and every local XZ factor, derive the projector and readout, optimize the estimator over all settings and scores, and show how a source with advance knowledge of the setting can match the target parities."
+    },
+    {
+      "source": "201275fe/V3",
+      "target": "graph/envelope2",
+      "material": "solution",
+      "kind": "specializes",
+      "transfer": "On the accepted labels 0 and 1 the two vectors of envelope2 reduce to (1,±i)/√2 on the low bit. V3’s ideal Y readout applies S† then H, mapping them to |0⟩ and |1⟩. This gives the requested perfect test after acceptance using only the basis change and ideal Z measurement.",
+      "residual": "Compute the acceptance ratios, probability and normalized vectors from the tables. Check the reject branch and identify exactly which of the listed probabilities and state properties survive the sign fault."
+    }
+  ]
+}

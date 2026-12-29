@@ -1,0 +1,174 @@
+{
+  "proposal_id": "f729f3c8-ac68-419c-acb3-e03ceddf8384",
+  "track": "non-lean",
+  "author": "/root",
+  "core_id": "candidate:f729f3c8-ac68-419c-acb3-e03ceddf8384",
+  "package_id": "201275fe-1f65-490d-8c07-370bf6ec0e13",
+  "slot": "V3",
+  "admission": "candidate_not_counted",
+  "dedup_review_required": true,
+  "base_commit": "8c81c1ac3ef025bcac1771ad1dbf5eeee9f5c2a9",
+  "view_kind": "derivation",
+  "family": "local-parity-entanglement-and-readout",
+  "split": "unassigned_pending_reconciliation",
+  "snapshot_id": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+  "source_nodes": [
+    "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+    "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+    "declaration:QuantumBlockEncoding.cxBasisAction",
+    "declaration:QuantumBlockEncoding.xMatrix",
+    "declaration:QuantumBlockEncoding.GHL2025.Hamiltonian.pauliYTensor",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+    "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger"
+  ],
+  "exposure": "public_proposal_only",
+  "contract_hash": "23711f98cdb1ab7a3ac0e0a28d145aef6d5683756a1610c21a011b44b85f7231",
+  "item_digest": "3b61cd7891d0ec3e6ef5107b2ff42fb12efc26dabf910c733a2f4ba8ef21f77c",
+  "proposed_contract": {
+    "assumptions": [
+      "Prepare the target |ψ⟩ by applying H at every site of |0⟩⊗ⁿ, then a controlled sign on each adjacent pair of the n≥2 sites in a line. H is the standard Hadamard. A controlled sign negates |11⟩ only. Denote the preparation by U.",
+      "For each nonzero binary word s, one allowed setting measures Pₛ=U(⊗ⱼ Z^{sⱼ})U† as a signed product of local Pauli factors. The reported parity R∈{−1,1} has conditional mean λₛ Tr(ρPₛ), where 0<λₛ≤1 is known. A setting is selected independently of the state with probability qₛ>0. The score may be any real function of s and R."
+    ],
+    "conventions": [
+      "X exchanges zero and one, Z=diag(1,−1), Y=iXZ. Identity factors are unread. For measuring Y, specify chronological basis changes using H and S=diag(1,i) or their adjoints, followed by Z readout. An unbiased score must have mean ⟨ψ|ρ|ψ⟩ for every n-qubit density matrix ρ."
+    ],
+    "question": "Give each Pₛ explicitly, including the real sign, and specify the local measurement. Minimize the worst-case one-copy variance over all unbiased scores and all setting laws, with the worst case over ρ. Derive the optimum, show whether the law and score are unique, and identify a worst-case state. Finally, if the source learns s before supplying ρ, construct setting-dependent states with zero target fidelity whose conditional reported parities are indistinguishable from the target’s in every setting. Explain the implication for repeated measurements.",
+    "family": "local-parity-entanglement-and-readout",
+    "split": "unassigned_pending_reconciliation",
+    "graph_version": "qcb-snapshot-ffa644f0da3031a1ce754b9a",
+    "target_nodes": [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply"
+    ],
+    "supporting_nodes": [
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.xMatrix",
+      "declaration:QuantumBlockEncoding.GHL2025.Hamiltonian.pauliYTensor",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger"
+    ],
+    "source_refs": [
+      {
+        "node_id": "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 24,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+        "source": "QuantumBlockEncoding/PrimitiveMacros.lean",
+        "line": 41,
+        "sha256": "c1cea784608c9bc1533a0a026368f63f2f5b3606e34463149b73fad9f7221f63",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.cxBasisAction",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 143,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.xMatrix",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 80,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.GHL2025.Hamiltonian.pauliYTensor",
+        "source": "QuantumBlockEncoding/GHLHamiltonian.lean",
+        "line": 209,
+        "sha256": "2e453b72433b4031e29ba73e9e22c3be0f63e4640781b9c81219fdf908ee80c7",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 449,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      },
+      {
+        "node_id": "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+        "source": "QuantumBlockEncoding/PrimitiveSemantics.lean",
+        "line": 470,
+        "sha256": "ded83cb43f8d6e79c50ac738bfd4faca5bc5aeb4c564114999a832db25418c62",
+        "source_commit": "86b9e677566498da04faebcf4e5ed57f177c6bb1",
+        "license": "MIT (repository LICENSE)"
+      }
+    ]
+  },
+  "reference": {
+    "title": "Minimax variance and a setting-dependent source",
+    "difficulty": "D4",
+    "difficulty_reason": "The estimator may have a different intercept at every setting. It needs a matching lower bound over that full class and a separate causal counterexample.",
+    "steps": [
+      {
+        "source_keys": [
+          "h",
+          "phase",
+          "cx",
+          "x",
+          "blockY",
+          "seq",
+          "dagger"
+        ],
+        "derivation": "Write C for the product of controlled signs. Then Pₛ=C Xˢ C†. At basis word w the action flips s and contributes (−1)^(e+s′·w), by expanding the change in the adjacent quadratic sign. Here e counts edges with both endpoints in s and s′ⱼ is the XOR of neighboring s bits with zeros beyond the ends. Hence Pₛ=(−1)^e XˢZˢ′. The number m of sites with sⱼ=s′ⱼ=1 is even since s·s′ is twice an edge count modulo two. Replace the four local cases 00,10,01,11 by I,X,Z,Y and use sign (−1)^(e+m/2) because XZ=−iY. A controlled sign equals H on the target, CX, then H on the target. Before measuring Z, use H for X, S† then H for Y and no gate for Z. Skip I and multiply the returned signs and the global sign. With d=2ⁿ the target projector is (I+Σₛ≠₀ Pₛ)/d by conjugating the product of zero-bit projectors.",
+        "criterion": "Derive the general Pauli pattern including its real sign, give the chronological local readout and establish the projector expansion."
+      },
+      {
+        "source_keys": [
+          "seq",
+          "dagger",
+          "phase",
+          "h"
+        ],
+        "derivation": "Every score equals aₛ+bₛR. The conjugated Z products are orthogonal under the trace inner product. Equality of expectations on all states forces Σqₛaₛ=1/d and qₛbₛλₛ=1/d separately. At ρ=I/d the variance is Var_q(aₛ)+d⁻²Σ1/(qₛλₛ²). By Cauchy this is at least L², with L=Σλₛ⁻¹/d. Equality requires aₛ=1/d and qₛ=λₛ⁻¹/(dL), hence bₛ=L. This unique choice gives variance L²−(F−1/d)² at fidelity F since the centered score about 1/d has fixed magnitude L. It attains the lower bound on worst-case variance. After seeing s the source can choose a nonzero y with s·y=0 modulo two, possible since n≥2, then send U|y⟩. It is orthogonal to the target but has Pₛ eigenvalue +1. Both sources give reported plus probability (1+λₛ)/2. With fresh independent readout noise they can match the full parity transcript, even when the next setting uses past observations. Repetition alone cannot remove this ambiguity.",
+        "criterion": "Prove necessity for arbitrary scores, attain and uniquely characterize the minimax solution, and construct an orthogonal source that defeats certification from the reported parities."
+      }
+    ]
+  },
+  "step_nodes": [
+    [
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.cxBasisAction",
+      "declaration:QuantumBlockEncoding.xMatrix",
+      "declaration:QuantumBlockEncoding.GHL2025.Hamiltonian.pauliYTensor",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger"
+    ],
+    [
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_seq",
+      "declaration:QuantumBlockEncoding.evalPrimitiveProgram_dagger",
+      "declaration:QuantumBlockEncoding.phaseMatrix_apply",
+      "declaration:QuantumBlockEncoding.hadamardMatrix_apply"
+    ]
+  ],
+  "review": {
+    "question_digest": "fc16cb40818e44b76890df36a49aed850312fa60888cd663497e2b5747c507e6",
+    "author_key_digest": "b7a88267f1d901cd2ec1b310643cbfdb485463f89d92be8911b457719a30e4a6",
+    "item_digest": "3b61cd7891d0ec3e6ef5107b2ff42fb12efc26dabf910c733a2f4ba8ef21f77c",
+    "reconstruction": "Set d=2ⁿ, s₀=sₙ₊₁=0, tⱼ=sⱼ₋₁⊕sⱼ₊₁, e=∑ⱼ₌₁ⁿ⁻¹ sⱼsⱼ₊₁ and m=∑ⱼ sⱼtⱼ. Let L₀₀=I, L₁₀=X, L₀₁=Z, L₁₁=Y. Then Pₛ=(−1)^(e+m/2) ⊗ⱼ L(sⱼ,tⱼ). Conjugating Zⱼ gives Xⱼ with Z on each existing neighbor. Multiplying the selected generators in site order and moving all X factors before Z incurs one minus sign per selected edge. Since m≡2e mod 2, replacing each XZ by −iY gives the displayed real sign. Skip identity sites. Before Z readout apply H for X, S† then H for Y and nothing for Z. Multiply the local eigenvalues and the displayed sign.\n\nPut α=1/d, T=∑ₛ≠₀ 1/λₛ and D=T/d. The unique optimal law is qₛ=1/(Tλₛ), the unique score is α+DR and the minimax variance is D². Indeed |ψ⟩⟨ψ|=α(I+∑ₛ≠₀ Pₛ) by expanding the input projector. Every score has form aₛ+bₛR. Since the conjugated Z products including I are trace-orthogonal, unbiasedness for all states is equivalent to ∑ qₛaₛ=α and qₛλₛbₛ=α for every s. At I/d all conditional parity means vanish, so variance is Var_q(aₛ)+α²∑ 1/(qₛλₛ²)≥D² by Cauchy–Schwarz. Equality forces constant aₛ=α and qₛ proportional to 1/λₛ, hence bₛ=D. For this choice the score differs from α by ±D, so at fidelity F the variance is D²−(F−α)². This proves optimality and makes I/d a worst case.\n\nFor each announced s choose a nonzero binary y with s·y=0 mod 2, possible because the kernel has dimension n−1. Supply U|y⟩, orthogonal to ψ but a +1 eigenstate of Pₛ. Both sources yield Pr(R=+1 given s)=(1+λₛ)/2. Repeating with fresh copies and the same independent readout noise reproduces the target’s entire setting and parity record in distribution, even for adaptive choices. Such records cannot certify fidelity against a source that knows the setting in advance.",
+    "source_checks": {
+      "source_relationship": "I checked the frozen MIT spans and module edges for the one-qubit H, diagonal phase, X, Y block signs, cxBasisAction and the sequence and dagger statements. On distinct adjacent sites the controlled bit flip conjugated by target Hadamards gives the controlled sign. The sequence evaluates the later operation on the left, so S† followed by H has matrix HS† whose pullback of Z is Y.",
+      "scope": "The sequence and dagger spans give statement headers, with the full statements checked in the pinned files. These anchors support gate order and local matrices. The graph-state sign, trace orthogonality argument, optimization and setting-dependent example are derived here. No repository result about readout statistics or minimax estimation is assumed."
+    },
+    "comparison": {
+      "verdict": "accept",
+      "reasoning": "The question-first generator reordering and the key's expansion of the quadratic phase difference each contribute one minus per selected edge. The count m of local XZ factors is even, giving the further sign (−1)^(m/2). The two-site all-ones setting gives +YY, while three consecutive selected sites on a three-site line give −YXY. With d=2ⁿ the identity term in the projector has weight 1/d. Every binary score is affine, and trace orthogonality forces every slope after attenuation and weighting to have coefficient 1/d. At I/d the intercept variance is nonnegative and Cauchy gives the squared sum of reciprocal attenuations divided by d². Equality forces a constant intercept and the unique law proportional to reciprocal attenuation. The resulting variance subtracts (F−1/d)² from that bound, so I/d attains the worst case. For every setting the binary kernel has dimension n−1≥1, giving an orthogonal input with identical positive-eigenvalue statistics.",
+      "rubric": "The first criterion captures the global sign, chronological readout and projector. The second requires a lower bound for arbitrary intercepts, equality conditions, an attaining law and score, a worst state and the setting-dependent failure. Optimizing a guessed importance sampler or finding only a state with equal average parity misses essential requirements.",
+      "overlap": "H2 shares the importance of when the source commits. Plan 415 concerns uniform risk under symmetry averaging, and C1s shares phase transport through a permutation. V2 uses a two-qubit instance of the same projector mechanism up to local basis changes. These do not give the general signed pattern, unique minimax rule or adaptive setting-and-parity indistinguishability.",
+      "uncertainty": "Binary conditional means determine the individual parity laws. Fresh independent readout noise is a sufficient model for matching full repeated transcripts, including adaptive settings. The one-copy premise alone does not characterize arbitrary temporal correlations or raw local outcomes. I checked signed operators, projectors and orthogonal witnesses for all nonzero settings from two through six sites as finite diagnostics."
+    },
+    "human_approval": false
+  }
+}
