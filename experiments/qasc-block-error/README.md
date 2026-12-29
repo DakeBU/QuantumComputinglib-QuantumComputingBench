@@ -145,6 +145,80 @@ bounds. For the naive update, the first diagonal entry of the slack
 $36I-C^\dagger C$ is six. The determinant changes from $73$ on the
 original matrix to $-155$ on the naive update.
 
+## Checking a supplied unitary
+
+Run the finite checks with Python 3.11+ from the repository root.
+
+~~~sh
+python -B -m unittest discover -s experiments/qasc-block-error -v
+~~~
+
+Run the example below from this directory. Its rejected outcome has
+positive probability even though the projected action is exact.
+
+~~~python
+from fractions import Fraction as F
+from consumer import certify
+from exact import Q
+
+c, s = F(3, 5), F(4, 5)
+u = ((0, c, 0, -s), (c, 0, -s, 0), (0, s, 0, c), (s, 0, c, 0))
+out = certify(u, ((0, 1), (1, 0)), (c, Q(0, s)), F(5, 3), 0)
+print(out.probability, out.rejection_probability, out.expected_trials, out.fidelity)
+# 9/25 16/25 25/9 1
+~~~
+
+Use `Q(real, imaginary)` for a Gaussian rational, or a real integer or
+`Fraction`. Results for the branch vectors use their original magnitudes.
+An undefined conditional comparison is `None`. For zero success the expected
+waiting time is infinite, represented by `expected_trials=None`.
+The rejected vector omits the leading zero sector. The scaled overlap
+is $\langle Ab, Cb\rangle$. The [forward checker](consumer.py) tests
+the entire supplied unitary and the norm promise before reporting
+either branch. Its `inward` function also returns the scaled block
+constructed above. It verifies both norm bounds on the returned matrix.
+
+[exact.py](exact.py) provides the Gram matrix routines and checks
+positive semidefiniteness of
+$M=\epsilon^2 I-(A-C)^\dagger(A-C)$ with rational arithmetic.
+A negative diagonal entry is a witness. A zero pivot with nonzero off-diagonal
+entry $q$ gives a negative direction supported on two coordinates by
+choosing the first coordinate $-(|M_{jj}|+1)q/(2|q|^2)$ and the other
+one. A decoupled zero pivot can be skipped. For a positive pivot $p_0$
+and remaining first row $w$, minimize the quadratic form in the leading
+coordinate at $-wz/p_0$ and recurse on the Schur complement. Lifting
+a negative direction back gives a `NormViolation` whose `witness` and
+`excess` certify the original inequality failure. For example identical
+error columns $(1/2,0)^\top$ have individual norm $1/2$ but joint norm
+$1/\sqrt2$. This catches a violation even when the supplied input passes.
+
+The dense check takes cubic arithmetic work and quadratic storage in
+the joint dimension, exponential in the qubit count. Rational bit costs
+depend on the entries and elimination intermediates. The computed
+fidelity, overlap and probabilities are exact. Integer square roots recover rational
+roots exactly and enclose irrational ones on a dyadic grid.
+Squared distances are enclosed to width
+at most $2^{1-\mathrm{bits}}$.
+
+For success bounds retain the exact value of $2r\epsilon/\alpha^2$
+when rational. Otherwise round up to a multiple of $2^{-\mathrm{bits}}$.
+Adding this to
+$(r^2+\epsilon^2)/\alpha^2$ gives an upper estimate $U_+$ of
+$(r+\epsilon)^2/\alpha^2$. Clip at one for the reported upper bound.
+When $r>\epsilon$, use the **unclipped** $U_+$ to compute the lower bound
+
+$$
+\frac{((r^2-\epsilon^2)/\alpha^2)^2}{U_+}.
+$$
+
+This remains positive even for a tiny strict margin. The upper and lower
+bounds each differ from the sharp scalar endpoint by at most
+$2^{-\mathrm{bits}}$, since the lower endpoint never exceeds the
+unclipped upper one. Both are invariant under a common change of units,
+and the probability interval is exact when $\epsilon=0$. For example,
+$r=10^{-100}$, $\alpha=2r$, $\epsilon=0$ gives $[1/4,1/4]$ at any
+positive bit precision.
+
 ## Testing a proposed image
 
 From this directory, using a recent Node.js runtime, run
