@@ -4,8 +4,8 @@ This experiment follows the [exact consumer](../qasc-ch9/result.md).
 It gives the accepted probability bound, the joint conditional error
 region, and a test for whether one prescribed output extends to a
 globally valid approximate block. See the [contract](contract.md).
-The proofs here are finite-dimensional mathematics. The extension
-has no Lean certification or production admission.
+The [staged Lean proofs](LeanContract.md) cover the forward probability
+and conditional error bounds. The inverse completion test is separate.
 
 **Why check the extension?** Let $A=\operatorname{diag}(3,0)$,
 $\alpha=2$, $\epsilon=1$, $b=(3,4)^\top/5$. A proposed scaled output
@@ -258,5 +258,5 @@ a repeated singularity, a complex correction, a narrow failure missed by
 all interpolation samples and a comparison to 715 analytic disk tests
 in two bases. The matrix criterion works for arbitrary positive finite
 dimension. In qubit use the system dimension is a power of two.
-The staged Lean target, resource accounting beyond independent attempts
-and the full library and site gates remain open.
+The inverse test, synthesis and retry costs remain outside the staged
+Lean proofs. Production admission and reader review are pending.
