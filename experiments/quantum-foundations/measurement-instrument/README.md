@@ -3,8 +3,11 @@
 This is a finite-dimensional experiment following the
 [coherent branch map](../measurement-coherent/README.md). It addresses
 the mixed-state update and the channel obtained by discarding the record.
-The calculations below use ordinary complex matrices. There is no new
-Lean declaration, formal admission, graph update, or benchmark change.
+The calculations below use ordinary complex matrices.
+The [staged Lean interface](LeanInstrument.md) proves the update rules
+and recovers the pure branch of a unitary signal measurement. The
+disturbance results below are separate. There is no formal admission,
+graph update or benchmark change.
 
 **Two implementations can agree on every outcome probability and have
 different optimality certificates.** For the four effects below, changing
