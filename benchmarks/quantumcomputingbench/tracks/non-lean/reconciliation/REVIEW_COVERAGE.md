@@ -45,7 +45,8 @@ Run locally in a trusted environment. File arguments may be visible to
 other processes on a shared host.
 
 Regenerate the report locally for each check. A copied digest field
-cannot authenticate a supplied report. Reviewers still need to resolve
-Git blobs and fragment IDs and assess the actual mathematics. Zero
+cannot authenticate a supplied report. Run the [source check](REVIEW_SOURCES.md)
+to resolve Git blobs and fragment IDs. Reviewers still need to assess
+the mathematical reasoning and relevance of those references. Zero
 remaining counts indicate structural coverage only. They confer no
 authority to assign, admit, pool, publish or score any item.
