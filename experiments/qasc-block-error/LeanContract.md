@@ -53,8 +53,9 @@ Changing any of these into extra premises would weaken the contract.
 In particular a norm on an unbundled function space could measure the
 maximum entry and would not implement the required operator bound.
 
-The fixed-output completion test, mixed inputs, retry costs, synthesis
-and the optimality of scalar bounds stay outside this Lean target.
+The [retry contract](RetryContract.md) separately counts attempts
+under fresh preparation. Fixed-output completion, mixed inputs, synthesis
+and optimality of the scalar bounds stay outside this consumer target.
 No source binder, graph admission, publication record or test set is
 modified by the staged proofs.
 
@@ -68,8 +69,8 @@ lake env python3 -B experiments/qasc-block-error/check_lean.py
 ~~~
 
 The [runner](check_lean.py) verifies the upstream file digest, compiles
-the seven files in dependency order into a fresh temporary directory,
-treats warnings as errors and checks the printed axiom lists of eight
+the ten files in dependency order into a fresh temporary directory,
+treats warnings as errors and checks the printed axiom lists of twelve
 named roots against `propext`, `Classical.choice` and `Quot.sound`.
 This focused command is separate from the repository-wide Lean gate.
 
@@ -83,6 +84,10 @@ This focused command is separate from the repository-wide Lean gate.
 | [JointGeometry.lean](JointGeometry.lean) | Connect the complex overlap to the distance of the actual normalized representatives and to squared fidelity. |
 | [ConditionalConsumer.lean](ConditionalConsumer.lean) | Apply both geometry results to the clean action. In the observed case, use $\|y\|=\alpha\sqrt p$ and cancel the positive scale before comparing normalized vectors. |
 | [MeasuredChecks.lean](MeasuredChecks.lean) | Check coherent addition, cancellation at equality, a scale below the target norm and a phase flip. |
+
+The [fresh-trial extension](RetryContract.md) adds the stopping law,
+the contrast with two recycling protocols and the application to the
+accepted branch. Its four audited roots are included in the same replay.
 
 The projection is a function of two finite indices. Applying
 `Matrix.of` to it **before** scaling selects the matrix structure

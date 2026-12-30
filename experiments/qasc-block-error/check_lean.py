@@ -10,11 +10,13 @@ HERE = Path(__file__).resolve().parent
 EXACT = HERE.parent / "qasc-ch9" / "ExactConsumer.lean"
 DIGEST = "cc07aed9366c36ff665e5d52d9d0b97baab399a90fcc7e681884d4a9d984e412"
 MODULES = ("CleanProbability", "ApproximateConsumer", "ConditionalGeometry",
-           "JointGeometry", "ConditionalConsumer", "MeasuredChecks")
+           "JointGeometry", "ConditionalConsumer", "MeasuredChecks",
+           "FreshRetries", "RetryRecycle", "RetryConsumer")
 ROOTS = {
     "exactConsumer", "normalized_vector_weight",
     "cleanOutput_weight_add_rejected", "cleanOutput_probability_le_one",
     "target_norm_le", "approximateConsumer", "conditionalConsumer", "observedConsumer",
+    "Fresh.impossible", "Fresh.capped_sum", "retryConsumer", "recycleContrast",
 }
 PERMITTED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -37,7 +39,7 @@ def main():
                 raise SystemExit(result.stdout or f"Failed to build {path.name}")
             print("Checked", path.name, flush=True)
             for name, deps in re.findall(
-                    r"'QuantumBlockEncoding\.QASCChapter9\.(\w+)' depends on axioms:\s*\[([^\]]*)\]",
+                    r"'QuantumBlockEncoding\.QASCChapter9\.([\w.]+)' depends on axioms:\s*\[([^\]]*)\]",
                     result.stdout):
                 if {x.strip() for x in deps.split(",")} - PERMITTED:
                     raise SystemExit(f"Unexpected axioms for {name}: {deps}")
