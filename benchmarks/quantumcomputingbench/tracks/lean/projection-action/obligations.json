@@ -1,0 +1,31 @@
+{
+  "imports": [
+    "QuantumBlockEncoding.ConcreteSemantics"
+  ],
+  "universe_parameters": [
+    "u"
+  ],
+  "root_id": "root",
+  "nodes": [
+    {
+      "id": "entry",
+      "depends_on": [],
+      "target": "∀ (s d : ℕ) (α : Type u) [NonAssocSemiring α] (U : QuantumBlockEncoding.ConcreteSemantics.FiniteMatrix (s * d) (s * d) α) (a : Fin s), ∀ i j : Fin d, QuantumBlockEncoding.ConcreteSemantics.cleanBasisActionAmplitude U a i j = QuantumBlockEncoding.signalSystemBlockProjection s d d U a i j"
+    },
+    {
+      "id": "equivalence",
+      "depends_on": [
+        "entry"
+      ],
+      "target": "∀ (s d : ℕ) (α : Type u) [NonAssocSemiring α] (U : QuantumBlockEncoding.ConcreteSemantics.FiniteMatrix (s * d) (s * d) α) (a : Fin s), ∀ T : QuantumBlockEncoding.Matrix d d α, QuantumBlockEncoding.Matrix.PointwiseEq (QuantumBlockEncoding.signalSystemBlockProjection s d d U a) T ↔ ∀ i j : Fin d, QuantumBlockEncoding.ConcreteSemantics.cleanBasisActionAmplitude U a i j = T i j"
+    },
+    {
+      "id": "root",
+      "depends_on": [
+        "entry",
+        "equivalence"
+      ],
+      "target": "∀ (s d : ℕ) (α : Type u) [NonAssocSemiring α] (U : QuantumBlockEncoding.ConcreteSemantics.FiniteMatrix (s * d) (s * d) α) (a : Fin s), (∀ i j : Fin d, QuantumBlockEncoding.ConcreteSemantics.cleanBasisActionAmplitude U a i j = QuantumBlockEncoding.signalSystemBlockProjection s d d U a i j) ∧ (∀ T : QuantumBlockEncoding.Matrix d d α, QuantumBlockEncoding.Matrix.PointwiseEq (QuantumBlockEncoding.signalSystemBlockProjection s d d U a) T ↔ ∀ i j : Fin d, QuantumBlockEncoding.ConcreteSemantics.cleanBasisActionAmplitude U a i j = T i j)"
+    }
+  ]
+}
