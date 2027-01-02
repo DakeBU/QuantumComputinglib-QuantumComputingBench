@@ -1,0 +1,33 @@
+{
+  "imports": [
+    "QuantumBlockEncoding.RealIsometryCompletion"
+  ],
+  "nodes": [
+    {
+      "id": "dimension",
+      "target": "∀ (N r : ℕ) (V : Matrix (Fin N) (Fin r) ℝ), V.transpose * V = 1 → r ≤ N",
+      "depends_on": []
+    },
+    {
+      "id": "vacancies",
+      "target": "∀ (N r : ℕ) (e : Fin r ↪ Fin N), (Finset.univ \\ Finset.univ.image e).card = N - r",
+      "depends_on": []
+    },
+    {
+      "id": "placement",
+      "target": "∀ (N r : ℕ) (e : Fin r ↪ Fin N), ((∃ j : Fin N, ∀ i, e i ≠ j) ↔ r < N) ∧ (r = N → Function.Surjective e)",
+      "depends_on": [
+        "vacancies"
+      ]
+    },
+    {
+      "id": "root",
+      "target": "(∀ (N r : ℕ) (V : Matrix (Fin N) (Fin r) ℝ), V.transpose * V = 1 → r ≤ N) ∧ (∀ (N r : ℕ) (e : Fin r ↪ Fin N), ((∃ j : Fin N, ∀ i, e i ≠ j) ↔ r < N) ∧ (r = N → Function.Surjective e))",
+      "depends_on": [
+        "dimension",
+        "placement"
+      ]
+    }
+  ],
+  "root_id": "root"
+}

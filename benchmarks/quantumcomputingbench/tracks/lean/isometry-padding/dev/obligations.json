@@ -1,0 +1,40 @@
+{
+  "imports": [
+    "QuantumBlockEncoding.TensorTrainCanonical"
+  ],
+  "nodes": [
+    {
+      "id": "active",
+      "target": "∀ (l r B : ℕ) (hl : l ≤ B) (hr : r ≤ B) (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r), A * A.transpose = 1 → Matrix.conjTranspose ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).submatrix id (Fin.castLE hl)) * ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).submatrix id (Fin.castLE hl)) = 1",
+      "depends_on": []
+    },
+    {
+      "id": "embed",
+      "target": "∀ (l r B : ℕ) (hl : l ≤ B) (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r) (v : Fin l → ℂ), ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).mulVec (@QuantumBlockEncoding.TensorTrainCanonical.padVector l B v)) = ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).submatrix id (Fin.castLE hl)).mulVec v",
+      "depends_on": []
+    },
+    {
+      "id": "mass",
+      "target": "∀ (l r B : ℕ) (hl : l ≤ B) (hr : r ≤ B) (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r), A * A.transpose = 1 → ∀ v : Fin l → ℂ, (∑ y, star (((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).mulVec (@QuantumBlockEncoding.TensorTrainCanonical.padVector l B v)) y) * ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).mulVec (@QuantumBlockEncoding.TensorTrainCanonical.padVector l B v)) y) = ∑ i, star (v i) * v i",
+      "depends_on": [
+        "active",
+        "embed"
+      ]
+    },
+    {
+      "id": "failure",
+      "target": "∃ A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 1, A * A.transpose = 1 ∧ (@QuantumBlockEncoding.TensorTrainCanonical.paddedCore 1 1 2 A) * Matrix.conjTranspose (@QuantumBlockEncoding.TensorTrainCanonical.paddedCore 1 1 2 A) ≠ 1",
+      "depends_on": []
+    },
+    {
+      "id": "root",
+      "target": "(∀ (l r B : ℕ) (hl : l ≤ B) (hr : r ≤ B) (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r), A * A.transpose = 1 → Matrix.conjTranspose ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).submatrix id (Fin.castLE hl)) * ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).submatrix id (Fin.castLE hl)) = 1) ∧ (∀ (l r B : ℕ) (hl : l ≤ B) (hr : r ≤ B) (A : QuantumBlockEncoding.TensorTrainCanonical.Core l r), A * A.transpose = 1 → ∀ v : Fin l → ℂ, (∑ y, star (((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).mulVec (@QuantumBlockEncoding.TensorTrainCanonical.padVector l B v)) y) * ((@QuantumBlockEncoding.TensorTrainCanonical.paddedCore l r B A).mulVec (@QuantumBlockEncoding.TensorTrainCanonical.padVector l B v)) y) = ∑ i, star (v i) * v i) ∧ (∃ A : QuantumBlockEncoding.TensorTrainCanonical.Core 1 1, A * A.transpose = 1 ∧ (@QuantumBlockEncoding.TensorTrainCanonical.paddedCore 1 1 2 A) * Matrix.conjTranspose (@QuantumBlockEncoding.TensorTrainCanonical.paddedCore 1 1 2 A) ≠ 1)",
+      "depends_on": [
+        "active",
+        "mass",
+        "failure"
+      ]
+    }
+  ],
+  "root_id": "root"
+}
