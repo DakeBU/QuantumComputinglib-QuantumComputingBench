@@ -1,0 +1,36 @@
+{
+  "imports": [
+    "QuantumBlockEncoding.PrimitiveRyPerturbation"
+  ],
+  "root_id": "root",
+  "nodes": [
+    {
+      "id": "distance",
+      "target": "∀ a b : ℝ, ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix a - QuantumBlockEncoding.standardRyMatrix b)‖ = 2 * |Real.sin ((a - b) / 4)|",
+      "depends_on": []
+    },
+    {
+      "id": "bound",
+      "target": "∀ a b : ℝ, ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix a - QuantumBlockEncoding.standardRyMatrix b)‖ ≤ |a - b| / 2",
+      "depends_on": [
+        "distance"
+      ]
+    },
+    {
+      "id": "spectators",
+      "target": "∀ (q : ℕ) (t : Fin q) (a b : ℝ), ‖(@Matrix.toEuclideanCLM ℂ (QuantumBlockEncoding.PrimitiveBasis q) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.liftPrimitiveOneQubit t (QuantumBlockEncoding.standardRyMatrix a) - QuantumBlockEncoding.liftPrimitiveOneQubit t (QuantumBlockEncoding.standardRyMatrix b))‖ = ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix a - QuantumBlockEncoding.standardRyMatrix b)‖",
+      "depends_on": [
+        "distance"
+      ]
+    },
+    {
+      "id": "root",
+      "target": "(∀ a b : ℝ, ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix a - QuantumBlockEncoding.standardRyMatrix b)‖ = 2 * |Real.sin ((a - b) / 4)|) ∧ (∀ a b : ℝ, ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix a - QuantumBlockEncoding.standardRyMatrix b)‖ ≤ |a - b| / 2) ∧ (∀ (q : ℕ) (t : Fin q) (a b : ℝ), ‖(@Matrix.toEuclideanCLM ℂ (QuantumBlockEncoding.PrimitiveBasis q) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.liftPrimitiveOneQubit t (QuantumBlockEncoding.standardRyMatrix a) - QuantumBlockEncoding.liftPrimitiveOneQubit t (QuantumBlockEncoding.standardRyMatrix b))‖ = ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix a - QuantumBlockEncoding.standardRyMatrix b)‖)",
+      "depends_on": [
+        "distance",
+        "bound",
+        "spectators"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "imports": [
+    "QuantumBlockEncoding.PrimitiveRyPerturbation"
+  ],
+  "root_id": "root",
+  "nodes": [
+    {
+      "id": "phase",
+      "target": "∀ θ : ℝ, QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi) = -QuantumBlockEncoding.standardRyMatrix θ",
+      "depends_on": []
+    },
+    {
+      "id": "distance",
+      "target": "∀ θ : ℝ, ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi) - QuantumBlockEncoding.standardRyMatrix θ)‖ = 2",
+      "depends_on": [
+        "phase"
+      ]
+    },
+    {
+      "id": "isolated",
+      "target": "∀ (θ : ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ), QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi) * ρ * Matrix.conjTranspose (QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi)) = QuantumBlockEncoding.standardRyMatrix θ * ρ * Matrix.conjTranspose (QuantumBlockEncoding.standardRyMatrix θ)",
+      "depends_on": [
+        "phase"
+      ]
+    },
+    {
+      "id": "control",
+      "target": "∀ θ : ℝ, (∑ i : Fin 2, Complex.normSq (((QuantumBlockEncoding.standardRyMatrix θ) i 0 + (QuantumBlockEncoding.standardRyMatrix θ) i 0) / 2)) = 1 ∧ (∑ i : Fin 2, Complex.normSq (((QuantumBlockEncoding.standardRyMatrix θ) i 0 + (QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi)) i 0) / 2)) = 0",
+      "depends_on": [
+        "phase"
+      ]
+    },
+    {
+      "id": "root",
+      "target": "(∀ θ : ℝ, QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi) = -QuantumBlockEncoding.standardRyMatrix θ) ∧ (∀ θ : ℝ, ‖(@Matrix.toEuclideanCLM ℂ (Fin 2) inferInstance inferInstance inferInstance) (QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi) - QuantumBlockEncoding.standardRyMatrix θ)‖ = 2) ∧ (∀ (θ : ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ), QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi) * ρ * Matrix.conjTranspose (QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi)) = QuantumBlockEncoding.standardRyMatrix θ * ρ * Matrix.conjTranspose (QuantumBlockEncoding.standardRyMatrix θ)) ∧ (∀ θ : ℝ, (∑ i : Fin 2, Complex.normSq (((QuantumBlockEncoding.standardRyMatrix θ) i 0 + (QuantumBlockEncoding.standardRyMatrix θ) i 0) / 2)) = 1 ∧ (∑ i : Fin 2, Complex.normSq (((QuantumBlockEncoding.standardRyMatrix θ) i 0 + (QuantumBlockEncoding.standardRyMatrix (θ + 2 * Real.pi)) i 0) / 2)) = 0)",
+      "depends_on": [
+        "phase",
+        "distance",
+        "isolated",
+        "control"
+      ]
+    }
+  ]
+}
